@@ -4,7 +4,8 @@ packages:
   - "packages/*"
 # apps/mobile (Expo) is installed separately with npm: React Native pins its own React version.
 
-# E: drive is FAT32 (no symlinks/hardlinks): flat npm-style node_modules, files copied
+# Flat npm-style node_modules, files copied. Originally required by a FAT32 drive (no symlinks);
+# kept after moving to NTFS because path aliases and the mobile Metro config rely on this layout.
 nodeLinker: hoisted
 packageImportMethod: copy
 hoistWorkspacePackages: false
