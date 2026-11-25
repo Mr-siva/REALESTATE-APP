@@ -4,7 +4,7 @@
 > Engineering brief / loop rules: [ai-assistant/prompts/promt.md](ai-assistant/prompts/promt.md). Task checklist + gate results: [PROGRESS.md](PROGRESS.md).
 
 ## Status
-Phase: **Web + API + Android app working locally** — phases 1–8 of the brief done (API, database, website, admin portal, Expo mobile app), all gates green. Next: security pass (phase 9), deployment files (phase 10).
+Phase: **Web + API + Android app working locally** — phases 1–9 of the brief done (API, database, website, admin portal, Expo mobile app, security pass), all gates green. Next: deployment files (phase 10).
 
 ## Run it
 - `pnpm dev` → API http://localhost:4000, website http://localhost:5173 (Vite proxies `/api` and `/media` to the API)
@@ -44,8 +44,8 @@ ai-assistant/prompts/promt.md   Engineering brief
 
 ## Tech Stack (details: [.claude/skills/real-estate-platform/SKILL.md](.claude/skills/real-estate-platform/SKILL.md))
 - Monorepo: pnpm workspaces (**hoisted/copy mode** — see Gotchas)
-- Web + admin: React 18 + Vite 7 + TypeScript + Tailwind 3 + React Router 6 + TanStack Query + Recharts
-- API: Node.js + Express 4 + TypeScript + Prisma 6 + Zod; JWT access (15 min) + rotating refresh tokens (hashed in DB); helmet, CORS allow-list, express-rate-limit; multer uploads; pdfkit; node-cron
+- Web + admin: React 18 + Vite 7 + TypeScript + Tailwind 3 + React Router 7 + TanStack Query + Recharts
+- API: Node.js + Express 4 + TypeScript + Prisma 6 + Zod 4; JWT access (15 min) + rotating refresh tokens (hashed in DB); helmet, CORS allow-list, express-rate-limit; multer uploads; pdfkit; node-cron
 - Database: PostgreSQL
 - Mobile: React Native 0.88 + Expo SDK 58 + Expo Router + TanStack Query; tokens in expo-secure-store; `EXPO_PUBLIC_API_URL`. Expo APIs change each SDK — read `apps/mobile/AGENTS.md` and the versioned docs before touching Expo code
 - Hosting (planned): Hostinger VPS, Nginx + Certbot, PM2
@@ -70,7 +70,8 @@ ai-assistant/prompts/promt.md   Engineering brief
 
 ## Conventions
 - Keep this file and PROGRESS.md current; log every change below.
-- Validate every request body/query with the Zod schemas in `packages/shared`.
+- Validate every request body/query with the Zod 4 schemas in `packages/shared` (Zod 4 syntax: `{ error: "..." }`, not `errorMap`).
+- Run `pnpm audit` after adding dependencies; security overrides live in `pnpm-workspace.yaml`.
 - Never commit `.env`, keys or uploads (`storage/`).
 
 ## Changelog
@@ -81,3 +82,4 @@ ai-assistant/prompts/promt.md   Engineering brief
 - 2026-11-26 — Restructured to the brief in ai-assistant/prompts/promt.md (removed empty placeholder folders apps/admin, packages/{ui,types,design-tokens,config}, database/; admin lives in apps/web; Prisma in apps/api).
 - 2026-11-26 — Built API (auth/OTP, properties, shortlist, enquiries, visits, careers, admin, reports, AI assistant), Prisma schema + migration + seed, website + admin portal styled from STITCH-UI. 58 tests passing, lint/typecheck/builds green, Playwright smoke test green. Added PROGRESS.md, README run instructions.
 - 2026-11-26 — Phase 8: Expo SDK 58 Android app (apps/mobile): OTP login/sign-up with consent, listings + filters, dossier, shortlist, enquiry, site-visit booking, portal, Google Maps link. Android export + tsc + lint green; mobile flow verified via Expo web + Playwright (scripts/smoke-mobile.mjs). Fixed nested-button bug in PropertyCard.
+- 2026-11-26 — Phase 9 security pass: pnpm audit 10 → 0 (React Router 7, Zod 4, Vitest 4, overrides for Prisma transitive deps), hardened post-login redirects, production refuses weak JWT secrets, git history secrets scan clean. Mobile: 3 moderate advisories in Expo build tooling accepted (documented in PROGRESS.md).

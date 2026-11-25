@@ -33,7 +33,7 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   if (err instanceof ZodError) {
     res.status(400).json({
       error: 'Invalid input',
-      details: err.issues.map((i) => ({ path: i.path.join('.'), message: i.message })),
+      details: err.issues.map((i) => ({ path: i.path.map(String).join('.'), message: i.message })),
     });
     return;
   }

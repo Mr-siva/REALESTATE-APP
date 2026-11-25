@@ -52,7 +52,8 @@ export default function Login() {
         ...(isNew ? { name, city: city || undefined, consentPrivacy: privacy, consentWhatsapp: whatsapp } : {}),
       });
       setUser(r.user);
-      if (next && next.startsWith('/')) router.replace(next as Href);
+      // In-app paths only (no //host or backslash tricks).
+      if (next && next.startsWith('/') && !next.startsWith('//') && !next.includes('\\')) router.replace(next as Href);
       else router.back();
     } catch (e) {
       setError(errorMessage(e));

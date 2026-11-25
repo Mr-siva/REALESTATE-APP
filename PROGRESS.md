@@ -12,7 +12,7 @@ Loop checklist from `ai-assistant/prompts/promt.md`. Each iteration: read this f
 - [x] 6. Web: public pages (home, listings, detail, careers, privacy), login/OTP sign-up, shortlist, enquiry, site visit, client portal
 - [x] 7. Web: admin portal (dashboard, properties CRUD, users by date + exports, leads Kanban + visits, careers, AI assistant)
 - [x] 8. Mobile (Expo SDK 58 + Expo Router): login/OTP sign-up, listings + filters, detail, shortlist, enquiry, site visit, portal, maps (Google Maps link) — same API + `packages/shared`
-- [ ] 9. Security pass: secrets scan, role checks verified by tests, `pnpm audit`, upload limits
+- [x] 9. Security pass: secrets scan (history clean), role checks verified by tests (401/403 on every admin route, DB re-check), `pnpm audit` → 0 vulnerabilities, upload limits tested (type, spoofed extension, >5 MB)
 - [ ] 10. Deployment files (`deploy/`), then full end-to-end test on a clean database
 
 ## Gate status (last run 2026-11-26)
@@ -21,7 +21,8 @@ Loop checklist from `ai-assistant/prompts/promt.md`. Each iteration: read this f
 |---|---|
 | `pnpm -r typecheck` | pass (api, web, shared) |
 | `pnpm -r lint` | pass |
-| `pnpm -r test` | pass — API 48 (Vitest + Supertest on `realestate_test`), web 6, shared 4 |
+| `pnpm -r test` | pass — API 48 (Vitest + Supertest on `realestate_test`), web 7, shared 4 |
+| `pnpm audit` | 0 known vulnerabilities |
 | Migration on empty DB | pass — `prisma migrate deploy` applied to the empty `realestate_test` |
 | Failing cases | verified in tests: 401 no token, 403 wrong role (every admin route), 400 bad input, 429 OTP limit |
 | `pnpm --filter web build` | pass |
@@ -41,6 +42,14 @@ Loop checklist from `ai-assistant/prompts/promt.md`. Each iteration: read this f
 - 2026-11-26: `apps/mobile` is NOT a pnpm workspace member (React Native pins React 19.3; web uses React 18). Install it with `npm --prefix apps/mobile install` (`.npmrc` has `legacy-peer-deps`). `@aurelia/shared` is wired via `metro.config.js` `resolveRequest` + `watchFolders`; bare imports from shared resolve from the app's node_modules.
 - 2026-11-26: Maps on mobile = a location card that opens Google Maps (no key needed). A native in-app map (`expo-maps`) needs a Google Maps Android key + a development build — add once the client provides the key.
 - 2026-11-26: Expo web testing: start with `EXPO_PUBLIC_API_URL=http://localhost:4000 npx expo start --web --port 8081` (CORS_ORIGINS includes :8081 in dev). Don't use `CI=1` — it disables reloads.
+
+## Security pass (2026-11-26)
+
+- `pnpm audit`: 10 advisories → **0**. Upgraded React Router 6→7.18 (open-redirect fix), Zod 3→4.6.7 (memory-exhaustion fix), Vitest 3→4.1.12 (dev only). pnpm `overrides` pin `effect >=3.22.1` and `deepmerge-ts >=8` under Prisma 6.
+- Mobile `npm audit --omit=dev`: 3 moderate (`minimatch` inside Expo's `@expo/fingerprint` build tooling, not shipped in the app). Only "fix" is downgrading to Expo 52 → **accepted**, re-check on next Expo SDK.
+- Post-login redirect hardened (rejects `//host`, backslashes, control chars) on web + mobile; covered by a web test.
+- API refuses to start in production with placeholder/weak/identical JWT secrets; warns if `OTP_PROVIDER=console` in production.
+- Git history scanned: no DB password, JWT secret, `.env`, key or upload files tracked.
 
 ## BLOCKED
 

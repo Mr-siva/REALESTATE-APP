@@ -4,9 +4,12 @@ import { useAuth } from '../../lib/auth';
 import { OtpLogin } from '../../components/OtpLogin';
 import { Icon, Logo } from '../../components/ui';
 
-function safeNext(next: string | null): string {
-  // Only allow in-app relative paths (prevents open redirects).
-  return next && next.startsWith('/') && !next.startsWith('//') ? next : '/portal';
+/** Only allow in-app relative paths (prevents open redirects such as //evil.com or /\evil.com). */
+export function safeNext(next: string | null): string {
+  if (!next || !next.startsWith('/') || next.startsWith('//') || next.includes('\\')) return '/portal';
+  // Reject control characters (tab/newline tricks).
+  for (let i = 0; i < next.length; i++) if (next.charCodeAt(i) < 0x20) return '/portal';
+  return next;
 }
 
 export default function Login() {

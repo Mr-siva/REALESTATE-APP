@@ -114,7 +114,7 @@ export const contactSchema = z.object({
   phone: phoneSchema,
   email: emailSchema.optional().or(z.literal('')),
   message: z.string().trim().min(5).max(2000),
-  consentContact: z.literal(true, { errorMap: () => ({ message: 'Consent is required' }) }),
+  consentContact: z.literal(true, { error: 'Consent is required' }),
 });
 
 export const siteVisitSchema = z.object({

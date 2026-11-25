@@ -28,4 +28,15 @@ if (!parsed.success) {
 }
 
 export const env: Env = parsed.data;
+
+if (env.NODE_ENV === 'production') {
+  const weak = (s: string) => /change[-_]?me/i.test(s) || new Set(s).size < 10;
+  if (weak(env.JWT_ACCESS_SECRET) || weak(env.JWT_REFRESH_SECRET) || env.JWT_ACCESS_SECRET === env.JWT_REFRESH_SECRET) {
+    console.error('Refusing to start: JWT secrets are placeholders, too simple, or identical. Generate two long random strings.');
+    process.exit(1);
+  }
+  if (env.OTP_PROVIDER === 'console') {
+    console.warn('[security] OTP_PROVIDER=console in production: codes are only written to the server log. Use this for STAGING only.');
+  }
+}
 export const corsOrigins = env.CORS_ORIGINS.split(',').map((s) => s.trim()).filter(Boolean);

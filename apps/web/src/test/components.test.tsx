@@ -118,3 +118,16 @@ describe('OtpLogin', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(/no staff account/i);
   });
 });
+
+describe('safeNext (post-login redirect)', () => {
+  it('allows in-app paths and blocks open redirects', async () => {
+    const { safeNext } = await import('../pages/public/Login');
+    expect(safeNext('/properties/x?y=1')).toBe('/properties/x?y=1');
+    expect(safeNext(null)).toBe('/portal');
+    expect(safeNext('https://evil.com')).toBe('/portal');
+    expect(safeNext('//evil.com')).toBe('/portal');
+    expect(safeNext(String.raw`/\evil.com`)).toBe('/portal');
+    expect(safeNext('/x\nhttps://evil.com')).toBe('/portal');
+    expect(safeNext('/%0d%0aevil')).toBe('/%0d%0aevil'); // percent-encoded stays a harmless in-app path
+  });
+});
