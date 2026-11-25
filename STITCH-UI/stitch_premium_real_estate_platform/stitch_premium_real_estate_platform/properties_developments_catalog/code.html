@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-tertiary-fixed-variant": "#005322", "tertiary-container": "#003011", "on-secondary-fixed-variant": "#5c4300", "inverse-surface": "#24323f", "error-container": "#ffdad6", "outline-variant": "#c3c6ce", "on-background": "#0f1d29", "on-primary-container": "#7992b1", "inverse-primary": "#b0c9ea", primary: "#00152a", "surface-container-high": "#dbeafb", "on-tertiary-fixed": "#002109", "on-error": "#ffffff", "on-surface": "#0f1d29", "on-primary-fixed-variant": "#304864", "surface-variant": "#d6e4f5", "surface-tint": "#48607d", "on-primary": "#ffffff", tertiary: "#001906", "inverse-on-surface": "#e8f2ff", "surface-container": "#e2efff", outline: "#74777e", "tertiary-fixed-dim": "#3de273", "on-surface-variant": "#43474d", secondary: "#795905", "primary-container": "#0f2a44", "secondary-container": "#fdd177", surface: "#f7f9ff", background: "#f7f9ff", "on-tertiary-container": "#00a64b", "surface-container-lowest": "#ffffff", error: "#ba1a1a", "on-secondary": "#ffffff", "on-primary-fixed": "#001d36", "primary-fixed": "#d1e4ff", "surface-dim": "#cddced", "on-secondary-fixed": "#261a00", "surface-bright": "#f7f9ff", "on-secondary-container": "#775804", "surface-container-low": "#edf4ff", "tertiary-fixed": "#66ff8e", "on-error-container": "#93000a", "primary-fixed-dim": "#b0c9ea", "surface-container-highest": "#d6e4f5", "on-tertiary": "#ffffff", "secondary-fixed-dim": "#ebc168", "secondary-fixed": "#ffdf9f"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {gutter: "1.5rem", "space-xs": "0.25rem", "gutter-desktop": "2rem", "margin-desktop": "4rem", "space-xl": "2.5rem", "space-sm": "0.5rem", "space-2xl": "4rem", "margin-tablet": "2.5rem", "space-lg": "1.5rem", margin: "1.25rem", "space-3xl": "6rem", "space-md": "1rem"}, fontFamily: {"label-md": ["Inter"], "label-caps": ["Inter"], "headline-lg-mobile": ["Playfair Display"], "display-hero": ["Playfair Display"], "body-lg": ["Inter"], "headline-sm": ["Playfair Display"], "headline-lg": ["Playfair Display"], "headline-md": ["Playfair Display"], "body-sm": ["Inter"], "label-sm": ["Inter"], "display-hero-mobile": ["Playfair Display"], "body-md": ["Inter"], headline: ["Outfit"], display: ["Outfit"], body: ["Inter"], label: ["Inter"]}, fontSize: {"label-md": ["14px", {lineHeight: "20px", fontWeight: "500"}], "label-caps": ["11px", {lineHeight: "16px", letterSpacing: "0.12em", fontWeight: "600"}], "headline-lg-mobile": ["28px", {lineHeight: "36px", letterSpacing: "-0.01em", fontWeight: "600"}], "display-hero": ["56px", {lineHeight: "68px", letterSpacing: "-0.02em", fontWeight: "600"}], "body-lg": ["18px", {lineHeight: "30px", fontWeight: "400"}], "headline-sm": ["22px", {lineHeight: "30px", fontWeight: "500"}], "headline-lg": ["40px", {lineHeight: "52px", letterSpacing: "-0.015em", fontWeight: "600"}], "headline-md": ["30px", {lineHeight: "40px", fontWeight: "500"}], "body-sm": ["14px", {lineHeight: "22px", fontWeight: "400"}], "label-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}], "display-hero-mobile": ["36px", {lineHeight: "44px", letterSpacing: "-0.01em", fontWeight: "600"}], "body-md": ["16px", {lineHeight: "26px", fontWeight: "400"}]}}}};</script><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100%;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen relative antialiased selection:bg-secondary-container selection:text-on-secondary-container"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="Aurelia Developers Logo" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrDA0ZBv30HvIuh5ZYmpgsEJli1qINT5Jp4aNORy3D8Vl6iosy8uNZYhA-_lT9Joq729S_Ajv75TYXKStScF7TL6OzSbcT5QEQbaTUIOrquWJ_SZUy94J8ssY6ST9IpdE-dOKSnM63AMr9eq7W4ZYADHYDDed5ACxHurgZ0IEppxAEDkhstt5bUC7PZ1vZh5RhKD_Q4QM09yySovCrXZ5pUz8rzRf4churBkT433u162"/><div class="flex flex-col min-w-0"><span class="font-label-caps text-label-caps text-secondary uppercase tracking-widest truncate">Aurelia Realty</span><h1 class="font-headline-sm text-headline-sm text-primary leading-tight truncate">Properties &amp; Developments Catalog</h1></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><button aria-label="Search Developments" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[22px]">search</span></button><button aria-label="User Profile" class="w-11 h-11 flex items-center justify-center rounded-full p-0.5 focus:outline-none"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_2px_8px_rgba(15,42,68,0.12)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_dpuY_949UOl2KE4_GP3GQHLexuY34jXqVS-DV7tGUH7Q5ODizv8jbKgNyGnQQYME73TpyD9UVsxA22YFs9imrnLqRrqdfxpMk09Jm34il7WZgH8GHvs3CNzGE3FF6-8LN_eOZf5CjzROk8D-28b_l3SJtyGIilr7Qp7l64u-2tYrzWVA0F3WyNgYHePvnWakGALAB10qws8SeTLrM5FpzlJSeubFlhRKmretGTI"/></button></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-28 bg-surface"><div class="flex flex-col w-full pb-10">
+<!-- Architectural Ambient Glow -->
+<div class="relative w-full px-margin pt-space-lg pb-space-md">
+<!-- Sub-brand Tagline -->
+<div class="flex items-center gap-2 mb-space-xs">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-caps text-label-caps text-secondary tracking-widest uppercase">Portfolio 2025</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight mb-space-xs">
+      Exclusive Developments
+    </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">
+      Curated portfolio of signature residences and premium commercial landmarks across prime destinations.
+    </p>
+<!-- Quick Stats Bento Strip -->
+<div class="grid grid-cols-3 gap-2 mt-space-md p-space-sm rounded-xl bg-surface-container-low shadow-sm">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-secondary">PROPERTIES</span>
+<span class="font-headline-sm text-headline-sm text-primary font-semibold">18+</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-secondary">CITIES</span>
+<span class="font-headline-sm text-headline-sm text-primary font-semibold">4</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-secondary">RERA VERIFIED</span>
+<span class="font-headline-sm text-headline-sm text-primary font-semibold flex items-center gap-1">
+          100%
+          <span class="material-symbols-outlined text-[16px] text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+</div>
+</div>
+<!-- Search & Filter Controls -->
+<section class="sticky top-16 z-30 bg-surface/95 backdrop-blur-md pt-space-xs pb-space-sm px-margin">
+<!-- Search Bar -->
+<div class="relative w-full mb-space-sm">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full pl-10 pr-10 py-3 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-sm text-body-sm shadow-sm focus:outline-none focus:ring-0 focus:bg-surface-container-low transition-all" id="propertySearchInput" placeholder="Search location, landmark, or enclave..." type="text"/>
+<button aria-label="Clear Search" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-outline hover:text-primary hidden" id="clearSearchBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</div>
+<!-- Filter Chips Scrollable Track -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 -mx-margin px-margin">
+<button class="filter-chip px-3.5 py-1.5 rounded-full font-label-sm text-label-sm bg-primary text-on-primary whitespace-nowrap shadow-sm transition-all" data-category="all">
+        All Status
+      </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full font-label-sm text-label-sm bg-surface-container-lowest text-on-surface-variant hover:text-primary whitespace-nowrap shadow-sm transition-all" data-category="ready">
+        Ready Possession
+      </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full font-label-sm text-label-sm bg-surface-container-lowest text-on-surface-variant hover:text-primary whitespace-nowrap shadow-sm transition-all" data-category="new">
+        New Launch
+      </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full font-label-sm text-label-sm bg-surface-container-lowest text-on-surface-variant hover:text-primary whitespace-nowrap shadow-sm transition-all" data-category="penthouse">
+        Penthouses
+      </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full font-label-sm text-label-sm bg-surface-container-lowest text-on-surface-variant hover:text-primary whitespace-nowrap shadow-sm transition-all" data-category="waterfront">
+        Waterfront
+      </button>
+</div>
+<!-- Meta row: Count & Sort Select -->
+<div class="flex items-center justify-between mt-space-sm pt-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider" id="resultsCounter">
+        Showing 8 Signature Projects
+      </span>
+<div class="relative flex items-center">
+<label class="sr-only" for="sortDropdown">Sort properties</label>
+<select class="appearance-none font-label-sm text-label-sm text-secondary font-medium bg-transparent pr-5 py-0.5 focus:outline-none cursor-pointer" id="sortDropdown">
+<option value="high-low">Price: High to Low</option>
+<option value="possession">Possession Date</option>
+<option value="recent">Recently Added</option>
+</select>
+<span class="material-symbols-outlined absolute right-0 pointer-events-none text-[16px] text-secondary">
+          expand_more
+        </span>
+</div>
+</div>
+</section>
+<!-- Developments Feed -->
+<main class="flex flex-col gap-space-lg px-margin mt-space-md" id="propertiesList">
+<!-- Property 1: The Aurelia Sky Residences -->
+<article class="property-card flex flex-col w-full bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_12px_32px_-4px_rgba(15,42,68,0.05),0_4px_12px_-2px_rgba(201,162,77,0.04)] transition-transform duration-300" data-category="new waterfront penthouse">
+<!-- Media Module -->
+<div class="relative w-full aspect-[16/10] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" data-alt="An ultra-luxury waterfront residential skyscraper towering over Marine Drive Mumbai at sunset, warm bronze and champagne gold architectural cladding, floor to ceiling glass balconies with illuminated private lap pools, cinematic ambient architectural photography, deep navy and warm gold hues" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP0T2joW92gZV_cRMPaQhyzu7UqYEj7PAXC3B8QmmFIZoCGat_hoSVaczReXcuHVvqa2g9V6tjGAZLIFYeMy9lNOpMXT0PhRgMewV7hqLYOL9D-CktyBNrV6DkI7lDysgvk9ZMe3vWy5s00T2f2qlGfAuLkIjpqsXA0VEXjoY1OS_jL6xOYNDa41djLXM_a7Hzia1GY47P3J_bCxrqreNrs_pZL8UQxiUc4TrI_Ew"/>
+<!-- Floating Badges Layer -->
+<div class="absolute top-3 left-3 flex flex-wrap gap-1.5 items-center">
+<span class="px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container font-label-caps text-label-caps uppercase shadow-sm font-semibold tracking-wider">
+            New Launch
+          </span>
+<span class="px-2 py-0.5 rounded bg-surface/90 backdrop-blur text-primary font-label-caps text-label-caps uppercase shadow-sm">
+            Waterfront
+          </span>
+</div>
+<!-- Save Bookmark Button -->
+<button aria-label="Save to curated list" class="bookmark-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/85 backdrop-blur-md flex items-center justify-center text-primary hover:bg-surface shadow-sm transition-colors" onclick="toggleSave(this)">
+<span class="material-symbols-outlined text-[19px]">bookmark_border</span>
+</button>
+<!-- Price Over-Image Tag -->
+<div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-lg bg-primary/90 backdrop-blur text-surface shadow-md">
+<span class="font-label-caps text-label-caps text-secondary-fixed-dim uppercase tracking-wider block">Investment Range</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-primary">₹18.5 Cr - ₹34.0 Cr</span>
+</div>
+</div>
+<!-- Content Details -->
+<div class="p-space-md flex flex-col">
+<div class="flex items-center gap-1.5 text-secondary mb-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span class="font-label-sm text-label-sm font-medium tracking-wide">Marine Drive, South Mumbai</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary font-medium tracking-tight mb-space-xs">
+          The Aurelia Sky Residences
+        </h3>
+<!-- Configuration Specs Row -->
+<div class="flex items-center gap-3 py-2 px-3 rounded-lg bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm mb-space-sm">
+<div class="flex items-center gap-1 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-secondary">king_bed</span>
+<span class="truncate">4 &amp; 5 BHK Sky Villas</span>
+</div>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<div class="flex items-center gap-1 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-secondary">square_foot</span>
+<span class="truncate">5,800 - 9,400 sq.ft.</span>
+</div>
+</div>
+<!-- Curated Amenities Highlights -->
+<div class="flex flex-wrap gap-1.5 mb-space-md">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">pool</span> Private Lap Pool
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">room_service</span> 24/7 Concierge
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">flight_takeoff</span> Helipad Access
+          </span>
+</div>
+<!-- Compliance Tag & Action Footer -->
+<div class="pt-space-xs flex flex-col gap-space-sm">
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant tracking-wider">RERA REGISTRATION</span>
+</div>
+<span class="font-label-caps text-label-caps text-primary font-semibold">PRM/KA/RERA/1251/310/PR/210420/004092</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex-1 py-3 px-4 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold text-center transition-all shadow-md active:scale-[0.99]">
+              View Property Dossier
+            </button>
+<button aria-label="Book Private Showing" class="w-12 h-12 flex items-center justify-center rounded-lg bg-secondary-container text-on-secondary-container hover:bg-secondary-fixed-dim transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Property 2: The Sovereign Estate -->
+<article class="property-card flex flex-col w-full bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_12px_32px_-4px_rgba(15,42,68,0.05),0_4px_12px_-2px_rgba(201,162,77,0.04)] transition-transform duration-300" data-category="waterfront penthouse">
+<!-- Media Module -->
+<div class="relative w-full aspect-[16/10] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" data-alt="Modern architectural marvel overlooking the Arabian Sea in Worli, twin towers with sculpted curved balconies, lavish landscaped sky decks, twilight golden hour lighting reflecting on calm waters, luxury minimalist aesthetic with Italian limestone accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATRI51jIk2j23il6murXl7ama_91tbQD_FPKTMSDK99X74ktYkoT7vav84kQIFqYUI9xW-eNqcU73zo3hDdSi-mlSeqUuL7KjzoyEejN7RxKdR2vM-IJolSBzb7XOL19yj8k79pmZPZXC6-VIxYfgfdkwkEPSRmupPpwkE8EYrac1Sg93kJrTFkGpojPj1ofux0aIFXlnDtWE2NjGhTqeLufidLr5tSzKbCdYbMRQ"/>
+<!-- Badges Layer -->
+<div class="absolute top-3 left-3 flex flex-wrap gap-1.5 items-center">
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-primary font-label-caps text-label-caps uppercase shadow-sm font-semibold tracking-wider">
+            Under Construction (Q3 2026)
+          </span>
+<span class="px-2 py-0.5 rounded bg-surface/90 backdrop-blur text-secondary font-label-caps text-label-caps uppercase shadow-sm">
+            Sea-View
+          </span>
+</div>
+<button aria-label="Save to curated list" class="bookmark-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/85 backdrop-blur-md flex items-center justify-center text-primary hover:bg-surface shadow-sm transition-colors" onclick="toggleSave(this)">
+<span class="material-symbols-outlined text-[19px]">bookmark_border</span>
+</button>
+<div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-lg bg-primary/90 backdrop-blur text-surface shadow-md">
+<span class="font-label-caps text-label-caps text-secondary-fixed-dim uppercase tracking-wider block">Investment Range</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-primary">₹12.4 Cr - ₹26.0 Cr</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col">
+<div class="flex items-center gap-1.5 text-secondary mb-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span class="font-label-sm text-label-sm font-medium tracking-wide">Worli Promenade, Mumbai</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary font-medium tracking-tight mb-space-xs">
+          The Sovereign Estate
+        </h3>
+<div class="flex items-center gap-3 py-2 px-3 rounded-lg bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm mb-space-sm">
+<div class="flex items-center gap-1 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-secondary">king_bed</span>
+<span class="truncate">3, 4 &amp; 5 BHK Enclaves</span>
+</div>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<div class="flex items-center gap-1 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-secondary">square_foot</span>
+<span class="truncate">3,600 - 6,800 sq.ft.</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5 mb-space-md">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">deck</span> Sea-facing Terraces
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">spa</span> Private Wellness Spa
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">wine_bar</span> Sommelier Lounge
+          </span>
+</div>
+<div class="pt-space-xs flex flex-col gap-space-sm">
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant tracking-wider">RERA REGISTRATION</span>
+</div>
+<span class="font-label-caps text-label-caps text-primary font-semibold">PRM/KA/RERA/1251/308/PR/200115/003180</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex-1 py-3 px-4 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold text-center transition-all shadow-md active:scale-[0.99]">
+              View Property Dossier
+            </button>
+<button aria-label="Book Private Showing" class="w-12 h-12 flex items-center justify-center rounded-lg bg-secondary-container text-on-secondary-container hover:bg-secondary-fixed-dim transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Property 3: Aurelia Parkview Grand -->
+<article class="property-card flex flex-col w-full bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_12px_32px_-4px_rgba(15,42,68,0.05),0_4px_12px_-2px_rgba(201,162,77,0.04)] transition-transform duration-300" data-category="ready penthouse">
+<!-- Media Module -->
+<div class="relative w-full aspect-[16/10] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" data-alt="Refined boutique luxury apartment residence in Bandra West Mumbai surrounded by lush tropical landscaping and manicured private courtyard gardens, elegant French brass windows, limestone facade, afternoon sunlight, editorial architectural photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwOrxx0QQfpeW6Myjsb156Iecou2pHYzQH9KsIaS3FUInmzzJb7S_mjt9NWLjqsAf_OZ6Hud5SMK_OhpbdVGddU7Nvafl2tspGn-0hJG6dYIS3m5Sd5jB4okuqbWeYN6mHwaHWQtow0oy9NEwtJD1eIqEs_LYXs4ebQsLjBMrrjgiwPDNLYYThHOeLenwzSzsdGTX5mfm8qWVgMa0NhJ0xoCSiYV4yjjHJtn0jhW0"/>
+<!-- Badges Layer -->
+<div class="absolute top-3 left-3 flex flex-wrap gap-1.5 items-center">
+<span class="px-2.5 py-1 rounded bg-tertiary-container text-on-tertiary-container font-label-caps text-label-caps uppercase shadow-sm font-semibold tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">key</span> Ready for Possession
+          </span>
+</div>
+<button aria-label="Save to curated list" class="bookmark-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/85 backdrop-blur-md flex items-center justify-center text-primary hover:bg-surface shadow-sm transition-colors" onclick="toggleSave(this)">
+<span class="material-symbols-outlined text-[19px]">bookmark_border</span>
+</button>
+<div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-lg bg-primary/90 backdrop-blur text-surface shadow-md">
+<span class="font-label-caps text-label-caps text-secondary-fixed-dim uppercase tracking-wider block">Investment Range</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-primary">₹9.2 Cr - ₹15.8 Cr</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col">
+<div class="flex items-center gap-1.5 text-secondary mb-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span class="font-label-sm text-label-sm font-medium tracking-wide">Pali Hill, Bandra West</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary font-medium tracking-tight mb-space-xs">
+          Aurelia Parkview Grand
+        </h3>
+<div class="flex items-center gap-3 py-2 px-3 rounded-lg bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm mb-space-sm">
+<div class="flex items-center gap-1 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-secondary">king_bed</span>
+<span class="truncate">3 &amp; 4 BHK Garden Suites</span>
+</div>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<div class="flex items-center gap-1 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-secondary">square_foot</span>
+<span class="truncate">2,850 - 4,200 sq.ft.</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5 mb-space-md">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">yard</span> Private Zen Courtyard
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">ev_station</span> Dual EV Bay
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">security</span> Biometric Access
+          </span>
+</div>
+<div class="pt-space-xs flex flex-col gap-space-sm">
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant tracking-wider">RERA REGISTRATION</span>
+</div>
+<span class="font-label-caps text-label-caps text-primary font-semibold">PRM/KA/RERA/1251/309/PR/191104/002988</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex-1 py-3 px-4 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold text-center transition-all shadow-md active:scale-[0.99]">
+              View Property Dossier
+            </button>
+<button aria-label="Book Private Showing" class="w-12 h-12 flex items-center justify-center rounded-lg bg-secondary-container text-on-secondary-container hover:bg-secondary-fixed-dim transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Property 4: Aurelia Pinnacle Towers -->
+<article class="property-card flex flex-col w-full bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_12px_32px_-4px_rgba(15,42,68,0.05),0_4px_12px_-2px_rgba(201,162,77,0.04)] transition-transform duration-300" data-category="new">
+<!-- Media Module -->
+<div class="relative w-full aspect-[16/10] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" data-alt="Futuristic sustainable LEED Platinum certified commercial skyscraper in BKC Financial District, soaring glass facade with solar fins, double-height grand lobby with water wall and bronze sculptures, dusk corporate lighting with warm interior glow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGEAyjKh-FA9JDOYcjOC00pYjt01L-F3ZHWW7OSDeWtGZ0ToOkHHcFA-rxXkCZjw_b7Z9YLhylZOnYGlpkpfReKLcH91MaX2SCFbSh-0wZjf0t1qWm6NabLljEGkYVzS-s85m8YF3aptBDRnizsH_IRKK5DS-TkRRf-V3nRfG2QMTqqKn_kAywPRdoF6hJxQ7C-kqD33IC4z0kzINGNnSEjBQbyVuTHmHhn2GzV7s"/>
+<!-- Badges Layer -->
+<div class="absolute top-3 left-3 flex flex-wrap gap-1.5 items-center">
+<span class="px-2.5 py-1 rounded bg-surface/90 backdrop-blur text-primary font-label-caps text-label-caps uppercase shadow-sm font-semibold tracking-wider">
+            Commercial Landmark
+          </span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-label-caps text-label-caps uppercase shadow-sm">
+            LEED Platinum
+          </span>
+</div>
+<button aria-label="Save to curated list" class="bookmark-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/85 backdrop-blur-md flex items-center justify-center text-primary hover:bg-surface shadow-sm transition-colors" onclick="toggleSave(this)">
+<span class="material-symbols-outlined text-[19px]">bookmark_border</span>
+</button>
+<div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-lg bg-primary/90 backdrop-blur text-surface shadow-md">
+<span class="font-label-caps text-label-caps text-secondary-fixed-dim uppercase tracking-wider block">Investment Range</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-primary">₹6.5 Cr onwards</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col">
+<div class="flex items-center gap-1.5 text-secondary mb-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span class="font-label-sm text-label-sm font-medium tracking-wide">Bandra Kurla Complex (BKC)</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary font-medium tracking-tight mb-space-xs">
+          Aurelia Pinnacle Towers
+        </h3>
+<div class="flex items-center gap-3 py-2 px-3 rounded-lg bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm mb-space-sm">
+<div class="flex items-center gap-1 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-secondary">domain</span>
+<span class="truncate">Grade-A Corporate Suites</span>
+</div>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<div class="flex items-center gap-1 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-secondary">square_foot</span>
+<span class="truncate">1,800 - 15,000 sq.ft.</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5 mb-space-md">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">energy_savings_leaf</span> Carbon Neutral
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">meeting_room</span> Boardroom Suites
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">local_parking</span> Multi-tier Valet
+          </span>
+</div>
+<div class="pt-space-xs flex flex-col gap-space-sm">
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant tracking-wider">RERA REGISTRATION</span>
+</div>
+<span class="font-label-caps text-label-caps text-primary font-semibold">PRM/KA/RERA/1251/312/PR/220815/005120</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex-1 py-3 px-4 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold text-center transition-all shadow-md active:scale-[0.99]">
+              View Property Dossier
+            </button>
+<button aria-label="Book Private Showing" class="w-12 h-12 flex items-center justify-center rounded-lg bg-secondary-container text-on-secondary-container hover:bg-secondary-fixed-dim transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Empty State Container (Hidden by default, triggered when search has no matches) -->
+<div class="hidden flex-col items-center justify-center py-12 px-6 text-center bg-surface-container-lowest rounded-xl shadow-sm" id="noResultsState">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-secondary mb-3">
+<span class="material-symbols-outlined text-[32px]">apartment</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary font-semibold mb-1">
+        No Matching Developments
+      </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mb-4">
+        We couldn't locate any projects matching your criteria. Our private advisory desk has discreet off-market enclaves.
+      </p>
+<button class="py-2.5 px-5 rounded-lg bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold shadow-sm" onclick="resetSearchAndFilters()">
+        Clear Filters
+      </button>
+</div>
+</main>
+<!-- Advisory VIP Consultation Banner -->
+<section class="mt-space-xl mx-margin p-space-md rounded-xl bg-gradient-to-br from-primary via-primary-container to-primary text-on-primary shadow-lg relative overflow-hidden">
+<div class="relative z-10 flex flex-col">
+<span class="font-label-caps text-label-caps text-secondary-fixed tracking-widest uppercase mb-1">Private Client Advisory</span>
+<h4 class="font-headline-sm text-headline-sm text-on-primary mb-2">
+        Seeking an Unlisted Trophy Residence?
+      </h4>
+<p class="font-body-sm text-body-sm text-on-primary-container mb-4">
+        Our executive wealth advisors curate private penthouses and heritage plots not disclosed to the public market.
+      </p>
+<button class="w-fit py-2.5 px-5 rounded-lg bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold hover:bg-secondary-fixed-dim transition-all shadow-md">
+        Request Confidential Briefing
+      </button>
+</div>
+<!-- Architectural watermarked motif -->
+<div class="absolute -right-6 -bottom-6 opacity-10 pointer-events-none text-white">
+<span class="material-symbols-outlined text-[140px]">corporate_fare</span>
+</div>
+</section>
+</div>
+<!-- Micro-Interactions Client Script -->
+<script>
+  // Bookmark Toggling
+  function toggleSave(btn) {
+    const icon = btn.querySelector('.material-symbols-outlined');
+    const isSaved = icon.innerText === 'bookmark';
+    if (isSaved) {
+      icon.innerText = 'bookmark_border';
+      icon.style.fontVariationSettings = "'FILL' 0";
+      btn.classList.remove('text-secondary');
+      btn.classList.add('text-primary');
+    } else {
+      icon.innerText = 'bookmark';
+      icon.style.fontVariationSettings = "'FILL' 1";
+      btn.classList.remove('text-primary');
+      btn.classList.add('text-secondary');
+    }
+  }
+
+  // Filter Chips and Search
+  document.addEventListener('DOMContentLoaded', () => {
+    const chips = document.querySelectorAll('.filter-chip');
+    const cards = document.querySelectorAll('.property-card');
+    const searchInput = document.getElementById('propertySearchInput');
+    const clearBtn = document.getElementById('clearSearchBtn');
+    const counter = document.getElementById('resultsCounter');
+    const noResults = document.getElementById('noResultsState');
+
+    let currentFilter = 'all';
+
+    function applyFilters() {
+      const query = (searchInput.value || '').trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const category = card.getAttribute('data-category') || '';
+        const matchesCategory = (currentFilter === 'all') || category.includes(currentFilter);
+        const matchesSearch = query === '' || text.includes(query);
+
+        if (matchesCategory && matchesSearch) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      // Update counter
+      counter.textContent = `Showing ${visibleCount} Signature Project${visibleCount === 1 ? '' : 's'}`;
+
+      // Toggle no results state
+      if (visibleCount === 0) {
+        noResults.classList.remove('hidden');
+        noResults.classList.add('flex');
+      } else {
+        noResults.classList.add('hidden');
+        noResults.classList.remove('flex');
+      }
+
+      // Clear button visibility
+      if (query.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => {
+          c.classList.remove('bg-primary', 'text-on-primary');
+          c.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+        });
+        chip.classList.add('bg-primary', 'text-on-primary');
+        chip.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+
+        currentFilter = chip.getAttribute('data-category');
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      applyFilters();
+      searchInput.focus();
+    });
+
+    window.resetSearchAndFilters = () => {
+      searchInput.value = '';
+      currentFilter = 'all';
+      chips.forEach((c, idx) => {
+        if (idx === 0) {
+          c.classList.add('bg-primary', 'text-on-primary');
+          c.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+        } else {
+          c.classList.remove('bg-primary', 'text-on-primary');
+          c.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+        }
+      });
+      applyFilters();
+    };
+  });
+</script></main><aside class="fixed right-margin bottom-24 z-40 pb-safe"><a aria-label="Chat on WhatsApp" class="flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-[0_10px_24px_rgba(37,211,102,0.35)] hover:scale-105 active:scale-95 transition-all" href="#"><span class="material-symbols-outlined text-[28px]">chat</span></a></aside><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-secondary font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex flex-col items-center justify-center flex-1 h-full min-w-0 text-on-surface-variant hover:text-primary transition-colors" data-path="home-showcase" href="#"><span class="material-symbols-outlined text-[22px]">home</span><span class="font-label-sm text-label-sm truncate mt-0.5">Home</span></a><a aria-current="page" class="flex flex-col items-center justify-center flex-1 h-full min-w-0 transition-colors text-secondary font-semibold" data-path="properties-&amp;-developments-catalog" href="#"><span class="material-symbols-outlined text-[22px]">apartment</span><span class="font-label-sm text-label-sm truncate mt-0.5">Developments</span></a><a class="flex flex-col items-center justify-center flex-1 h-full min-w-0 text-on-surface-variant hover:text-primary transition-colors" data-path="flagship-property-detail" href="#"><span class="material-symbols-outlined text-[22px]">diamond</span><span class="font-label-sm text-label-sm truncate mt-0.5">Projects</span></a><a class="flex flex-col items-center justify-center flex-1 h-full min-w-0 text-on-surface-variant hover:text-primary transition-colors" data-path="about-&amp;-legacy" href="#"><span class="material-symbols-outlined text-[22px]">history_edu</span><span class="font-label-sm text-label-sm truncate mt-0.5">Legacy</span></a><a class="flex flex-col items-center justify-center flex-1 h-full min-w-0 text-on-surface-variant hover:text-primary transition-colors" data-path="client-portal-/-inquiries" href="#"><span class="material-symbols-outlined text-[22px]">shield_person</span><span class="font-label-sm text-label-sm truncate mt-0.5">Portal</span></a></div></nav></body></html>

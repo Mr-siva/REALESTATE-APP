@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>Aurelia Developers | Enterprise Admin Portal</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"tertiary-fixed": "#66ff8e", "primary-fixed": "#d1e4ff", primary: "#00152a", "tertiary-container": "#003011", "on-surface": "#0f1d29", outline: "#74777e", "inverse-on-surface": "#e8f2ff", tertiary: "#001906", "surface-container-low": "#edf4ff", "inverse-primary": "#b0c9ea", surface: "#f7f9ff", "on-background": "#0f1d29", "on-primary": "#ffffff", "surface-container": "#e2efff", "on-error-container": "#93000a", "on-error": "#ffffff", "primary-container": "#0f2a44", "outline-variant": "#c3c6ce", "on-tertiary-container": "#00a64b", "on-secondary-container": "#775804", "primary-fixed-dim": "#b0c9ea", "on-tertiary-fixed-variant": "#005322", "surface-variant": "#d6e4f5", "inverse-surface": "#24323f", "surface-bright": "#f7f9ff", "on-tertiary": "#ffffff", "surface-tint": "#48607d", "on-surface-variant": "#43474d", "secondary-container": "#fdd177", "surface-container-lowest": "#ffffff", error: "#ba1a1a", "error-container": "#ffdad6", secondary: "#795905", background: "#f7f9ff", "surface-container-highest": "#d6e4f5", "on-primary-fixed": "#001d36", "tertiary-fixed-dim": "#3de273", "surface-container-high": "#dbeafb", "on-tertiary-fixed": "#002109", "on-primary-fixed-variant": "#304864", "on-secondary-fixed-variant": "#5c4300", "on-primary-container": "#7992b1", "on-secondary-fixed": "#261a00", "secondary-fixed-dim": "#ebc168", "surface-dim": "#cddced", "secondary-fixed": "#ffdf9f", "on-secondary": "#ffffff"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"space-3xl": "6rem", "margin-tablet": "2.5rem", "space-xs": "0.25rem", margin: "1.25rem", gutter: "1.5rem", "gutter-desktop": "2rem", "space-xl": "2.5rem", "margin-desktop": "4rem", "space-lg": "1.5rem", "space-md": "1rem", "space-2xl": "4rem", "space-sm": "0.5rem"}, fontFamily: {"label-sm": ["Inter"], "display-hero-mobile": ["Playfair Display"], "label-caps": ["Inter"], "headline-sm": ["Playfair Display"], "headline-lg": ["Playfair Display"], "body-lg": ["Inter"], "headline-lg-mobile": ["Playfair Display"], "body-sm": ["Inter"], "display-hero": ["Playfair Display"], "headline-md": ["Playfair Display"], "label-md": ["Inter"], "body-md": ["Inter"], headline: ["Outfit"], display: ["Outfit"], body: ["Inter"], label: ["Inter"]}, fontSize: {"label-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}], "display-hero-mobile": ["36px", {lineHeight: "44px", letterSpacing: "-0.01em", fontWeight: "600"}], "label-caps": ["11px", {lineHeight: "16px", letterSpacing: "0.12em", fontWeight: "600"}], "headline-sm": ["22px", {lineHeight: "30px", fontWeight: "500"}], "headline-lg": ["40px", {lineHeight: "52px", letterSpacing: "-0.015em", fontWeight: "600"}], "body-lg": ["18px", {lineHeight: "30px", fontWeight: "400"}], "headline-lg-mobile": ["28px", {lineHeight: "36px", letterSpacing: "-0.01em", fontWeight: "600"}], "body-sm": ["14px", {lineHeight: "22px", fontWeight: "400"}], "display-hero": ["56px", {lineHeight: "68px", letterSpacing: "-0.02em", fontWeight: "600"}], "headline-md": ["30px", {lineHeight: "40px", fontWeight: "500"}], "label-md": ["14px", {lineHeight: "20px", fontWeight: "500"}], "body-md": ["16px", {lineHeight: "26px", fontWeight: "400"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-container"><aside class="fixed left-0 top-0 bottom-0 w-72 bg-primary-container z-50 flex flex-col justify-between shadow-[0_12px_32px_-4px_rgba(15,42,68,0.25)]"><div class="flex flex-col"><div class="h-20 px-space-lg flex items-center justify-between bg-primary/40"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-lg bg-gradient-to-br from-secondary-fixed to-secondary flex items-center justify-center shadow-md"><span class="material-symbols-outlined text-primary text-[20px]">apartment</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-primary tracking-tight leading-none">AURELIA</span><span class="font-label-caps text-label-caps text-secondary-fixed-dim uppercase tracking-widest mt-1">Developers</span></div></div><span class="px-space-xs py-0.5 rounded text-[10px] font-label-caps uppercase bg-primary-fixed-dim/20 text-primary-fixed">Admin</span></div><div class="px-space-md py-space-sm"><p class="px-space-sm pt-space-md pb-space-xs font-label-caps text-label-caps uppercase tracking-wider text-on-primary-container/70">Enterprise Core</p><nav class="flex flex-col gap-1" data-active-classes="bg-secondary-container text-on-secondary-container font-semibold shadow-sm"><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-all font-label-md text-label-md" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-all font-label-md text-label-md" data-path="properties-management" href="#"><span class="material-symbols-outlined text-[20px]">real_estate_agent</span><span>Properties</span></a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-all font-label-md text-label-md" data-path="leads-&amp;-enquiries" href="#"><span class="material-symbols-outlined text-[20px]">call</span><span>Leads &amp; Enquiries</span></a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-all font-label-md text-label-md" data-path="users-management" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span>Users &amp; Patrons</span></a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-all font-label-md text-label-md" data-path="careers-management" href="#"><span class="material-symbols-outlined text-[20px]">badge</span><span>Careers</span></a></nav><p class="px-space-sm pt-space-lg pb-space-xs font-label-caps text-label-caps uppercase tracking-wider text-on-primary-container/70">Intelligence</p><nav class="flex flex-col gap-1" data-active-classes="bg-secondary-container text-on-secondary-container font-semibold shadow-sm"><a aria-current="page" class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg transition-all bg-secondary-container text-on-secondary-container font-semibold shadow-sm" data-path="ai-assistant" href="#"><span class="material-symbols-outlined text-[20px]">smart_toy</span><div class="flex items-center justify-between flex-1"><span>AI Assistant</span><span class="px-1.5 py-0.5 rounded-full text-[10px] font-label-caps bg-tertiary-container text-on-tertiary-container">Active</span></div></a></nav></div></div><div class="p-space-md m-space-md rounded-xl bg-primary/60 flex items-center justify-between"><div class="flex items-center gap-space-sm overflow-hidden"><div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-primary font-semibold text-xs shrink-0">AD</div><div class="flex flex-col truncate"><span class="font-label-sm text-label-sm text-on-primary font-medium truncate">Executive Suite</span><span class="font-label-caps text-label-caps text-on-primary-container truncate">RERA #DXB-9482</span></div></div><a class="text-on-primary-container hover:text-secondary-fixed transition-colors" data-path="admin-login" href="#"><span class="material-symbols-outlined text-[20px]">logout</span></a></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-20 bg-surface-container-lowest/90 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(15,42,68,0.04)]"><div class="h-20 w-full px-space-xl flex items-center justify-between gap-space-lg"><div class="flex-1 max-w-xl"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3.5 text-outline text-[20px]">search</span><input class="w-full pl-11 pr-4 py-2 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-secondary/30 transition-all" placeholder="Search inventory, unit ID, buyer name, or reference..." type="text"/></div></div><div class="flex items-center gap-space-lg shrink-0"><div class="hidden xl:flex items-center gap-space-lg px-space-md py-1.5 rounded-lg bg-surface-container-low"><div class="flex items-center gap-2"><span class="font-label-caps text-label-caps uppercase text-outline">Inventory</span><span class="font-label-md text-label-md text-on-surface font-semibold">482 Units</span></div><div class="h-4 w-px bg-outline-variant"></div><div class="flex items-center gap-2"><span class="font-label-caps text-label-caps uppercase text-outline">Active Leads</span><span class="font-label-md text-label-md text-secondary font-semibold">148 Hot</span></div><div class="h-4 w-px bg-outline-variant"></div><div class="flex items-center gap-2"><span class="font-label-caps text-label-caps uppercase text-outline">Target Rev</span><span class="font-label-md text-label-md text-on-surface font-semibold">$42.8M</span></div></div><div class="flex items-center gap-space-sm"><button aria-label="Notifications" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span></button><button aria-label="Help &amp; Guides" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">help_outline</span></button></div><div class="h-8 w-px bg-outline-variant"></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right hidden sm:flex"><span class="font-label-md text-label-md text-on-surface font-semibold">Arch. Julian Vance</span><span class="font-label-caps text-label-caps text-outline uppercase">Director of Operations</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="w-full pt-20 px-space-xl pb-space-2xl min-h-screen bg-surface"><div class="flex flex-col w-full">
+<!-- Top Command Context Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between pb-space-lg gap-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-sm mb-1">
+<span class="px-2 py-0.5 rounded-full text-label-caps font-label-caps uppercase bg-secondary-container text-on-secondary-container tracking-wider flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+          Neural Engine v4.2 Active
+        </span>
+<span class="text-outline text-label-sm font-label-sm">RERA Enterprise Synchronized</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Aurelia AI Executive Intelligence</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl mt-0.5">
+        Natural language telemetry on ultra-luxury pipeline velocity, patron engagement, chauffeured site inspections, and inventory allocation.
+      </p>
+</div>
+<!-- Telemetry Badges & Global Actions -->
+<div class="flex items-center gap-space-sm self-start lg:self-center shrink-0">
+<div class="hidden sm:flex flex-col items-end px-space-md py-2 bg-surface-container-lowest rounded-xl shadow-sm">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Model Latency</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">bolt</span>
+          120ms · 99.98% Confidence
+        </span>
+</div>
+<button class="flex items-center gap-2 px-space-md py-2.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-variant transition-colors font-label-md text-label-md shadow-sm" id="reset-session-btn">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+<span>Reset Context</span>
+</button>
+<button class="flex items-center gap-2 px-space-md py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-all font-label-md text-label-md shadow-md">
+<span class="material-symbols-outlined text-[18px]">download_for_offline</span>
+<span>Export Brief</span>
+</button>
+</div>
+</div>
+<!-- Interactive Prompt Suggestion Chips -->
+<div class="mb-space-lg">
+<div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+<span class="text-label-caps font-label-caps uppercase text-outline tracking-wider shrink-0 flex items-center gap-1 pl-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">auto_awesome</span> Suggested:
+      </span>
+<button class="prompt-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-all text-label-sm font-label-sm shadow-sm flex items-center gap-1.5" data-query="How many users logged in today?">
+<span class="material-symbols-outlined text-[16px] text-secondary">history_toggle_off</span>
+<span>How many users logged in today?</span>
+</button>
+<button class="prompt-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-all text-label-sm font-label-sm shadow-sm flex items-center gap-1.5" data-query="Top 5 most viewed properties this week">
+<span class="material-symbols-outlined text-[16px] text-secondary">trending_up</span>
+<span>Top 5 most viewed properties this week</span>
+</button>
+<button class="prompt-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-all text-label-sm font-label-sm shadow-sm flex items-center gap-1.5" data-query="Pending site visits">
+<span class="material-symbols-outlined text-[16px] text-secondary">directions_car</span>
+<span>Pending site visits</span>
+</button>
+<button class="prompt-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-all text-label-sm font-label-sm shadow-sm flex items-center gap-1.5" data-query="Compare sign-ups this week vs last week">
+<span class="material-symbols-outlined text-[16px] text-secondary">compare_arrows</span>
+<span>Compare sign-ups this week vs last week</span>
+</button>
+<button class="prompt-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-all text-label-sm font-label-sm shadow-sm flex items-center gap-1.5" data-query="Summarize high-net-worth inquiries over ₹25 Cr">
+<span class="material-symbols-outlined text-[16px] text-secondary">diamond</span>
+<span>Summarize high-net-worth inquiries over ₹25 Cr</span>
+</button>
+</div>
+</div>
+<!-- Main Asymmetric Workspace Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT PANEL: Conversation Stream & Intelligence Composer (Col 7) -->
+<div class="xl:col-span-7 flex flex-col gap-space-md">
+<!-- Chat Conversation History Stream -->
+<div class="flex flex-col gap-space-md" id="chat-stream">
+<!-- QUERY 1: Users Logged In -->
+<div class="flex flex-col gap-2">
+<!-- Executive User Query Bubble -->
+<div class="flex items-start justify-end gap-space-sm pl-12">
+<div class="bg-primary text-on-primary rounded-2xl rounded-tr-sm px- space-md py-3 shadow-md max-w-lg">
+<p class="font-body-md text-body-md">How many users logged in today?</p>
+<div class="flex items-center justify-end gap-1 mt-1 text-primary-fixed-dim/70">
+<span class="font-label-caps text-[10px]">Today, 09:42 AM</span>
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-primary font-semibold text-xs shrink-0 shadow-sm">
+              JV
+            </div>
+</div>
+<!-- AI Intelligence Response -->
+<div class="flex items-start gap-space-sm pr-6">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-container to-primary flex items-center justify-center text-secondary-fixed shrink-0 shadow-md">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest rounded-2xl rounded-tl-sm p-space-lg shadow-sm flex flex-col gap-space-md">
+<!-- Text Explanation -->
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-caps text-label-caps uppercase text-secondary font-semibold tracking-wider">Aurelia Telemetry Engine</span>
+<span class="font-label-caps text-[10px] text-outline">Real-Time Sync (UTC+5:30)</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+<span class="font-semibold text-primary">142 distinct patrons</span> logged in today (23 Nov 2026), representing an <span class="font-semibold text-on-tertiary-container bg-tertiary-container/10 px-1.5 py-0.5 rounded">+18.4% uptick</span> compared to yesterday's baseline (120 patrons).
+                </p>
+</div>
+<!-- Inline Visual Artifact: Mini Hourly Distribution Bar Chart -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Patron Login Surge (Hourly Distribution)</span>
+<span class="font-label-caps text-label-caps text-outline uppercase">Peak: 11:00 AM - 01:00 PM</span>
+</div>
+<!-- Pure SVG Metric Bar Chart -->
+<div class="w-full h-24 pt-2">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 460 70">
+<defs>
+<lineargradient id="primaryGoldGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#ebc168"></stop>
+<stop offset="100%" stop-color="#795905"></stop>
+</lineargradient>
+<lineargradient id="navyBarGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#304864"></stop>
+<stop offset="100%" stop-color="#0f2a44"></stop>
+</lineargradient>
+</defs>
+<!-- Grid hairlines -->
+<line stroke="#d6e4f5" stroke-dasharray="2,2" stroke-width="0.8" x1="0" x2="460" y1="15" y2="15"></line>
+<line stroke="#d6e4f5" stroke-dasharray="2,2" stroke-width="0.8" x1="0" x2="460" y1="40" y2="40"></line>
+<line stroke="#c3c6ce" stroke-width="1" x1="0" x2="460" y1="65" y2="65"></line>
+<!-- Bars -->
+<rect fill="url(#navyBarGrad)" height="13" opacity="0.6" rx="3" width="22" x="15" y="52"></rect>
+<rect fill="url(#navyBarGrad)" height="21" opacity="0.7" rx="3" width="22" x="52" y="44"></rect>
+<rect fill="url(#navyBarGrad)" height="33" opacity="0.8" rx="3" width="22" x="89" y="32"></rect>
+<rect fill="url(#navyBarGrad)" height="41" rx="3" width="22" x="126" y="24"></rect>
+<rect fill="url(#primaryGoldGrad)" height="55" rx="3" width="22" x="163" y="10"></rect> <!-- Peak 1 -->
+<rect fill="url(#primaryGoldGrad)" height="57" rx="3" width="22" x="200" y="8"></rect> <!-- Peak 2 -->
+<rect fill="url(#navyBarGrad)" height="39" rx="3" width="22" x="237" y="26"></rect>
+<rect fill="url(#navyBarGrad)" height="35" rx="3" width="22" x="274" y="30"></rect>
+<rect fill="url(#navyBarGrad)" height="43" rx="3" width="22" x="311" y="22"></rect>
+<rect fill="url(#primaryGoldGrad)" height="51" rx="3" width="22" x="348" y="14"></rect> <!-- Evening surge -->
+<rect fill="url(#navyBarGrad)" height="36" rx="3" width="22" x="385" y="29"></rect>
+<rect fill="url(#navyBarGrad)" height="17" opacity="0.5" rx="3" width="22" x="422" y="48"></rect>
+</svg>
+</div>
+<div class="flex justify-between font-label-caps text-[10px] text-outline px-1">
+<span>06:00</span>
+<span>08:00</span>
+<span>10:00</span>
+<span>12:00 PM</span>
+<span>14:00</span>
+<span>16:00</span>
+<span>18:00</span>
+<span>20:00</span>
+<span>22:00</span>
+</div>
+</div>
+<!-- Mini breakdown table -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="p-space-sm bg-surface rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">phone_iphone</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Phone OTP Authenticated</span>
+</div>
+<span class="font-label-md text-label-md font-bold text-on-surface">94 patrons (66.2%)</span>
+</div>
+<div class="p-space-sm bg-surface rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">mail</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Encrypted Email SSO</span>
+</div>
+<span class="font-label-md text-label-md font-bold text-on-surface">48 patrons (33.8%)</span>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex items-center justify-between pt-space-xs text-outline font-label-caps text-label-caps">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary-fixed-dim">verified</span>
+                  Verified against Auth0 &amp; Enterprise LDAP
+                </span>
+<div class="flex items-center gap-2">
+<button class="hover:text-primary transition-colors flex items-center gap-1" onclick="loadInspectorData('logins')">
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+<span>Inspect Raw Log</span>
+</button>
+<button class="hover:text-primary transition-colors" title="Copy data">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- QUERY 2: Top 5 Properties -->
+<div class="flex flex-col gap-2">
+<!-- Executive User Query Bubble -->
+<div class="flex items-start justify-end gap-space-sm pl-12">
+<div class="bg-primary text-on-primary rounded-2xl rounded-tr-sm px-space-md py-3 shadow-md max-w-lg">
+<p class="font-body-md text-body-md">Top 5 most viewed properties this week</p>
+<div class="flex items-center justify-end gap-1 mt-1 text-primary-fixed-dim/70">
+<span class="font-label-caps text-[10px]">Today, 10:15 AM</span>
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-primary font-semibold text-xs shrink-0 shadow-sm">
+              JV
+            </div>
+</div>
+<!-- AI Intelligence Response -->
+<div class="flex items-start gap-space-sm pr-6">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-container to-primary flex items-center justify-center text-secondary-fixed shrink-0 shadow-md">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest rounded-2xl rounded-tl-sm p-space-lg shadow-sm flex flex-col gap-space-md">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-caps text-label-caps uppercase text-secondary font-semibold tracking-wider">Aurelia Telemetry Engine</span>
+<span class="font-label-caps text-[10px] text-outline">7-Day Aggregation</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+                  Here are the top performing residential enclaves ranked by unique patron views, private brochure requests, and VIP viewing conversions:
+                </p>
+</div>
+<!-- Inline Property Performance Table -->
+<div class="overflow-x-auto rounded-xl bg-surface-container-low p-1">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="text-on-surface-variant font-label-caps text-label-caps uppercase">
+<th class="py-2.5 px-3">Property Enclave</th>
+<th class="py-2.5 px-3">Views</th>
+<th class="py-2.5 px-3">HNW Inquiries</th>
+<th class="py-2.5 px-3 text-right">Conv. Rate</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-2.5 px-3 font-semibold text-on-surface flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg overflow-hidden shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Architectural photograph of luxury modern high-rise skyscraper with cantilevered glass balconies and warm ambient sunset reflections against pristine water" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdILnvXoEZ3BCSZvwyfV3onqH3GPO0_ebrjcT76KozSe3bycBibuDwNdQ4eNWTGfjFcUtV6R6-OlD28kx9bAdR9_J0RelYAG2Y3U5CLaaebQpDMeK6XBb8E7g62-_zd-OlAiGvXzNsyJcotity2rkBRRvydwIi0Vn1SxetRVPeTGnf826dHtqBxJjOJXF2s8r7Pu39X21wwsrxEet61ndEcffxJtYRr1Qbb78rpKE"/>
+</div>
+<div>
+<p class="font-headline-sm text-[14px] leading-tight text-primary">The Aurelia Crown Penthouse</p>
+<span class="text-[11px] text-outline font-label-sm">Worli Sea Face · ₹72.5 Cr</span>
+</div>
+</td>
+<td class="py-2.5 px-3 font-medium text-on-surface">2,840</td>
+<td class="py-2.5 px-3">
+<span class="inline-flex items-center gap-1 text-secondary font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 42 VIPs
+                        </span>
+</td>
+<td class="py-2.5 px-3 text-right font-semibold text-on-tertiary-container">4.82%</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-2.5 px-3 font-semibold text-on-surface flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg overflow-hidden shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Ultra-luxury tropical villa with infinity swimming pool surrounded by landscaped royal palm trees and limestone facade under soft morning sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvoz1h3o8oMLgsoHge0kxhM7x_a3-hbeP-ReFRwetq1thlOw0HvnEZNxiRnf_4t0GltItiWQSL2HCUNW6SrqU1k0gM6WiNDHfTex-TMzBKMSTmFVv1eD-JRBC61NunnGOmVqyu9Im04cKtEwg6GlCJ8udvsTNnraNRLwAmQzG5hE3pldUV3_W69oB2J8-Eyt4_pQIEy8VRa43cvVQkWkWkwc7-vf9mq4H3bsy4Z3c"/>
+</div>
+<div>
+<p class="font-headline-sm text-[14px] leading-tight text-primary">Villas on the Palm Grove</p>
+<span class="text-[11px] text-outline font-label-sm">Alibaug Coastal · ₹28.0 Cr</span>
+</div>
+</td>
+<td class="py-2.5 px-3 font-medium text-on-surface">2,115</td>
+<td class="py-2.5 px-3">
+<span class="inline-flex items-center gap-1 text-secondary font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 31 VIPs
+                        </span>
+</td>
+<td class="py-2.5 px-3 text-right font-semibold text-on-tertiary-container">3.95%</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-2.5 px-3 font-semibold text-on-surface flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg overflow-hidden shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Modernist concrete and bronze luxury estate architecture surrounded by manicured minimalist Zen water features and ambient warm architectural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqCWIUyzB7P3NXYyeSkkZxe04cgxnv9ny88pAwdGG1bakX7rG-vYKodcqs4lAXrEgOxWnIzyzVGzIZ6Ei3dfMkj5gq9T3IU7dMkGQsrnHv1xuBudTZlrb0Ng6FdKWP37kMBtLf8obgAe8Edt2oL-iruZ7zUqfedmUfVpFReL4jBRMkPpln-TJ9yXI06J5RSyHUvLuiteI51fzr1Tru7SnaieDqJdsbYzZG5DB2Ys4"/>
+</div>
+<div>
+<p class="font-headline-sm text-[14px] leading-tight text-primary">The Sanctuary Residences</p>
+<span class="text-[11px] text-outline font-label-sm">Bandra West · ₹34.5 Cr</span>
+</div>
+</td>
+<td class="py-2.5 px-3 font-medium text-on-surface">1,890</td>
+<td class="py-2.5 px-3">
+<span class="inline-flex items-center gap-1 text-secondary font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 24 VIPs
+                        </span>
+</td>
+<td class="py-2.5 px-3 text-right font-semibold text-on-tertiary-container">3.41%</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-2.5 px-3 font-semibold text-on-surface flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg overflow-hidden shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="High-end penthouse grand interior living room with double height ceiling floor to ceiling windows overlooking sprawling ocean horizon and skyline" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGzB3WAPOsEBlGgVTU0hW4FCaIWp-MZ5m1v22Aen9_OutWF2Hm-DYTVgBCzx5mnV7vaJ_3Pw_bghQe4_Fr92XbLVv97CWJ8VQeBkwdds9tWGunAuh9trNO4iKQKEmHTXkXFXFGTOG8z98BK9D0w0AGSOsnm5EORGDIc9E622nWiFZ45UraxmdvwKv4risCAjiJu73bdE7tNXjcmDdav8d_d_bqwW6LdpbMHLHroEI"/>
+</div>
+<div>
+<p class="font-headline-sm text-[14px] leading-tight text-primary">Skyline Horizon Tower B</p>
+<span class="text-[11px] text-outline font-label-sm">Lower Parel · ₹19.2 Cr</span>
+</div>
+</td>
+<td class="py-2.5 px-3 font-medium text-on-surface">1,420</td>
+<td class="py-2.5 px-3">
+<span class="inline-flex items-center gap-1 text-outline font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span> 18 VIPs
+                        </span>
+</td>
+<td class="py-2.5 px-3 text-right font-semibold text-on-surface-variant">2.80%</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-2.5 px-3 font-semibold text-on-surface flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg overflow-hidden shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Chic boutique luxury residence exterior featuring Italian travertine marble walls landscaped bronze gates and warm ambient exterior downlighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX6lSIGFiuKFMVgY-4x883Z0zyqDbmbXmAy5gJSsLb71f3pbDDkvbaC1djwn7TcYwI3ys2ntu3uu8m-TpQSAZG5UKLdyzpDjWShuHBhQJlBuFO8fYBu_OFM6cuOn6DaDnIk7gRfW-h9Zu9xAf_XanTwOrDu4zUV8Gh766FW7ga5RMcMlU-W6TRlRSNcTAMhr2uqtS9OPrngu7F91sCsUclHic9C2JXukGAA4eupo8"/>
+</div>
+<div>
+<p class="font-headline-sm text-[14px] leading-tight text-primary">The Regency Estate Duplex</p>
+<span class="text-[11px] text-outline font-label-sm">Juhu Beach · ₹45.0 Cr</span>
+</div>
+</td>
+<td class="py-2.5 px-3 font-medium text-on-surface">1,208</td>
+<td class="py-2.5 px-3">
+<span class="inline-flex items-center gap-1 text-secondary font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 19 VIPs
+                        </span>
+</td>
+<td class="py-2.5 px-3 text-right font-semibold text-on-tertiary-container">3.12%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Action Bar -->
+<div class="flex items-center justify-between pt-space-xs text-outline font-label-caps text-label-caps">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">trending_up</span>
+                  Traffic driven 58% by Private Direct Invitation
+                </span>
+<div class="flex items-center gap-2">
+<button class="hover:text-primary transition-colors flex items-center gap-1" onclick="loadInspectorData('topProperties')">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Send to Inspector</span>
+</button>
+<button class="hover:text-primary transition-colors" title="Download CSV">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- QUERY 3: Pending Site Visits -->
+<div class="flex flex-col gap-2">
+<!-- Executive User Query Bubble -->
+<div class="flex items-start justify-end gap-space-sm pl-12">
+<div class="bg-primary text-on-primary rounded-2xl rounded-tr-sm px-space-md py-3 shadow-md max-w-lg">
+<p class="font-body-md text-body-md">Pending site visits</p>
+<div class="flex items-center justify-end gap-1 mt-1 text-primary-fixed-dim/70">
+<span class="font-label-caps text-[10px]">Today, 11:20 AM</span>
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-primary font-semibold text-xs shrink-0 shadow-sm">
+              JV
+            </div>
+</div>
+<!-- AI Intelligence Response -->
+<div class="flex items-start gap-space-sm pr-6">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-container to-primary flex items-center justify-center text-secondary-fixed shrink-0 shadow-md">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest rounded-2xl rounded-tl-sm p-space-lg shadow-sm flex flex-col gap-space-md">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-caps text-label-caps uppercase text-secondary font-semibold tracking-wider">Concierge Protocol Dispatch</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-label-caps uppercase bg-primary-fixed-dim/30 text-primary-fixed-variant font-bold">9 Scheduled Today</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+                  You have <span class="font-semibold text-primary">9 pending chauffeured site visits</span> scheduled for today and <span class="font-semibold text-secondary">25 later this week</span>. 3 visits require executive host protocol clearance:
+                </p>
+</div>
+<!-- Inline Schedule Card List -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+<!-- Card 1 -->
+<div class="p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between shadow-sm cursor-pointer" onclick="inspectVisit('Mrs. Rajesh Singhania')">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="px-1.5 py-0.5 rounded text-[10px] font-label-caps uppercase bg-secondary-fixed text-on-secondary-fixed font-bold">14:00 PM</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<h2 class="font-headline-sm text-[15px] font-semibold text-primary leading-tight">Mrs. Rajesh Singhania</h2>
+<p class="font-label-caps text-[11px] text-secondary mt-0.5">Family Office Principal</p>
+<div class="mt-3 flex flex-col gap-1 text-on-surface-variant font-label-sm text-[12px]">
+<span class="flex items-center gap-1.5 text-on-surface font-medium truncate">
+<span class="material-symbols-outlined text-[15px] text-outline">apartment</span>
+                        Crown Penthouse B
+                      </span>
+<span class="flex items-center gap-1.5 text-outline">
+<span class="material-symbols-outlined text-[15px]">directions_car</span>
+                        Rolls-Royce Ghost · Chauffeur
+                      </span>
+</div>
+</div>
+<div class="pt-3 mt-3 flex items-center justify-between border-t border-surface-container/60">
+<span class="font-label-caps text-[10px] text-outline uppercase">RM: Kabir Merchant</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">arrow_forward</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between shadow-sm cursor-pointer" onclick="inspectVisit('Dr. Alistair Chen')">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="px-1.5 py-0.5 rounded text-[10px] font-label-caps uppercase bg-primary text-on-primary font-bold">16:30 PM</span>
+<span class="material-symbols-outlined text-[16px] text-outline">flight_takeoff</span>
+</div>
+<h2 class="font-headline-sm text-[15px] font-semibold text-primary leading-tight">Dr. Alistair Chen</h2>
+<p class="font-label-caps text-[11px] text-secondary mt-0.5">Global Biotech Founder</p>
+<div class="mt-3 flex flex-col gap-1 text-on-surface-variant font-label-sm text-[12px]">
+<span class="flex items-center gap-1.5 text-on-surface font-medium truncate">
+<span class="material-symbols-outlined text-[15px] text-outline">villa</span>
+                        The Sanctuary · Villa 4
+                      </span>
+<span class="flex items-center gap-1.5 text-outline">
+<span class="material-symbols-outlined text-[15px]">helicopter</span>
+                        Helipad Transfer Arranged
+                      </span>
+</div>
+</div>
+<div class="pt-3 mt-3 flex items-center justify-between border-t border-surface-container/60">
+<span class="font-label-caps text-[10px] text-outline uppercase">RM: Sana Merchant</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">arrow_forward</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between shadow-sm cursor-pointer" onclick="inspectVisit('Ananya Piramal')">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="px-1.5 py-0.5 rounded text-[10px] font-label-caps uppercase bg-surface-container-high text-on-surface font-bold">18:00 PM</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">wine_bar</span>
+</div>
+<h2 class="font-headline-sm text-[15px] font-semibold text-primary leading-tight">Ananya Piramal</h2>
+<p class="font-label-caps text-[11px] text-secondary mt-0.5">Private Equity Partner</p>
+<div class="mt-3 flex flex-col gap-1 text-on-surface-variant font-label-sm text-[12px]">
+<span class="flex items-center gap-1.5 text-on-surface font-medium truncate">
+<span class="material-symbols-outlined text-[15px] text-outline">cottage</span>
+                        Palm Grove Estate #02
+                      </span>
+<span class="flex items-center gap-1.5 text-outline">
+<span class="material-symbols-outlined text-[15px]">verified_user</span>
+                        High Security Private Tour
+                      </span>
+</div>
+</div>
+<div class="pt-3 mt-3 flex items-center justify-between border-t border-surface-container/60">
+<span class="font-label-caps text-[10px] text-outline uppercase">RM: Tarun Mehta</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex items-center justify-between pt-space-xs text-outline font-label-caps text-label-caps">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">event_seat</span>
+                  Concierge Fleet &amp; Security Escorts Assigned
+                </span>
+<div class="flex items-center gap-2">
+<button class="hover:text-primary transition-colors flex items-center gap-1" onclick="loadInspectorData('siteVisits')">
+<span class="material-symbols-outlined text-[16px]">map</span>
+<span>View Fleet Schedule</span>
+</button>
+<button class="hover:text-primary transition-colors" title="Sync calendar">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- QUERY COMPOSER: Bottom Fixed Input Box -->
+<div class="sticky bottom-4 z-20 mt-space-md">
+<div class="bg-surface-container-lowest rounded-2xl shadow-[0_16px_40px_-8px_rgba(15,42,68,0.18)] p-2">
+<form class="flex flex-col gap-2" id="ai-query-form">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[22px] text-secondary ml-3 shrink-0">smart_toy</span>
+<input autocomplete="off" class="w-full bg-transparent px-3 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none" id="query-input" placeholder="Ask Aurelia Intelligence about pipeline velocity, buyers, or units..." type="text"/>
+<div class="flex items-center gap-1 mr-1 shrink-0">
+<button class="p-2 text-outline hover:text-primary hover:bg-surface-container-low rounded-lg transition-colors" title="Attach Telemetry Data or PDF" type="button">
+<span class="material-symbols-outlined text-[20px]">attach_file</span>
+</button>
+<button class="p-2 text-outline hover:text-secondary hover:bg-surface-container-low rounded-lg transition-colors" id="voice-mic-btn" title="Voice Dictation" type="button">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+<button class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md shadow-md transition-all" type="submit">
+<span>Ask Aurelia</span>
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</button>
+</div>
+</div>
+<!-- Query Metadata / Micro-shortcuts -->
+<div class="flex items-center justify-between px-3 pt-1 pb-1 text-outline font-label-caps text-[11px]">
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span> RERA Audit Vault Connected
+                </span>
+<span>•</span>
+<span>Multi-tier Encryption</span>
+</div>
+<div class="flex items-center gap-2">
+<span>Press <kbd class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface text-[10px] font-mono">Return ↵</kbd></span>
+</div>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- RIGHT PANEL: Live Generated Artifacts / Data Inspector (Col 5) -->
+<div class="xl:col-span-5 flex flex-col gap-space-md sticky top-24">
+<!-- Top Inspector Card Container -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<!-- Inspector Card Header -->
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-container">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">insights</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-[16px] text-primary font-bold" id="inspector-title">Interactive Telemetry Artifact</h2>
+<p class="font-label-caps text-[10px] text-outline uppercase tracking-wider" id="inspector-subtitle">Focused Analysis · Property Enclaves</p>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors" id="toggle-filter-btn" title="Toggle Filters">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors" title="Full Screen View">
+<span class="material-symbols-outlined text-[18px]">fullscreen</span>
+</button>
+</div>
+</div>
+<!-- Dynamic Inspector Content Area (Populated / Updated via JS) -->
+<div class="flex flex-col gap-space-md" id="inspector-body">
+<!-- Key Metric KPI Quad -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase">Active Pipeline Value</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold mt-1">₹384.2 Cr</span>
+<span class="font-label-sm text-[11px] text-on-tertiary-container mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">arrow_upward</span> +14.2% this quarter
+              </span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase">High Net-Worth Patron Match</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-bold mt-1">91.4%</span>
+<span class="font-label-sm text-[11px] text-outline mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check</span> KYC Level 3 Verified
+              </span>
+</div>
+</div>
+<!-- Visual Breakdown: SVG Donut Chart for Portfolio Traffic Share -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Weekly Inquiry Share by Development</span>
+<span class="font-label-caps text-[10px] text-outline uppercase">134 Inquiries Total</span>
+</div>
+<div class="flex items-center gap-space-md">
+<!-- SVG Donut Chart -->
+<div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 100 100">
+<!-- Background circle -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#d6e4f5" stroke-width="12"></circle>
+<!-- Segments (circumference approx 238.76) -->
+<!-- Aurelia Crown: 38% -> 90.7 -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#795905" stroke-dasharray="90.7 238.8" stroke-dashoffset="0" stroke-width="12"></circle>
+<!-- Palm Grove: 28% -> 66.8 -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#0f2a44" stroke-dasharray="66.8 238.8" stroke-dashoffset="-90.7" stroke-width="12"></circle>
+<!-- Sanctuary: 22% -> 52.5 -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#48607d" stroke-dasharray="52.5 238.8" stroke-dashoffset="-157.5" stroke-width="12"></circle>
+<!-- Remaining: 12% -> 28.6 -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#b0c9ea" stroke-dasharray="28.6 238.8" stroke-dashoffset="-210" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="font-headline-sm text-[16px] font-bold text-primary leading-none">134</span>
+<span class="font-label-caps text-[9px] text-outline uppercase">Deals</span>
+</div>
+</div>
+<!-- Legend -->
+<div class="flex flex-col gap-1.5 flex-1 min-w-0">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="flex items-center gap-1.5 truncate text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+<span class="truncate">Aurelia Crown</span>
+</span>
+<span class="font-semibold text-primary">38%</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="flex items-center gap-1.5 truncate text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container shrink-0"></span>
+<span class="truncate">Palm Grove</span>
+</span>
+<span class="font-semibold text-primary">28%</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="flex items-center gap-1.5 truncate text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-tint shrink-0"></span>
+<span class="truncate">The Sanctuary</span>
+</span>
+<span class="font-semibold text-primary">22%</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="flex items-center gap-1.5 truncate text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-inverse-primary shrink-0"></span>
+<span class="truncate">Other Enclaves</span>
+</span>
+<span class="font-semibold text-primary">12%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Featured Inspection Spotlight: Aurelia Crown Penthouse -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-secondary uppercase font-semibold">Priority Enclave Telemetry</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-label-caps uppercase bg-tertiary-container text-on-tertiary-container font-semibold">
+                RERA #P51900008472
+              </span>
+</div>
+<!-- Property Preview Media Card -->
+<div class="relative w-full h-36 rounded-lg overflow-hidden group shadow-inner">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Photorealistic architectural visualization of luxury Indian skyscraper terrace overlooking the sea at golden hour with teak wood flooring, bronze sculptures, and infinity pool" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4j6Lg4PsowFzrLzVTIsNk5OuUuLWaKvCHgHXBI5soUhIZineg1PioMnQHX_eKyQcoS6BxlW0XcebPldKCFK4owww9apUFiZC4-LeWMNczyIyTIzYN7GYGU76iXcvWjW3MdWAoQo876E6iCMW8P7i6RffSVI7ss9E15SbA6Psh_LxPFXyhmUZU5MP-pe1kzobSjbCAgnuSCffNareXAfC2IdKNt1cJIybVMNbALUs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent flex flex-col justify-end p-3 text-on-primary">
+<span class="font-label-caps text-[10px] uppercase text-secondary-fixed tracking-wider">Penthouse Suite 48A • 11,200 sq.ft</span>
+<span class="font-headline-sm text-[16px] font-bold leading-tight">The Aurelia Crown Sky Residence</span>
+</div>
+</div>
+<!-- Parameters Grid -->
+<div class="grid grid-cols-3 gap-2 text-center pt-1 font-label-sm text-label-sm">
+<div class="p-2 rounded-lg bg-surface-container-lowest">
+<span class="text-outline block text-[10px] uppercase font-label-caps">Brochures</span>
+<span class="font-semibold text-primary text-[14px]">412</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-lowest">
+<span class="text-outline block text-[10px] uppercase font-label-caps">Offers Placed</span>
+<span class="font-semibold text-secondary text-[14px]">3 Active</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-lowest">
+<span class="text-outline block text-[10px] uppercase font-label-caps">Base PSF</span>
+<span class="font-semibold text-primary text-[14px]">₹64,700</span>
+</div>
+</div>
+</div>
+<!-- Site Visit Location Static Map Context -->
+<div class="rounded-xl overflow-hidden shadow-sm flex flex-col bg-surface-container-low p-space-sm gap-2">
+<div class="flex items-center justify-between px-1">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">location_on</span>
+                Executive Chauffeured Radar (Mumbai South)
+              </span>
+<span class="text-outline text-label-caps text-[10px]">GPS Active</span>
+</div>
+<div class="w-full h-36 rounded-lg bg-cover bg-center shadow-inner relative flex items-center justify-center" data-location="Worli Sea Face, Mumbai, India" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB2uw9MqPIZaRh60fDrh82ZPg8zgZqewI-zw-PqEXYBUblfKDWF3XO7Idm-eceSxW25zELNC7xb43mLvuDuGA_ge_q1BwihEGBDCcZGPn6EIdUx4sIPTXFae33B3LwcelvOUeneJgJa4OZmhLQeEU2Q_wwCJaZk14CxotqnA7JnoeDHMFsKJ7pMEyQZhmT8O_PYdOy9KoSP7doRjZVdstu0zX7oFhVVfn62LZODX_k')">
+<div class="px-3 py-1.5 rounded-full bg-primary/90 text-on-primary backdrop-blur-md text-label-caps text-[11px] font-medium shadow-lg flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim animate-ping"></span>
+<span>Fleet in Transit: 3 Vehicles Active</span>
+</div>
+</div>
+</div>
+<!-- Export & Compliance Tools -->
+<div class="flex items-center justify-between pt-2">
+<button class="flex items-center gap-1.5 text-secondary hover:text-secondary-fixed-variant transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>Generate PDF Dossier</span>
+</button>
+<button class="flex items-center gap-1.5 text-outline hover:text-primary transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>Forward to Board</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Operational AI Agent Status Card -->
+<div class="bg-surface-container-low rounded-2xl p-space-md shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-tertiary-container flex items-center justify-center text-on-tertiary-container shrink-0">
+<span class="material-symbols-outlined text-[20px]">security</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">HNW Confidentiality Guard</span>
+<span class="font-label-caps text-[10px] text-outline">Anonymized Patron Telemetry · ISO 27001</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full text-label-caps font-label-caps uppercase bg-surface-container-lowest text-on-tertiary-container font-semibold shadow-sm">
+          Enforced
+        </span>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Interactive Micro-interactions for AI Executive Copilot
+  document.addEventListener('DOMContentLoaded', function() {
+    const input = document.getElementById('query-input');
+    const form = document.getElementById('ai-query-form');
+    const chips = document.querySelectorAll('.prompt-chip');
+    const stream = document.getElementById('chat-stream');
+    const micBtn = document.getElementById('voice-mic-btn');
+    const resetBtn = document.getElementById('reset-session-btn');
+
+    // Prompt chip click handler
+    chips.forEach(chip => {
+      chip.addEventListener('click', function() {
+        const queryText = this.getAttribute('data-query');
+        input.value = queryText;
+        input.focus();
+      });
+    });
+
+    // Handle form submit
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const val = input.value.trim();
+      if (!val) return;
+
+      appendUserMessage(val);
+      input.value = '';
+
+      // Simulate natural language intelligence generation
+      setTimeout(() => {
+        respondToQuery(val);
+      }, 700);
+    });
+
+    // Voice simulation
+    let isListening = false;
+    micBtn.addEventListener('click', function() {
+      isListening = !isListening;
+      if (isListening) {
+        micBtn.classList.add('text-error', 'animate-pulse');
+        input.placeholder = "Listening for executive dictation...";
+      } else {
+        micBtn.classList.remove('text-error', 'animate-pulse');
+        input.placeholder = "Ask Aurelia Intelligence about pipeline velocity, buyers, or units...";
+      }
+    });
+
+    // Reset context
+    resetBtn.addEventListener('click', function() {
+      const confirmation = confirm("Clear session context and flush cached query tokens?");
+      if (confirmation) {
+        input.value = '';
+        alert("Aurelia Intelligence session re-initialized to default baseline.");
+      }
+    });
+
+    function appendUserMessage(text) {
+      const bubble = document.createElement('div');
+      bubble.className = "flex items-start justify-end gap-space-sm pl-12 transition-all duration-300 transform translate-y-2 opacity-0";
+      bubble.innerHTML = `
+        <div class="bg-primary text-on-primary rounded-2xl rounded-tr-sm px-space-md py-3 shadow-md max-w-lg">
+          <p class="font-body-md text-body-md">${escapeHtml(text)}</p>
+          <div class="flex items-center justify-end gap-1 mt-1 text-primary-fixed-dim/70">
+            <span class="font-label-caps text-[10px]">Just now</span>
+            <span class="material-symbols-outlined text-[14px]">done_all</span>
+          </div>
+        </div>
+        <div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-primary font-semibold text-xs shrink-0 shadow-sm">
+          JV
+        </div>
+      `;
+      stream.appendChild(bubble);
+      setTimeout(() => {
+        bubble.classList.remove('translate-y-2', 'opacity-0');
+      }, 10);
+      bubble.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function respondToQuery(query) {
+      const response = document.createElement('div');
+      response.className = "flex items-start gap-space-sm pr-6 transition-all duration-300 transform translate-y-2 opacity-0";
+      
+      let answerHtml = '';
+      const lower = query.toLowerCase();
+
+      if (lower.includes('sign-up') || lower.includes('compare')) {
+        answerHtml = `
+          <p class="font-body-md text-body-md text-on-surface">
+            Comparing <span class="font-semibold text-primary">Week 47 vs Week 46</span>: VIP Patron registrations rose by <span class="text-on-tertiary-container font-semibold">+22.4%</span> (48 vs 39 sign-ups). Accredited investor tier qualification reached an all-time high of 84.1%.
+          </p>
+          <div class="p-space-sm bg-surface rounded-lg mt-2 flex items-center justify-between text-body-sm">
+            <span>Direct Concierge Referrals: <strong>31</strong></span>
+            <span>Organic Inquiries: <strong>17</strong></span>
+          </div>
+        `;
+      } else if (lower.includes('25 cr') || lower.includes('high-net-worth') || lower.includes('inquiries')) {
+        answerHtml = `
+          <p class="font-body-md text-body-md text-on-surface">
+            Identified <span class="font-semibold text-primary">14 active inquiries exceeding ₹25 Cr</span> across Mumbai Coastal & Alibaug sectors. Total pipeline aggregate stands at <span class="font-semibold text-secondary">₹495 Crores</span>, with 6 buyers currently reviewing non-disclosure agreements.
+          </p>
+          <div class="p-space-sm bg-surface rounded-lg mt-2 flex items-center justify-between text-body-sm">
+            <span>Average Net Worth: <strong>₹180+ Cr</strong></span>
+            <span>Avg Decision Horizon: <strong>18 Days</strong></span>
+          </div>
+        `;
+      } else {
+        answerHtml = `
+          <p class="font-body-md text-body-md text-on-surface">
+            Synthesizing telemetry records across 482 inventory units and real-time CRM webhooks. Query verified with zero compliance flag warnings under RERA protocol standards.
+          </p>
+        `;
+      }
+
+      response.innerHTML = `
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-container to-primary flex items-center justify-center text-secondary-fixed shrink-0 shadow-md">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+        </div>
+        <div class="flex-1 bg-surface-container-lowest rounded-2xl rounded-tl-sm p-space-lg shadow-sm flex flex-col gap-space-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-label-caps text-label-caps uppercase text-secondary font-semibold tracking-wider">Aurelia Telemetry Engine</span>
+            <span class="font-label-caps text-[10px] text-outline">Real-Time</span>
+          </div>
+          ${answerHtml}
+        </div>
+      `;
+
+      stream.appendChild(response);
+      setTimeout(() => {
+        response.classList.remove('translate-y-2', 'opacity-0');
+      }, 10);
+      response.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function escapeHtml(string) {
+      return String(string).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+  });
+
+  // Global functions to bridge conversation clicks to Inspector
+  window.loadInspectorData = function(type) {
+    const title = document.getElementById('inspector-title');
+    const subtitle = document.getElementById('inspector-subtitle');
+    
+    if (type === 'logins') {
+      title.innerText = "Authentication & Patron Logins";
+      subtitle.innerText = "Deep Telemetry &middot; Session Integrity";
+    } else if (type === 'topProperties') {
+      title.innerText = "Portfolio Demand Hierarchy";
+      subtitle.innerText = "Top 5 Enclaves &middot; Unique Views & Conversions";
+    } else if (type === 'siteVisits') {
+      title.innerText = "Fleet & Chauffeur Logistics";
+      subtitle.innerText = "Protocol Escorts &middot; 34 Scheduled";
+    }
+  };
+
+  window.inspectVisit = function(patronName) {
+    const title = document.getElementById('inspector-title');
+    const subtitle = document.getElementById('inspector-subtitle');
+    title.innerText = "VIP Visit Dossier: " + patronName;
+    subtitle.innerText = "Security Brief & Chauffeur Status";
+  };
+</script></main></div></body></html>

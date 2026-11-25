@@ -1,0 +1,76 @@
+# CLAUDE.md — Aurelia Developers Platform
+
+> Living project file. **Update this file every time the project changes** (structure, decisions, features, status) and add a line to the Changelog at the bottom.
+> Engineering brief / loop rules: [ai-assistant/prompts/promt.md](ai-assistant/prompts/promt.md). Task checklist + gate results: [PROGRESS.md](PROGRESS.md).
+
+## Status
+Phase: **Web + API working locally** — phases 1–7 of the brief done (API, database, website, admin portal), all gates green. Next: mobile app (Expo), security pass, deployment files.
+
+## Run it
+- `pnpm dev` → API http://localhost:4000, website http://localhost:5173 (Vite proxies `/api` and `/media` to the API)
+- Admin: http://localhost:5173/admin/login → `admin@aurelia.local` (email OTP; dev code shown on screen + API log)
+- DB: local PostgreSQL 17 (`G:\PostgreSQL\17`), databases `realestate` (dev) and `realestate_test` (tests only). Credentials live only in `apps/api/.env` (gitignored).
+
+## Brand & Design System ("Architectural Elegance")
+- Source of truth: `STITCH-UI/.../architectural_elegance/DESIGN.md` + the Stitch screens (`STITCH-UI/.../<screen>/screen.png`)
+- Colors: Navy `#0F2A44` / `#0A1C2E`; Gold `#C9A24D` / `#D4AF37`; Surfaces `#F7F9FF`, `#EDF4FF`, `#FFFFFF`; Trust green `#10B981`; WhatsApp `#25D366`
+- Type: Playfair Display (display headings), Outfit (secondary headings), Inter (UI/body); Material Symbols icons
+- Tokens are in `apps/web/tailwind.config.js`; component classes (`.card`, `.btn-primary`, `.rera-tag`…) in `apps/web/src/index.css`
+- Signifiers: MahaRERA number on every listing, floating WhatsApp concierge button, navy admin sidebar
+
+## Folder Structure
+```
+apps/
+  api/        Express + Prisma API
+    prisma/     schema.prisma, migrations/, seed.ts
+    src/        app.ts, server.ts, env.ts, routes/ (auth, public, jobs, admin), services/ (properties, stats, reports, ai, daily-report), providers/ (OTP, WhatsApp), lib/
+    test/       Vitest + Supertest (runs on realestate_test)
+  web/        React + Vite website AND admin portal (/admin/*)
+    src/pages/public/  Home, Properties, PropertyDetail, Login, Portal, Careers (+JobDetail), Privacy
+    src/pages/admin/   AdminLogin, AdminLayout, Dashboard, Properties, Users, Leads, Careers, Assistant
+    src/components/    PublicLayout, PropertyCard, OtpLogin, MapEmbed, ui
+  mobile/     Expo app (not started)
+packages/
+  shared/     Zod schemas, TS types, API client, format helpers, Stitch image catalogue
+scripts/      smoke-ui.mjs (Playwright browser smoke test)
+STITCH-UI/    Design reference (HTML + screenshots)
+docs/specs/   platform-spec.md
+ai-assistant/prompts/promt.md   Engineering brief
+```
+
+## Tech Stack (details: [.claude/skills/real-estate-platform/SKILL.md](.claude/skills/real-estate-platform/SKILL.md))
+- Monorepo: pnpm workspaces (**hoisted/copy mode** — see Gotchas)
+- Web + admin: React 18 + Vite 7 + TypeScript + Tailwind 3 + React Router 6 + TanStack Query + Recharts
+- API: Node.js + Express 4 + TypeScript + Prisma 6 + Zod; JWT access (15 min) + rotating refresh tokens (hashed in DB); helmet, CORS allow-list, express-rate-limit; multer uploads; pdfkit; node-cron
+- Database: PostgreSQL
+- Mobile (planned): React Native + Expo
+- Hosting (planned): Hostinger VPS, Nginx + Certbot, PM2
+- Decided: **Express** (not NestJS), **plain React + Vite** (not Next.js), admin portal lives inside `apps/web`
+
+## Key behaviours
+- Anonymous visitors see limited property cards (photo, location, price range, RERA) + "Login to view full details"
+- Login/sign-up: phone or email OTP (6 digits, 5 min, hashed, max 5 attempts, 3 requests per number per 10 min). Sign-up requires privacy consent; WhatsApp consent optional; both stored in `consents`
+- Every login writes `login_events` → admin "Users" page by date, PDF + CSV export, daily 9 PM IST report saved to `storage/reports`
+- Admin role is enforced by the API and re-read from the DB on every admin request
+- AI assistant: may only run fixed read-only queries (`logins_by_date`, `signups_by_date`, `top_properties`, `pending_visits`, `enquiry_pipeline`, `open_jobs`, `kpi_summary`); never SQL
+- Providers behind interfaces with `.env` switches: `OTP_PROVIDER=console`, `WHATSAPP_PROVIDER=mock`, `LLM_PROVIDER=mock`; Google Maps shows a placeholder without `VITE_GOOGLE_MAPS_KEY`
+- Booking a site visit also creates a `SITE_VISIT`-stage enquiry; confirming a visit sends WhatsApp only to opted-in users
+
+## Gotchas
+- **E: drive is FAT32**: no symlinks. pnpm settings in `pnpm-workspace.yaml` (`nodeLinker: hoisted`, `packageImportMethod: copy`, `hoistWorkspacePackages: false`). `@aurelia/shared` is wired via tsconfig `paths` + Vite/Vitest `alias` — never add it as a `workspace:*` dependency.
+- Stop dev servers (`tsx watch`, vite) before `pnpm add`, or Windows file locks make the install fail.
+- Prisma refuses `migrate reset` from an AI agent — tests use `migrate deploy` + guarded TRUNCATE on `realestate_test`.
+- Newer Chrome returns a Promise from `scrollIntoView` — never return it from a `useEffect`.
+
+## Conventions
+- Keep this file and PROGRESS.md current; log every change below.
+- Validate every request body/query with the Zod schemas in `packages/shared`.
+- Never commit `.env`, keys or uploads (`storage/`).
+
+## Changelog
+- 2026-11-24 — Initial scaffold: folder structure, README, .gitignore, CLAUDE.md created. No code yet.
+- 2026-11-24 — Saved full platform spec to docs/specs/platform-spec.md; CLAUDE.md links to it.
+- 2026-11-25 — Tech stack set: React.js (web/admin), Node.js (api), PostgreSQL (database).
+- 2026-11-25 — Added project skill .claude/skills/real-estate-platform/SKILL.md (stack, Hostinger VPS architecture, Nginx/PM2 setup, build order); CLAUDE.md tech stack expanded.
+- 2026-11-26 — Restructured to the brief in ai-assistant/prompts/promt.md (removed empty placeholder folders apps/admin, packages/{ui,types,design-tokens,config}, database/; admin lives in apps/web; Prisma in apps/api).
+- 2026-11-26 — Built API (auth/OTP, properties, shortlist, enquiries, visits, careers, admin, reports, AI assistant), Prisma schema + migration + seed, website + admin portal styled from STITCH-UI. 58 tests passing, lint/typecheck/builds green, Playwright smoke test green. Added PROGRESS.md, README run instructions.

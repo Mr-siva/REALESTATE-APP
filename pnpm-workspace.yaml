@@ -1,0 +1,13 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# E: drive is FAT32 (no symlinks/hardlinks): flat npm-style node_modules, files copied
+nodeLinker: hoisted
+packageImportMethod: copy
+hoistWorkspacePackages: false
+allowBuilds:
+  '@prisma/client': true
+  prisma: true
+  '@prisma/engines': true
+  esbuild: true

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-tertiary-fixed-variant": "#005322", "tertiary-container": "#003011", "on-secondary-fixed-variant": "#5c4300", "inverse-surface": "#24323f", "error-container": "#ffdad6", "outline-variant": "#c3c6ce", "on-background": "#0f1d29", "on-primary-container": "#7992b1", "inverse-primary": "#b0c9ea", primary: "#00152a", "surface-container-high": "#dbeafb", "on-tertiary-fixed": "#002109", "on-error": "#ffffff", "on-surface": "#0f1d29", "on-primary-fixed-variant": "#304864", "surface-variant": "#d6e4f5", "surface-tint": "#48607d", "on-primary": "#ffffff", tertiary: "#001906", "inverse-on-surface": "#e8f2ff", "surface-container": "#e2efff", outline: "#74777e", "tertiary-fixed-dim": "#3de273", "on-surface-variant": "#43474d", secondary: "#795905", "primary-container": "#0f2a44", "secondary-container": "#fdd177", surface: "#f7f9ff", background: "#f7f9ff", "on-tertiary-container": "#00a64b", "surface-container-lowest": "#ffffff", error: "#ba1a1a", "on-secondary": "#ffffff", "on-primary-fixed": "#001d36", "primary-fixed": "#d1e4ff", "surface-dim": "#cddced", "on-secondary-fixed": "#261a00", "surface-bright": "#f7f9ff", "on-secondary-container": "#775804", "surface-container-low": "#edf4ff", "tertiary-fixed": "#66ff8e", "on-error-container": "#93000a", "primary-fixed-dim": "#b0c9ea", "surface-container-highest": "#d6e4f5", "on-tertiary": "#ffffff", "secondary-fixed-dim": "#ebc168", "secondary-fixed": "#ffdf9f"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {gutter: "1.5rem", "space-xs": "0.25rem", "gutter-desktop": "2rem", "margin-desktop": "4rem", "space-xl": "2.5rem", "space-sm": "0.5rem", "space-2xl": "4rem", "margin-tablet": "2.5rem", "space-lg": "1.5rem", margin: "1.25rem", "space-3xl": "6rem", "space-md": "1rem"}, fontFamily: {"label-md": ["Inter"], "label-caps": ["Inter"], "headline-lg-mobile": ["Playfair Display"], "display-hero": ["Playfair Display"], "body-lg": ["Inter"], "headline-sm": ["Playfair Display"], "headline-lg": ["Playfair Display"], "headline-md": ["Playfair Display"], "body-sm": ["Inter"], "label-sm": ["Inter"], "display-hero-mobile": ["Playfair Display"], "body-md": ["Inter"], headline: ["Outfit"], display: ["Outfit"], body: ["Inter"], label: ["Inter"]}, fontSize: {"label-md": ["14px", {lineHeight: "20px", fontWeight: "500"}], "label-caps": ["11px", {lineHeight: "16px", letterSpacing: "0.12em", fontWeight: "600"}], "headline-lg-mobile": ["28px", {lineHeight: "36px", letterSpacing: "-0.01em", fontWeight: "600"}], "display-hero": ["56px", {lineHeight: "68px", letterSpacing: "-0.02em", fontWeight: "600"}], "body-lg": ["18px", {lineHeight: "30px", fontWeight: "400"}], "headline-sm": ["22px", {lineHeight: "30px", fontWeight: "500"}], "headline-lg": ["40px", {lineHeight: "52px", letterSpacing: "-0.015em", fontWeight: "600"}], "headline-md": ["30px", {lineHeight: "40px", fontWeight: "500"}], "body-sm": ["14px", {lineHeight: "22px", fontWeight: "400"}], "label-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}], "display-hero-mobile": ["36px", {lineHeight: "44px", letterSpacing: "-0.01em", fontWeight: "600"}], "body-md": ["16px", {lineHeight: "26px", fontWeight: "400"}]}}}};</script><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100%;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen relative antialiased selection:bg-secondary-container selection:text-on-secondary-container"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="Aurelia Developers Logo" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrDA0ZBv30HvIuh5ZYmpgsEJli1qINT5Jp4aNORy3D8Vl6iosy8uNZYhA-_lT9Joq729S_Ajv75TYXKStScF7TL6OzSbcT5QEQbaTUIOrquWJ_SZUy94J8ssY6ST9IpdE-dOKSnM63AMr9eq7W4ZYADHYDDed5ACxHurgZ0IEppxAEDkhstt5bUC7PZ1vZh5RhKD_Q4QM09yySovCrXZ5pUz8rzRf4churBkT433u162"/><div class="flex flex-col min-w-0"><span class="font-label-caps text-label-caps text-secondary uppercase tracking-widest truncate">Aurelia Realty</span><h1 class="font-headline-sm text-headline-sm text-primary leading-tight truncate">Client Portal / Inquiries</h1></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><button aria-label="Search Developments" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[22px]">search</span></button><button aria-label="User Profile" class="w-11 h-11 flex items-center justify-center rounded-full p-0.5 focus:outline-none"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_2px_8px_rgba(15,42,68,0.12)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_dpuY_949UOl2KE4_GP3GQHLexuY34jXqVS-DV7tGUH7Q5ODizv8jbKgNyGnQQYME73TpyD9UVsxA22YFs9imrnLqRrqdfxpMk09Jm34il7WZgH8GHvs3CNzGE3FF6-8LN_eOZf5CjzROk8D-28b_l3SJtyGIilr7Qp7l64u-2tYrzWVA0F3WyNgYHePvnWakGALAB10qws8SeTLrM5FpzlJSeubFlhRKmretGTI"/></button></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-28 bg-surface"><div class="flex flex-col w-full">
+<!-- Client Profile Overview Header -->
+<section class="px-margin pt-space-md pb-space-lg bg-surface">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-start gap-space-md">
+<div class="relative flex-shrink-0">
+<img alt="Raghavendra - Aurelia Privé Member" class="w-16 h-16 rounded-full object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_dpuY_949UOl2KE4_GP3GQHLexuY34jXqVS-DV7tGUH7Q5ODizv8jbKgNyGnQQYME73TpyD9UVsxA22YFs9imrnLqRrqdfxpMk09Jm34il7WZgH8GHvs3CNzGE3FF6-8LN_eOZf5CjzROk8D-28b_l3SJtyGIilr7Qp7l64u-2tYrzWVA0F3WyNgYHePvnWakGALAB10qws8SeTLrM5FpzlJSeubFlhRKmretGTI"/>
+<span class="absolute bottom-0 right-0 w-4 h-4 bg-tertiary-fixed-dim rounded-full flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-space-xs mb-1">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-caps text-label-caps">
+              Aurelia Privé • Black Tier
+            </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary truncate">Welcome, Raghavendra</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">token</span>
+            Portfolio ID: AUR-7840-IN
+          </p>
+</div>
+</div>
+<!-- Private Relationship Manager Card Strip -->
+<div class="mt-space-md pt-space-sm bg-surface-container-low rounded-lg p-space-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center flex-shrink-0 font-label-md text-label-md">
+            DM
+          </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Private Wealth Advisory</span>
+<span class="font-label-md text-label-md text-primary font-semibold truncate">Devika Mehra</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Senior VP - Ultra High Net Worth</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs flex-shrink-0">
+<a aria-label="Call Relationship Manager" class="w-8 h-8 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center shadow-sm hover:bg-surface-container transition-colors" href="tel:+919800000000">
+<span class="material-symbols-outlined text-[18px]">phone</span>
+</a>
+<button aria-label="Instant Concierge" class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-sm hover:opacity-90 transition-opacity" id="quick-concierge-btn">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Navigation Segment Tabs -->
+<section class="px-margin pb-space-sm">
+<div class="flex bg-surface-container-low p-1 rounded-xl gap-1" role="tablist">
+<button aria-selected="true" class="flex-1 py-2.5 px-2 rounded-lg font-label-md text-label-md text-center transition-all bg-primary-container text-on-primary shadow-sm flex items-center justify-center gap-1.5" id="tab-saved" onclick="switchPortalTab('saved')" role="tab">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+<span>Saved (3)</span>
+</button>
+<button aria-selected="false" class="flex-1 py-2.5 px-2 rounded-lg font-label-md text-label-md text-center transition-all text-on-surface-variant hover:text-primary flex items-center justify-center gap-1.5" id="tab-visits" onclick="switchPortalTab('visits')" role="tab">
+<span class="material-symbols-outlined text-[18px]">event_available</span>
+<span>Visits (1)</span>
+</button>
+<button aria-selected="false" class="flex-1 py-2.5 px-2 rounded-lg font-label-md text-label-md text-center transition-all text-on-surface-variant hover:text-primary flex items-center justify-center gap-1.5" id="tab-vault" onclick="switchPortalTab('vault')" role="tab">
+<span class="material-symbols-outlined text-[18px]">folder_special</span>
+<span>Documents</span>
+</button>
+</div>
+</section>
+<!-- TAB PANEL 1: SAVED PROPERTIES -->
+<div class="flex flex-col gap-space-lg px-margin pt-space-xs" id="panel-saved">
+<!-- Section Title & Meta -->
+<div class="flex items-center justify-between pt-1">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Curated Selections</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Archived residences under personal advisory review</p>
+</div>
+<button class="p-2 rounded-full text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</div>
+<!-- Property Card 1 -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm flex flex-col">
+<div class="relative w-full h-56 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Architectural exterior view of luxury waterfront high-rise residential skyscraper in Marine Drive Mumbai at golden hour sunset with modern floor-to-ceiling glass balconies and navy gold accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA21Qv7e60jpqP9EfRtJ1l3QpeOIivHhajl4DtHU2mu_mWuYXRWaig3gXGSCD_dcNhXy2K6eEIyW08RuFkz-lzhsBnFQKokHyJrRv5dXAoJWbJuQYJDKsmxqJXA-e9ZuJ3Bh8Y8Xg8KznYAJdVL7LdCajn4PPyZve-sJtiyvWoiVHACZUpdebuKnycLBTlU8IVgsE5bJwj_0dlCXUYHwDJvTatH2oVJ85dVknuNi_g"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="px-2.5 py-1 rounded-sm bg-secondary-container text-on-secondary-container font-label-caps text-label-caps font-semibold shadow-sm">
+            PENTHOUSE COLLECTION
+          </span>
+</div>
+<div class="absolute top-3 right-3">
+<button aria-label="Remove from Saved" class="w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur-md flex items-center justify-center text-secondary shadow-sm">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="absolute bottom-3 left-3 right-3 text-on-primary">
+<span class="font-label-caps text-label-caps tracking-widest text-secondary-fixed-dim uppercase">Marine Drive, Mumbai</span>
+<h4 class="font-headline-sm text-headline-sm text-on-primary leading-snug">The Aurelia Sky Residences</h4>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-baseline justify-between">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">₹28.50</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Cr</span>
+</div>
+<span class="font-label-md text-label-md text-primary font-medium">Unit 34B • 6,450 sq.ft</span>
+</div>
+<!-- RERA Compliance Badge -->
+<div class="bg-surface-container-low rounded p-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">verified_user</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant truncate">
+            RERA: PRM/KA/RERA/1251/310/PR/210420/004092
+          </span>
+</div>
+<!-- Status Pill -->
+<div class="bg-tertiary-container text-on-tertiary-container rounded-lg px-3 py-2 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim animate-pulse"></span>
+<span class="font-label-sm text-label-sm font-semibold">Site Visit Confirmed</span>
+</div>
+<span class="font-label-sm text-label-sm">Tomorrow, 4:00 PM</span>
+</div>
+<!-- Action Buttons -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<button class="w-full py-2.5 px-3 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-medium text-center flex items-center justify-center gap-1.5 shadow-sm active:opacity-95 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+<span>View Dossier</span>
+</button>
+<button class="w-full py-2.5 px-3 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md font-medium text-center flex items-center justify-center gap-1.5 hover:bg-surface-container transition-colors" onclick="switchPortalTab('visits')">
+<span class="material-symbols-outlined text-[18px]">edit_calendar</span>
+<span>Reschedule</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Property Card 2 -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm flex flex-col">
+<div class="relative w-full h-56 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Expansive panoramic living room of an ultra-modern luxury penthouse overlooking the Arabian Sea in Worli Mumbai with bespoke Italian marble flooring and warm ambient twilight interior lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7av6bUavQ_YqaiolTFMiixm3LzYp21TDrFAQlRomfheXCWxZ3zXkm_Tp3WGIRNoA6MFCyNeJyAnpmbDKdRO_2ra9TyfBlTgugpEOf0xMMiqDT3KfnZAlV6qhi8e0pA4KO6GvIkdspCWBdrzGxZ5gyqp5SRv2bJ06_ro4PABfrHPuAXxpKQ49aP7RWhpdL8JNOgMwNVqvDwNvI7rY_bOoQejwIAHSftS-AO9OjayE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="px-2.5 py-1 rounded-sm bg-surface-container-lowest/90 backdrop-blur-md text-primary font-label-caps text-label-caps font-semibold shadow-sm">
+            SEA VISTA SUITES
+          </span>
+</div>
+<div class="absolute top-3 right-3">
+<button aria-label="Remove from Saved" class="w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur-md flex items-center justify-center text-secondary shadow-sm">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="absolute bottom-3 left-3 right-3 text-on-primary">
+<span class="font-label-caps text-label-caps tracking-widest text-secondary-fixed-dim uppercase">Worli Sea Face, Mumbai</span>
+<h4 class="font-headline-sm text-headline-sm text-on-primary leading-snug">The Sovereign Estate</h4>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-baseline justify-between">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">₹22.80</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Cr</span>
+</div>
+<span class="font-label-md text-label-md text-primary font-medium">4 BHK • 4,820 sq.ft</span>
+</div>
+<!-- RERA Compliance Badge -->
+<div class="bg-surface-container-low rounded p-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">verified_user</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant truncate">
+            RERA: PRM/KA/RERA/1251/308/PR/200115/003180
+          </span>
+</div>
+<!-- Status Pill -->
+<div class="bg-surface-container text-on-surface-variant rounded-lg px-3 py-2 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">file_download_done</span>
+<span class="font-label-sm text-label-sm font-medium">Brochure Downloaded</span>
+</div>
+<span class="font-label-sm text-label-sm">3 Days Ago</span>
+</div>
+<!-- Action Buttons -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<button class="w-full py-2.5 px-3 rounded-lg bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold text-center flex items-center justify-center gap-1.5 shadow-sm active:opacity-95 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<span>Book Private Visit</span>
+</button>
+<button class="w-full py-2.5 px-3 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md font-medium text-center flex items-center justify-center gap-1.5 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">phone_callback</span>
+<span>Request Call</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Property Card 3 Mini Preview -->
+<article class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex items-center gap-space-sm">
+<div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Serene private landscaped deck garden overlooking tranquil bay waters in a prestigious Mumbai coastal enclave at dusk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDei2cAXDePdYCZ_i6USy0LhuhyypCQZvJ_AWBsh97Lc4hc0eKhGkaJesUfygBiT2Nlq8zC2VlWL7ga5uDVGb8xfFN64iW65VaF8bjFjxhAkpf4liJ9taace3SYSGqZL3tlQFiNXasIq1--u6VZZO_ADyaRA1LYUwDi5MZNzm1ar65mK6DwOGaCd3kz4ms2b_ecandy3egnEHclKpMe46WtJ92DcXpF3F8EBrWU9s8"/>
+</div>
+<div class="flex-1 min-w-0">
+<span class="font-label-caps text-label-caps text-secondary uppercase font-semibold">Bandra West</span>
+<h4 class="font-label-md text-label-md text-primary font-bold truncate">The Elysian Sanctuary</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">5 BHK Villa Duplex • ₹34.0 Cr</p>
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">lock_reset</span>
+          Pre-Launch Allocation Open
+        </span>
+</div>
+<button aria-label="Explore Details" class="w-9 h-9 rounded-full bg-surface-container-low text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</article>
+</div>
+<!-- TAB PANEL 2: SCHEDULED SITE VISITS (Initially hidden or shown via interactive state) -->
+<div class="hidden flex-col gap-space-md px-margin pt-space-xs" id="panel-visits">
+<div class="pt-1">
+<h3 class="font-headline-sm text-headline-sm text-primary">Confirmed Itinerary</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">White-glove private architectural tour and security credentials</p>
+</div>
+<!-- VIP Boarding Pass / Visit Pass Card -->
+<div class="bg-primary-container text-on-primary rounded-xl p-space-md shadow-lg relative overflow-hidden">
+<!-- Decorative background watermark motif -->
+<div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-on-primary/5 pointer-events-none"></div>
+<div class="flex items-start justify-between pb-space-sm">
+<div>
+<span class="font-label-caps text-label-caps text-secondary-container tracking-widest uppercase">Privé Access Pass</span>
+<h4 class="font-headline-sm text-headline-sm text-on-primary mt-0.5">The Aurelia Sky Residences</h4>
+<p class="font-body-sm text-body-sm text-on-primary-container">Tower A • 34th Floor Sky Lounge</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest/10 flex items-center justify-center text-secondary-container">
+<span class="material-symbols-outlined text-[24px]">key</span>
+</div>
+</div>
+<!-- Time & Date Grid -->
+<div class="grid grid-cols-2 gap-space-sm py-space-sm bg-surface-container-lowest/5 rounded-lg px-space-sm my-space-xs">
+<div>
+<span class="font-label-caps text-label-caps text-on-primary-container">DATE &amp; TIME</span>
+<p class="font-label-md text-label-md text-on-primary font-bold mt-0.5">Tomorrow, 16:00 IST</p>
+<span class="font-label-sm text-label-sm text-secondary-fixed-dim">Duration: 75 Mins</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-on-primary-container">VIP PASS ID</span>
+<p class="font-label-md text-label-md text-on-primary font-bold mt-0.5">#AUR-SKY-0409</p>
+<span class="font-label-sm text-label-sm text-on-primary-container">Escorted by Security Lead</span>
+</div>
+</div>
+<!-- Chauffeur Pickup & Senior Architect accompaniment specs -->
+<div class="flex flex-col gap-2.5 pt-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container/20 text-secondary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">directions_car</span>
+</div>
+<div class="min-w-0 flex-1">
+<span class="font-label-sm text-label-sm text-on-primary-container block">Chauffeur Service Allocated</span>
+<span class="font-label-md text-label-md text-on-primary font-medium truncate block">Mercedes S-Class (MH 01 DX 4090)</span>
+<span class="font-label-sm text-label-sm text-secondary-fixed-dim">Pickup from Nariman Point residence at 3:15 PM</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container/20 text-secondary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">architecture</span>
+</div>
+<div class="min-w-0 flex-1">
+<span class="font-label-sm text-label-sm text-on-primary-container block">Architectural Lead in Attendance</span>
+<span class="font-label-md text-label-md text-on-primary font-medium truncate block">Ar. Vikramaditya Sen (Lead Partner)</span>
+</div>
+</div>
+</div>
+<!-- QR Code Gate Pass Strip -->
+<div class="mt-space-md pt-space-md bg-surface-container-lowest text-on-surface rounded-lg p-space-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<!-- Simplified Elegant QR Representation -->
+<div class="w-14 h-14 bg-surface-container-high rounded p-1 flex-shrink-0 flex items-center justify-center">
+<svg class="w-12 h-12 text-primary" fill="currentColor" viewbox="0 0 24 24">
+<path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm10-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm14 0h4v2h-4v-2zm-4 0h2v4h-2v-4zm2 4h4v2h-4v-2zm2-2h2v2h-2v-2zm-6-2h2v2h-2v-2zm2 4h2v2h-2v-2zM6 6h2v2H6V6zm12 0h2v2h-2V6zM6 18h2v2H6v-2z"></path>
+</svg>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-caps text-label-caps text-secondary font-bold uppercase">Automated RFID Boom Barrier</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Show code at Gate 1 VIP Reception</span>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold hover:bg-surface-container transition-colors">
+          Wallet Pass
+        </button>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-on-primary-container">
+<button class="font-label-sm text-label-sm underline flex items-center gap-1 hover:text-on-primary">
+<span class="material-symbols-outlined text-[14px]">cancel</span>
+          Request Cancellation
+        </button>
+<button class="font-label-sm text-label-sm underline flex items-center gap-1 hover:text-on-primary">
+<span class="material-symbols-outlined text-[14px]">share</span>
+          Share Pass
+        </button>
+</div>
+</div>
+</div>
+<!-- TAB PANEL 3: ACTIVE INQUIRIES & DOCUMENTS -->
+<div class="hidden flex-col gap-space-lg px-margin pt-space-xs" id="panel-vault">
+<div class="pt-1">
+<h3 class="font-headline-sm text-headline-sm text-primary">Inquiries &amp; Legal Vault</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Encrypted title searches, ownership agreements, and transaction ledgers</p>
+</div>
+<!-- Booking Progress Ledger Tracker -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-caps text-label-caps text-secondary uppercase font-bold">Acquisition Ledger</span>
+<span class="font-label-sm text-label-sm bg-surface-container-high text-primary px-2 py-0.5 rounded-full font-medium">In Escrow</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary">Unit 34B • Aurelia Sky</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Total Commitment: ₹28,50,00,000</p>
+<!-- Progress Bar Segment -->
+<div class="mt-space-md">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant mb-1.5">
+<span class="font-medium text-primary">Initial Allocation &amp; Token (20%)</span>
+<span class="font-bold text-primary">₹5.70 Cr Paid</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-secondary transition-all" style="width: 20%;"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant mt-2">
+<span>Next Tranche: Foundation Slab (15%)</span>
+<span>Due: 15 Dec 2024</span>
+</div>
+</div>
+</div>
+<!-- Legal Documents Accordion / List -->
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Verified Documents</span>
+<!-- Doc 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-primary font-bold truncate">Title Clearance Certificate</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Adv. Soli Sorabjee &amp; Partners (Legal Opinion)</span>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low text-primary hover:bg-surface-container font-label-sm text-label-sm font-semibold flex items-center gap-1 flex-shrink-0">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>PDF</span>
+</button>
+</div>
+<!-- Doc 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">contract</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-primary font-bold truncate">Draft Agreement for Sale</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Standard Aurelia Privé High-Value Template</span>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low text-primary hover:bg-surface-container font-label-sm text-label-sm font-semibold flex items-center gap-1 flex-shrink-0">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Review</span>
+</button>
+</div>
+<!-- Doc 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-primary font-bold truncate">Stamp Duty &amp; Tax Calculation</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Govt. Maharashtra Surcharge Breakdown</span>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low text-primary hover:bg-surface-container font-label-sm text-label-sm font-semibold flex items-center gap-1 flex-shrink-0">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>PDF</span>
+</button>
+</div>
+</div>
+<!-- Active Inquiry Ticket -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between pb-2">
+<span class="font-label-caps text-label-caps text-secondary font-bold uppercase">Active Inquiry #INQ-8821</span>
+<span class="font-label-sm text-label-sm bg-tertiary-container text-on-tertiary-container px-2 py-0.5 rounded font-semibold">Under Review</span>
+</div>
+<h4 class="font-label-md text-label-md text-primary font-bold">Custom Interior Architectural Merge Inquiry</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+        Requesting feasibility analysis from structural engineering team for combining Unit 34B terrace with adjacent duplex duplex core.
+      </p>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Logged: Today, 11:20 AM</span>
+<span class="text-secondary font-medium">Assigned to Ar. Vikramaditya</span>
+</div>
+</div>
+</div>
+<!-- Direct RM Concierge Quick Action Bar -->
+<section class="px-margin pt-space-xl pb-space-lg">
+<div class="bg-gradient-to-r from-primary-container to-primary rounded-xl p-space-md text-on-primary flex items-center justify-between shadow-md">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-secondary-container tracking-wider uppercase">Direct RM Line</span>
+<span class="font-headline-sm text-headline-sm text-on-primary">Devika Mehra</span>
+<span class="font-label-sm text-label-sm text-on-primary-container">Available 24/7 for Privé Black Tier</span>
+</div>
+<a class="px-4 py-2.5 rounded-lg bg-[#25D366] text-white font-label-md text-label-md font-semibold flex items-center gap-1.5 shadow-md active:scale-95 transition-transform" href="https://wa.me/919999999999?text=Hello%20Devika,%20inquiring%20about%20my%20Aurelia%20portfolio" target="_blank">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span>WhatsApp</span>
+</a>
+</div>
+</section>
+</div>
+<script>
+  function switchPortalTab(tabKey) {
+    const tabs = ['saved', 'visits', 'vault'];
+    
+    tabs.forEach(key => {
+      const panel = document.getElementById('panel-' + key);
+      const tab = document.getElementById('tab-' + key);
+      
+      if (key === tabKey) {
+        if (panel) {
+          panel.classList.remove('hidden');
+          panel.classList.add('flex');
+        }
+        if (tab) {
+          tab.classList.remove('text-on-surface-variant', 'hover:text-primary');
+          tab.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+          tab.setAttribute('aria-selected', 'true');
+        }
+      } else {
+        if (panel) {
+          panel.classList.remove('flex');
+          panel.classList.add('hidden');
+        }
+        if (tab) {
+          tab.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+          tab.classList.add('text-on-surface-variant', 'hover:text-primary');
+          tab.setAttribute('aria-selected', 'false');
+        }
+      }
+    });
+  }
+
+  // Quick concierge dialog listener
+  document.getElementById('quick-concierge-btn')?.addEventListener('click', () => {
+    switchPortalTab('vault');
+  });
+</script></main><aside class="fixed right-margin bottom-24 z-40 pb-safe"><a aria-label="Chat on WhatsApp" class="flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-[0_10px_24px_rgba(37,211,102,0.35)] hover:scale-105 active:scale-95 transition-all" href="#"><span class="material-symbols-outlined text-[28px]">chat</span></a></aside><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-secondary font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex flex-col items-center justify-center flex-1 h-full min-w-0 text-on-surface-variant hover:text-primary transition-colors" data-path="home-showcase" href="#"><span class="material-symbols-outlined text-[22px]">home</span><span class="font-label-sm text-label-sm truncate mt-0.5">Home</span></a><a class="flex flex-col items-center justify-center flex-1 h-full min-w-0 text-on-surface-variant hover:text-primary transition-colors" data-path="properties-&amp;-developments-catalog" href="#"><span class="material-symbols-outlined text-[22px]">apartment</span><span class="font-label-sm text-label-sm truncate mt-0.5">Developments</span></a><a class="flex flex-col items-center justify-center flex-1 h-full min-w-0 text-on-surface-variant hover:text-primary transition-colors" data-path="flagship-property-detail" href="#"><span class="material-symbols-outlined text-[22px]">diamond</span><span class="font-label-sm text-label-sm truncate mt-0.5">Projects</span></a><a class="flex flex-col items-center justify-center flex-1 h-full min-w-0 text-on-surface-variant hover:text-primary transition-colors" data-path="about-&amp;-legacy" href="#"><span class="material-symbols-outlined text-[22px]">history_edu</span><span class="font-label-sm text-label-sm truncate mt-0.5">Legacy</span></a><a aria-current="page" class="flex flex-col items-center justify-center flex-1 h-full min-w-0 transition-colors text-secondary font-semibold" data-path="client-portal-/-inquiries" href="#"><span class="material-symbols-outlined text-[22px]">shield_person</span><span class="font-label-sm text-label-sm truncate mt-0.5">Portal</span></a></div></nav></body></html>

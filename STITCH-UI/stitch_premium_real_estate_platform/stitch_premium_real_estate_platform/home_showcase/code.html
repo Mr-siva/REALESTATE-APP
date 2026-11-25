@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-tertiary-fixed-variant": "#005322", "tertiary-container": "#003011", "on-secondary-fixed-variant": "#5c4300", "inverse-surface": "#24323f", "error-container": "#ffdad6", "outline-variant": "#c3c6ce", "on-background": "#0f1d29", "on-primary-container": "#7992b1", "inverse-primary": "#b0c9ea", primary: "#00152a", "surface-container-high": "#dbeafb", "on-tertiary-fixed": "#002109", "on-error": "#ffffff", "on-surface": "#0f1d29", "on-primary-fixed-variant": "#304864", "surface-variant": "#d6e4f5", "surface-tint": "#48607d", "on-primary": "#ffffff", tertiary: "#001906", "inverse-on-surface": "#e8f2ff", "surface-container": "#e2efff", outline: "#74777e", "tertiary-fixed-dim": "#3de273", "on-surface-variant": "#43474d", secondary: "#795905", "primary-container": "#0f2a44", "secondary-container": "#fdd177", surface: "#f7f9ff", background: "#f7f9ff", "on-tertiary-container": "#00a64b", "surface-container-lowest": "#ffffff", error: "#ba1a1a", "on-secondary": "#ffffff", "on-primary-fixed": "#001d36", "primary-fixed": "#d1e4ff", "surface-dim": "#cddced", "on-secondary-fixed": "#261a00", "surface-bright": "#f7f9ff", "on-secondary-container": "#775804", "surface-container-low": "#edf4ff", "tertiary-fixed": "#66ff8e", "on-error-container": "#93000a", "primary-fixed-dim": "#b0c9ea", "surface-container-highest": "#d6e4f5", "on-tertiary": "#ffffff", "secondary-fixed-dim": "#ebc168", "secondary-fixed": "#ffdf9f"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {gutter: "1.5rem", "space-xs": "0.25rem", "gutter-desktop": "2rem", "margin-desktop": "4rem", "space-xl": "2.5rem", "space-sm": "0.5rem", "space-2xl": "4rem", "margin-tablet": "2.5rem", "space-lg": "1.5rem", margin: "1.25rem", "space-3xl": "6rem", "space-md": "1rem"}, fontFamily: {"label-md": ["Inter"], "label-caps": ["Inter"], "headline-lg-mobile": ["Playfair Display"], "display-hero": ["Playfair Display"], "body-lg": ["Inter"], "headline-sm": ["Playfair Display"], "headline-lg": ["Playfair Display"], "headline-md": ["Playfair Display"], "body-sm": ["Inter"], "label-sm": ["Inter"], "display-hero-mobile": ["Playfair Display"], "body-md": ["Inter"], headline: ["Outfit"], display: ["Outfit"], body: ["Inter"], label: ["Inter"]}, fontSize: {"label-md": ["14px", {lineHeight: "20px", fontWeight: "500"}], "label-caps": ["11px", {lineHeight: "16px", letterSpacing: "0.12em", fontWeight: "600"}], "headline-lg-mobile": ["28px", {lineHeight: "36px", letterSpacing: "-0.01em", fontWeight: "600"}], "display-hero": ["56px", {lineHeight: "68px", letterSpacing: "-0.02em", fontWeight: "600"}], "body-lg": ["18px", {lineHeight: "30px", fontWeight: "400"}], "headline-sm": ["22px", {lineHeight: "30px", fontWeight: "500"}], "headline-lg": ["40px", {lineHeight: "52px", letterSpacing: "-0.015em", fontWeight: "600"}], "headline-md": ["30px", {lineHeight: "40px", fontWeight: "500"}], "body-sm": ["14px", {lineHeight: "22px", fontWeight: "400"}], "label-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}], "display-hero-mobile": ["36px", {lineHeight: "44px", letterSpacing: "-0.01em", fontWeight: "600"}], "body-md": ["16px", {lineHeight: "26px", fontWeight: "400"}]}}}};</script><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100%;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen relative antialiased selection:bg-secondary-container selection:text-on-secondary-container"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-2.5 min-w-0"><img alt="Aurelia Developers Logo" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrDA0ZBv30HvIuh5ZYmpgsEJli1qINT5Jp4aNORy3D8Vl6iosy8uNZYhA-_lT9Joq729S_Ajv75TYXKStScF7TL6OzSbcT5QEQbaTUIOrquWJ_SZUy94J8ssY6ST9IpdE-dOKSnM63AMr9eq7W4ZYADHYDDed5ACxHurgZ0IEppxAEDkhstt5bUC7PZ1vZh5RhKD_Q4QM09yySovCrXZ5pUz8rzRf4churBkT433u162"/><div class="flex flex-col min-w-0"><span class="font-label-caps text-label-caps text-secondary font-semibold uppercase tracking-widest leading-none">Aurelia Developers</span><span class="font-label-sm text-[11px] text-on-surface-variant leading-none mt-1">Architectural Excellence</span></div></div><div class="flex items-center gap-1.5 flex-shrink-0"><button aria-label="Search Developments" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">search</span></button><button aria-label="User Profile" class="w-10 h-10 flex items-center justify-center rounded-full p-0.5 focus:outline-none"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_2px_8px_rgba(15,42,68,0.12)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_dpuY_949UOl2KE4_GP3GQHLexuY34jXqVS-DV7tGUH7Q5ODizv8jbKgNyGnQQYME73TpyD9UVsxA22YFs9imrnLqRrqdfxpMk09Jm34il7WZgH8GHvs3CNzGE3FF6-8LN_eOZf5CjzROk8D-28b_l3SJtyGIilr7Qp7l64u-2tYrzWVA0F3WyNgYHePvnWakGALAB10qws8SeTLrM5FpzlJSeubFlhRKmretGTI"/></button></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-28 bg-surface"><div class="flex flex-col w-full pb-10">
+<!-- Hero Showcase Card -->
+<section class="px-margin pt-space-md">
+<div class="relative w-full rounded-xl overflow-hidden shadow-xl bg-primary-container text-on-primary">
+<div class="relative w-full h-[410px]">
+<img class="w-full h-full object-cover" data-alt="Architectural luxury skyscraper 'The Aurelia Sky Residences' rising dramatically into twilight sky with warm golden glowing penthouse glass terraces, reflective bronze accents, deep navy ambient atmosphere, cinematic high-end editorial photography with sharp geometric lines and lush skyline view" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFaWm9jZg3raPGhBjB1GIKoHSx9t2eFC1CgvTcQ3TxjPjdNwPt73ny_Icw3jsnyjv2DWbXYF7R5_EO-KQGMfjG_ts103U57LqZwTZUdhm0AK0eRJ0DTTXHRNHdE1EU1ROLXX-I1E81hur5FQv6A8uiKQG-QKfgE-6JIiTSYToK4_PHq5_qlkiVNx58WqjNhEqK7LCCfnGKVxs4zalrP3mcB_Qpk_U5FmuqLs9g0rQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/50 to-transparent"></div>
+<div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/90 backdrop-blur-md text-on-secondary-container font-label-caps text-label-caps tracking-widest shadow-sm">
+<span class="material-symbols-outlined text-[14px]">diamond</span>
+            FLAGSHIP DEVELOPMENT
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-md text-primary font-label-caps text-label-caps">
+            Worli, South Mumbai
+          </span>
+</div>
+<div class="absolute bottom-0 inset-x-0 p-space-md flex flex-col gap-2"><div class="flex items-center gap-1.5 text-secondary-fixed"><span class="material-symbols-outlined text-[16px]">verified</span><span class="font-label-caps text-label-caps uppercase tracking-wider">RERA: PRM/KA/RERA/1251/310/PR/190820/003890</span></div><h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-primary leading-tight font-semibold">Find Your Dream Property with Aurelia Developers</h2><p class="font-body-sm text-body-sm text-surface-container-high opacity-95">“Architectural Distinction. Enduring Legacy.” Curating Mumbai's most prestigious sky residences.</p><div class="pt-1 flex items-baseline justify-between border-t border-white/10 mt-1"><div><span class="block font-label-caps text-label-caps text-secondary-fixed-dim uppercase tracking-wider">Prices From</span><span class="font-headline-sm text-headline-sm text-on-primary font-semibold">₹14.50 Cr*</span></div><button class="px-space-md py-2.5 rounded-lg bg-secondary text-on-secondary font-label-md text-label-md flex items-center gap-1.5 shadow-md active:scale-95 transition-transform hover:bg-secondary-container hover:text-on-secondary-container"><span>Explore Residences</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button></div></div>
+</div>
+</div>
+</section>
+<!-- Interactive Filter Pills -->
+<section class="mt-space-lg">
+<div class="px-margin flex items-center justify-between mb-2">
+<h3 class="font-label-caps text-label-caps uppercase tracking-widest text-secondary font-semibold">Curated Portfolio</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Showing 18 Enclaves</span>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto px-margin no-scrollbar py-1" id="filter-pill-container">
+<button class="px-4 py-2 rounded-full font-label-sm text-label-sm bg-primary text-on-primary shadow-sm flex-shrink-0 transition-all filter-pill active-pill" onclick="selectFilter(this)">
+        All Developments
+      </button>
+<button class="px-4 py-2 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-container flex-shrink-0 transition-all filter-pill" onclick="selectFilter(this)">
+        Penthouse Suites
+      </button>
+<button class="px-4 py-2 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-container flex-shrink-0 transition-all filter-pill" onclick="selectFilter(this)">
+        Ultra-Luxury
+      </button>
+<button class="px-4 py-2 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-container flex-shrink-0 transition-all filter-pill" onclick="selectFilter(this)">
+        Sea-Facing Villas
+      </button>
+<button class="px-4 py-2 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-container flex-shrink-0 transition-all filter-pill" onclick="selectFilter(this)">
+        Commercial Landmarks
+      </button>
+</div>
+</section>
+<!-- Featured Developments List -->
+<section class="px-margin mt-space-lg flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-widest block">Signature Offerings</span>
+<h3 class="font-headline-sm text-headline-sm text-primary font-medium">Featured Enclaves</h3>
+</div>
+<a class="font-label-sm text-label-sm text-secondary hover:underline flex items-center gap-0.5" href="#">
+        View All <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+<!-- Card 1: The Sovereign Estate -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-md flex flex-col transition-all hover:shadow-xl">
+<div class="relative w-full h-56">
+<img class="w-full h-full object-cover" data-alt="Expansive ultra-luxury beachfront sky mansion terrace at Worli Sea Face with cantilevered infinity pool, warm champagne gold louvers, private sea views at golden hour, elegant outdoor designer lounge furniture and architectural limestone pillars" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQlKqY4tAEE4O3EihzYp4yXA61l2EGZaW8SlhsxGZrPTSeF05Bph3mSN4r4SlcXy8lzPDIvG_bMG4DjGFHEOZWWDrPZsCqaqMWVt38K8-SUqGQJXCLrkcjjVy93Ub_cGvc8mM609P0wupGol2ij4cmw3wViJFzOAvaKVZthWRCTFh6CimaRTZkNFHZI3K1YZnhblgv0fzpgbIUi0lr4ls3lSKNjmFg7ztp9wjAXPM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-black/20"></div>
+<div class="absolute top-3 left-3">
+<span class="px-2.5 py-1 rounded-md bg-surface-container-lowest/90 backdrop-blur-sm text-primary font-label-caps text-label-caps font-semibold shadow-sm">
+            WORLI SEA FACE
+          </span>
+</div>
+<div class="absolute top-3 right-3">
+<span class="px-2.5 py-1 rounded-md bg-secondary-container text-on-secondary-container font-label-caps text-label-caps font-semibold shadow-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            Dec 2026 Possession
+          </span>
+</div>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-on-primary">
+<span class="font-headline-sm text-headline-sm font-semibold">₹22.80 Cr<span class="font-body-sm text-body-sm font-normal text-surface-container-highest">+</span></span>
+<span class="font-label-sm text-label-sm bg-primary/80 backdrop-blur-md px-2 py-0.5 rounded text-surface-container-highest">4 &amp; 5 BHK Sky Mansions</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-3">
+<div class="flex flex-col">
+<div class="flex items-center justify-between">
+<h4 class="font-headline-sm text-headline-sm text-primary">The Sovereign Estate</h4>
+<button aria-label="Add to private portfolio" class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-primary hover:bg-secondary-container transition-colors" onclick="toggleBookmark(this)">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">
+            Limited release of twelve monolithic double-height duplexes framing unobstructed Arabian Sea panoramas with dedicated private express elevators.
+          </p>
+</div>
+<div class="grid grid-cols-3 gap-2 py-2 px-3 rounded-lg bg-surface-container-low">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Carpet Area</span>
+<span class="font-label-md text-label-md text-primary font-semibold">6,400+ Sq.Ft.</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Levels</span>
+<span class="font-label-md text-label-md text-primary font-semibold">54 Storeys</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Privacy</span>
+<span class="font-label-md text-label-md text-primary font-semibold">2 Units/Floor</span>
+</div>
+</div>
+<div class="pt-1 flex flex-col gap-2">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
+<span class="font-label-caps text-label-caps truncate">RERA No: PRM/KA/RERA/1251/310/PR/210420/004092</span>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-1">
+<button class="py-2.5 px-3 rounded-lg bg-surface-container text-primary font-label-md text-label-md flex items-center justify-center gap-1 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]">view_compact</span>
+<span>Floor Plans</span>
+</button>
+<button class="py-2.5 px-3 rounded-lg bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-1 shadow-sm hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<span>Private Viewing</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 2: Aurelia Lumina -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-md flex flex-col transition-all hover:shadow-xl">
+<div class="relative w-full h-56">
+<img class="w-full h-full object-cover" data-alt="Aurelia Lumina botanical luxury villa sanctuary nestled in coastal misty Alibaug hills with natural teakwood frames, floor-to-ceiling glass pavilions, private zen lotus reflecting pool, stone courtyards, soft morning sunlight, lush tropical landscape architecture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWa_XtTF1eeTOUv56FR3xidz3rwE-8FmL3REx-TnHqCBjZvzwDmrhU2as_pdUBQEngQmMNSOUdGe9pPZqxj2U-JL0PONPSgVcA6a804dNu86ymymu3jFUY7dcClG9c9WO8wogRu9CARkX9a7CuliN-jOJrHMYfcV0X4HzuYcNHGJAsLMgEpx3Oq0nVx3gRCqSmXlyKEQfjM9K3AU0WorGPH6z9VF8RCWSlsjfN7cs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-black/20"></div>
+<div class="absolute top-3 left-3">
+<span class="px-2.5 py-1 rounded-md bg-surface-container-lowest/90 backdrop-blur-sm text-primary font-label-caps text-label-caps font-semibold shadow-sm">
+            ALIBAUG / COASTAL HILLS
+          </span>
+</div>
+<div class="absolute top-3 right-3">
+<span class="px-2.5 py-1 rounded-md bg-surface-container-lowest text-on-tertiary-container font-label-caps text-label-caps font-semibold shadow-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+            Ready to Move
+          </span>
+</div>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-on-primary">
+<span class="font-headline-sm text-headline-sm font-semibold">₹8.50 Cr<span class="font-body-sm text-body-sm font-normal text-surface-container-highest">+</span></span>
+<span class="font-label-sm text-label-sm bg-primary/80 backdrop-blur-md px-2 py-0.5 rounded text-surface-container-highest">3 &amp; 4 BHK Botanical Enclaves</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-3">
+<div class="flex flex-col">
+<div class="flex items-center justify-between">
+<h4 class="font-headline-sm text-headline-sm text-primary">Aurelia Lumina</h4>
+<button aria-label="Add to private portfolio" class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-primary hover:bg-secondary-container transition-colors" onclick="toggleBookmark(this)">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">
+            Biophilic villa retreats enveloped by century-old mango orchards and private water features, designed by Pritzker-winning studio collaborators.
+          </p>
+</div>
+<div class="grid grid-cols-3 gap-2 py-2 px-3 rounded-lg bg-surface-container-low">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Plot Footprint</span>
+<span class="font-label-md text-label-md text-primary font-semibold">12,000 Sq.Ft.</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Status</span>
+<span class="font-label-md text-label-md text-primary font-semibold">Handover Ready</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Private Estate</span>
+<span class="font-label-md text-label-md text-primary font-semibold">Only 14 Villas</span>
+</div>
+</div>
+<div class="pt-1 flex flex-col gap-2">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
+<span class="font-label-caps text-label-caps truncate">RERA No: PRM/KA/RERA/1251/308/PR/200115/003180</span>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-1">
+<button class="py-2.5 px-3 rounded-lg bg-surface-container text-primary font-label-md text-label-md flex items-center justify-center gap-1 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+<span>Virtual Tour</span>
+</button>
+<button class="py-2.5 px-3 rounded-lg bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-1 shadow-sm hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span>Request Dossier</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+</section>
+<!-- Interactive Experience: Sunlight & Aspect Simulator micro-module -->
+<section class="px-margin mt-space-xl">
+<div class="bg-gradient-to-br from-primary via-primary-container to-primary text-on-primary rounded-xl p-space-md shadow-lg flex flex-col gap-space-sm relative overflow-hidden">
+<div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-secondary/15 blur-2xl pointer-events-none"></div>
+<div class="flex items-center gap-2">
+<span class="p-1.5 rounded bg-white/10 text-secondary-container">
+<span class="material-symbols-outlined text-[20px]">wb_sunny</span>
+</span>
+<div>
+<span class="font-label-caps text-label-caps text-secondary-fixed tracking-widest uppercase block">Experiential Tool</span>
+<h4 class="font-headline-sm text-headline-sm">Sunlight &amp; Vista Simulator</h4>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-surface-container-high">
+        Preview ambient natural light illumination inside Level 42 Penthouse across day intervals:
+      </p>
+<div class="flex items-center justify-between gap-1 bg-white/5 p-1 rounded-lg mt-1" id="time-tabs">
+<button class="flex-1 py-1.5 px-2 rounded font-label-sm text-label-sm text-center bg-secondary text-primary font-semibold transition-all" onclick="setTimeOfDay(this, 'Dawn (06:30 AM)', 'Gentle warm amber hues casting soft reflections over the eastern bay.')">06:30 AM</button>
+<button class="flex-1 py-1.5 px-2 rounded font-label-sm text-label-sm text-center text-surface-container-high hover:bg-white/10 transition-all" onclick="setTimeOfDay(this, 'Noon (12:00 PM)', 'Diffused soft architectural zenith illumination via UV-filtered Low-E triple glazing.')">12:00 PM</button>
+<button class="flex-1 py-1.5 px-2 rounded font-label-sm text-label-sm text-center text-surface-container-high hover:bg-white/10 transition-all" onclick="setTimeOfDay(this, 'Golden Hour (06:15 PM)', 'Dramatic crimson horizon cast against expansive travertine marble decks.')">06:15 PM</button>
+</div>
+<div class="p-3 rounded-lg bg-white/10 backdrop-blur-sm flex items-start gap-2.5 mt-1">
+<span class="material-symbols-outlined text-secondary-container text-[20px] shrink-0 mt-0.5">wb_twilight</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-secondary-fixed" id="simulator-title">Dawn (06:30 AM)</span>
+<p class="font-body-sm text-body-sm text-surface-container-lowest/90" id="simulator-desc">
+            Gentle warm amber hues casting soft reflections over the eastern bay.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust & Institutional Credentials Band -->
+<section class="px-margin mt-space-xl">
+<div class="text-center mb-space-md">
+<span class="font-label-caps text-label-caps uppercase tracking-widest text-secondary block font-semibold">Institutional Provenance</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">The Aurelia Standard</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mx-auto mt-1">
+        Decades of uncompromised precision, title transparency, and sustainable luxury.
+      </p>
+</div>
+<div class="grid grid-cols-2 gap-3"><div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between shadow-sm"><div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary mb-2"><span class="material-symbols-outlined text-[22px]">history_edu</span></div><div><span class="font-display-hero-mobile text-display-hero-mobile text-primary font-semibold leading-none block">15+</span><span class="font-label-md text-label-md text-on-surface font-medium block mt-1">Years Legacy</span><p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Architectural excellence</p></div></div><div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between shadow-sm"><div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary mb-2"><span class="material-symbols-outlined text-[22px]">family_restroom</span></div><div><span class="font-display-hero-mobile text-display-hero-mobile text-primary font-semibold leading-none block">2,000+</span><span class="font-label-md text-label-md text-on-surface font-medium block mt-1">Happy Families</span><p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Living in bespoke luxury</p></div></div><div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between shadow-sm"><div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary mb-2"><span class="material-symbols-outlined text-[22px]">apartment</span></div><div><span class="font-headline-sm text-headline-sm text-primary font-semibold leading-none block">50+</span><span class="font-label-md text-label-md text-on-surface font-medium block mt-1">Projects Delivered</span><p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Across premier postal codes</p></div></div><div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between shadow-sm"><div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-tertiary-container mb-2"><span class="material-symbols-outlined text-[22px]">verified</span></div><div><span class="font-headline-sm text-headline-sm text-primary font-semibold leading-none block">100%</span><span class="font-label-md text-label-md text-on-surface font-medium block mt-1">RERA Compliant</span><p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Clear titles &amp; zero encumbrances</p></div></div></div>
+</section>
+<!-- Curated Private Consultation Banner -->
+<section class="px-margin mt-space-xl">
+<div class="rounded-xl bg-surface-container-lowest p-space-lg shadow-md flex flex-col gap-space-md relative overflow-hidden">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0">
+<span class="material-symbols-outlined text-[24px]">support_agent</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-widest block font-semibold">Private Client Advisory</span>
+<h4 class="font-headline-sm text-headline-sm text-primary">Schedule Confidential Briefing</h4>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Our Senior Portfolio Partners offer discreet consultations regarding portfolio allocations, bespoke layout customisation, and private site visits via helicopter or chauffeur.
+      </p>
+<div class="flex flex-col gap-2.5">
+<a class="w-full py-3 px-space-md rounded-lg bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 shadow hover:bg-primary-container transition-colors" href="tel:+912245902000">
+<span class="material-symbols-outlined text-[18px]">call</span>
+<span>Direct Desk: +91 22 4590 2000</span>
+</a>
+<a class="w-full py-3 px-space-md rounded-lg bg-surface-container-high text-primary font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">event_available</span>
+<span>Reserve VIP Suite Presentation</span>
+</a>
+</div>
+<div class="flex items-center justify-center gap-2 pt-2 border-t border-surface-container">
+<span class="material-symbols-outlined text-[16px] text-secondary">lock</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Protected by Non-Disclosure Covenant</span>
+</div>
+</div>
+</section>
+<!-- Advisory Tooltip Indicator (Desktop/Tablet & Mobile delight) -->
+<div class="fixed right-margin bottom-40 z-30 pointer-events-none flex items-center justify-end">
+<div class="bg-primary text-on-primary px-3 py-1.5 rounded-full shadow-lg font-label-sm text-label-sm flex items-center gap-1.5 animate-bounce">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container animate-pulse"></span>
+<span>Chat with Senior Advisor</span>
+</div>
+</div>
+</div>
+<script>
+  function selectFilter(btn) {
+    const pills = document.querySelectorAll('.filter-pill');
+    pills.forEach(p => {
+      p.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+      p.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+    });
+    btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+    btn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+  }
+
+  function setTimeOfDay(btn, title, description) {
+    const container = document.getElementById('time-tabs');
+    const buttons = container.querySelectorAll('button');
+    buttons.forEach(b => {
+      b.classList.remove('bg-secondary', 'text-primary', 'font-semibold');
+      b.classList.add('text-surface-container-high');
+    });
+    btn.classList.remove('text-surface-container-high');
+    btn.classList.add('bg-secondary', 'text-primary', 'font-semibold');
+
+    document.getElementById('simulator-title').textContent = title;
+    document.getElementById('simulator-desc').textContent = description;
+  }
+
+  function toggleBookmark(btn) {
+    const icon = btn.querySelector('.material-symbols-outlined');
+    if (icon.textContent === 'bookmark_border') {
+      icon.textContent = 'bookmark';
+      icon.style.fontVariationSettings = "'FILL' 1";
+      btn.classList.add('text-secondary', 'bg-secondary-container');
+    } else {
+      icon.textContent = 'bookmark_border';
+      icon.style.fontVariationSettings = "'FILL' 0";
+      btn.classList.remove('text-secondary', 'bg-secondary-container');
+    }
+  }
+</script></main><aside class="fixed right-margin bottom-24 z-40 pb-safe"><a aria-label="Chat on WhatsApp" class="flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-[0_10px_24px_rgba(37,211,102,0.35)] hover:scale-105 active:scale-95 transition-all" href="#"><span class="material-symbols-outlined text-[28px]">chat</span></a></aside><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-secondary font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a aria-current="page" class="flex flex-col items-center justify-center flex-1 h-full min-w-0 transition-colors text-secondary font-semibold" data-path="home-showcase" href="#"><span class="material-symbols-outlined text-[22px]">home</span><span class="font-label-sm text-label-sm truncate mt-0.5">Home</span></a><a class="flex flex-col items-center justify-center flex-1 h-full min-w-0 text-on-surface-variant hover:text-primary transition-colors" data-path="properties-&amp;-developments-catalog" href="#"><span class="material-symbols-outlined text-[22px]">apartment</span><span class="font-label-sm text-label-sm truncate mt-0.5">Developments</span></a><a class="flex flex-col items-center justify-center flex-1 h-full min-w-0 text-on-surface-variant hover:text-primary transition-colors" data-path="flagship-property-detail" href="#"><span class="material-symbols-outlined text-[22px]">diamond</span><span class="font-label-sm text-label-sm truncate mt-0.5">Projects</span></a><a class="flex flex-col items-center justify-center flex-1 h-full min-w-0 text-on-surface-variant hover:text-primary transition-colors" data-path="about-&amp;-legacy" href="#"><span class="material-symbols-outlined text-[22px]">history_edu</span><span class="font-label-sm text-label-sm truncate mt-0.5">Legacy</span></a><a class="flex flex-col items-center justify-center flex-1 h-full min-w-0 text-on-surface-variant hover:text-primary transition-colors" data-path="client-portal-/-inquiries" href="#"><span class="material-symbols-outlined text-[22px]">shield_person</span><span class="font-label-sm text-label-sm truncate mt-0.5">Portal</span></a></div></nav>
+</body></html>

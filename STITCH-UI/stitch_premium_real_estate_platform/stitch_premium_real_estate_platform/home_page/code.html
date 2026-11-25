@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode: "class", theme: {extend: {colors: {"primary-container": "#0f2a44", "error-container": "#ffdad6", "secondary-fixed": "#ffdf9f", surface: "#f7f9ff", "inverse-surface": "#24323f", "on-primary-fixed-variant": "#304864", "on-secondary-fixed-variant": "#5c4300", secondary: "#795905", "on-surface": "#0f1d29", "outline-variant": "#c3c6ce", "on-error": "#ffffff", "on-primary": "#ffffff", error: "#ba1a1a", "on-secondary": "#ffffff", "primary-fixed-dim": "#b0c9ea", "surface-dim": "#cddced", "on-secondary-container": "#775804", background: "#f7f9ff", "surface-bright": "#f7f9ff", "surface-container": "#e2efff", primary: "#00152a", "inverse-primary": "#b0c9ea", "on-primary-fixed": "#001d36", "surface-tint": "#48607d", tertiary: "#001906", "on-surface-variant": "#43474d", "on-error-container": "#93000a", "surface-container-high": "#dbeafb", "inverse-on-surface": "#e8f2ff", "tertiary-fixed-dim": "#3de273", "on-secondary-fixed": "#261a00", "surface-container-lowest": "#ffffff", "on-tertiary-fixed": "#002109", "primary-fixed": "#d1e4ff", "on-tertiary": "#ffffff", "secondary-container": "#fdd177", "tertiary-container": "#003011", "secondary-fixed-dim": "#ebc168", outline: "#74777e", "tertiary-fixed": "#66ff8e", "on-tertiary-container": "#00a64b", "on-tertiary-fixed-variant": "#005322", "surface-container-low": "#edf4ff", "surface-variant": "#d6e4f5", "on-background": "#0f1d29", "on-primary-container": "#7992b1", "surface-container-highest": "#d6e4f5"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"space-sm": "0.5rem", "space-xl": "2.5rem", "margin-tablet": "2.5rem", "space-lg": "1.5rem", "space-3xl": "6rem", "gutter-desktop": "2rem", "space-2xl": "4rem", gutter: "1.5rem", "space-md": "1rem", margin: "1.25rem", "space-xs": "0.25rem", "margin-desktop": "4rem"}, fontFamily: {"body-sm": ["Inter"], "label-md": ["Inter"], "label-sm": ["Inter"], "body-lg": ["Inter"], "headline-lg-mobile": ["Playfair Display"], "headline-lg": ["Playfair Display"], "display-hero-mobile": ["Playfair Display"], "headline-md": ["Playfair Display"], "headline-sm": ["Playfair Display"], "display-hero": ["Playfair Display"], "label-caps": ["Inter"], "body-md": ["Inter"], headline: ["Outfit"], display: ["Outfit"], body: ["Inter"], label: ["Inter"]}, fontSize: {"body-sm": ["14px", {lineHeight: "22px", fontWeight: "400"}], "label-md": ["14px", {lineHeight: "20px", fontWeight: "500"}], "label-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}], "body-lg": ["18px", {lineHeight: "30px", fontWeight: "400"}], "headline-lg-mobile": ["28px", {lineHeight: "36px", letterSpacing: "-0.01em", fontWeight: "600"}], "headline-lg": ["40px", {lineHeight: "52px", letterSpacing: "-0.015em", fontWeight: "600"}], "display-hero-mobile": ["36px", {lineHeight: "44px", letterSpacing: "-0.01em", fontWeight: "600"}], "headline-md": ["30px", {lineHeight: "40px", fontWeight: "500"}], "headline-sm": ["22px", {lineHeight: "30px", fontWeight: "500"}], "display-hero": ["56px", {lineHeight: "68px", letterSpacing: "-0.02em", fontWeight: "600"}], "label-caps": ["11px", {lineHeight: "16px", letterSpacing: "0.12em", fontWeight: "600"}], "body-md": ["16px", {lineHeight: "26px", fontWeight: "400"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop flex items-center justify-between gap-gutter"><a class="flex items-center gap-space-sm" data-path="home" href="#"><span class="material-symbols-outlined text-primary">apartment</span><span class="font-headline-sm text-headline-sm tracking-tight text-primary">Aurelia Developers</span></a><nav class="hidden lg:flex items-center gap-space-xl" data-active-classes="text-primary font-semibold"><a aria-current="page" class="transition-colors text-primary font-semibold" data-path="home" href="#">Home</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#">About</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="properties" href="#">Properties</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="careers" href="#">Careers</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#">Contact</a></nav><div class="flex items-center gap-space-md"><a class="px-space-lg py-space-sm rounded-lg bg-secondary-container text-on-secondary-fixed font-label-md text-label-md hover:bg-secondary-fixed-dim hover:text-on-secondary-fixed transition-colors" data-path="login-sign-up" href="#">Login / Sign Up</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface"><div class="flex flex-col w-full">
+<section class="relative w-full -mt-20 pt-20 min-h-[680px] flex items-center bg-cover bg-center overflow-hidden" data-alt="A breathtaking twilight architectural photograph of an ultra-luxury modern residential tower in Mumbai, featuring warm interior limestone lighting, expansive floor-to-ceiling glass balconies, lush vertical gardens, and a serene infinity pool reflecting the deep navy evening sky, editorial architectural photography style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDu4D3azeu07Nss2AUWlVi76-olVoFPo5JCCzVS02L-LpILIt7ndbNWbyXvOwNkh5sTjy5e1g-hKL5Az1d0P2lljoDwIR4nGyKzMT82qlcCwBVAaMGVGdDGz68WaUrNeZAY3WNyPEj6wkj-TGDzRFEhSjVVK4etH9kH_GVHmaIovDC0gvwSnbvn19uZwaIeafGuPSF7QhiAZVDdzKPkBypb00nmQVu0Pn4u8kEyQog')">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/70 to-primary/35"></div>
+<div class="relative z-10 max-w-[1440px] mx-auto w-full px-margin md:px-margin-tablet lg:px-margin-desktop py-space-3xl">
+<div class="max-w-3xl flex flex-col gap-space-lg">
+<div class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface/15 backdrop-blur-md text-secondary-fixed font-label-caps text-label-caps uppercase w-fit">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>Mumbai • Bespoke Residences</span>
+</div>
+<h1 class="font-display-hero text-display-hero text-on-primary">
+          Find Your Dream Property with Aurelia Developers
+        </h1>
+<p class="font-body-lg text-body-lg text-primary-fixed max-w-2xl">
+          Architectural permanence, institutional trust, and understated luxury across Mumbai’s most coveted addresses.
+        </p>
+</div>
+<form class="mt-space-xl bg-surface-container-lowest/95 backdrop-blur-xl rounded-xl p-space-md md:p-space-lg shadow-xl grid grid-cols-1 md:grid-cols-4 gap-space-md items-end" id="hero-search-form">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="search-location">Location</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-primary absolute left-3 text-[20px]">location_on</span>
+<select class="w-full pl-10 pr-4 py-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none" id="search-location">
+<option value="">All Mumbai Locations</option>
+<option value="worli">Worli Sea Face</option>
+<option value="bandra">Bandra West</option>
+<option value="juhu">Juhu Tara Road</option>
+<option value="bkc">Bandra Kurla Complex</option>
+<option value="malabar">Malabar Hill</option>
+<option value="lower-parel">Lower Parel</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="search-type">Property Type</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-primary absolute left-3 text-[20px]">apartment</span>
+<select class="w-full pl-10 pr-4 py-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none" id="search-type">
+<option value="">All Property Types</option>
+<option value="apartment">Luxury Apartment</option>
+<option value="villa">Private Villa</option>
+<option value="plot">Estate Plot</option>
+<option value="commercial">Commercial Suite</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="search-budget">Budget Range</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-primary absolute left-3 text-[20px]">currency_rupee</span>
+<select class="w-full pl-10 pr-4 py-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none" id="search-budget">
+<option value="">Any Budget</option>
+<option value="3-5">₹3 Cr – ₹5 Cr</option>
+<option value="5-10">₹5 Cr – ₹10 Cr</option>
+<option value="10-20">₹10 Cr – ₹20 Cr</option>
+<option value="20+">₹20 Cr+</option>
+</select>
+</div>
+</div>
+<button class="w-full py-3 px-6 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors flex items-center justify-center gap-space-sm shadow-md" type="submit">
+<span class="material-symbols-outlined text-[20px]">search</span>
+<span>Search Properties</span>
+</button>
+</form>
+</div>
+</section>
+<section class="w-full bg-surface-container-low py-space-xl">
+<div class="max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-secondary-container text-on-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">history_edu</span>
+</div>
+<div class="min-w-0">
+<div class="font-headline-md text-headline-md text-primary">15+ Years</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">Architectural Legacy</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-secondary-container text-on-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">diversity_3</span>
+</div>
+<div class="min-w-0">
+<div class="font-headline-md text-headline-md text-primary">2,000+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">Happy Families</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-secondary-container text-on-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">domain</span>
+</div>
+<div class="min-w-0">
+<div class="font-headline-md text-headline-md text-primary">50+ Projects</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">Delivered &amp; Ongoing</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+<div class="min-w-0">
+<div class="font-headline-md text-headline-md text-primary">RERA</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">Registered &amp; Compliant</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full py-space-3xl" id="featured-properties">
+<div class="max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-lg mb-space-2xl">
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-caps text-label-caps uppercase text-secondary">Curated Portfolio</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Featured Properties</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+            Explore our signature residential and commercial developments across Mumbai’s premier neighbourhoods.
+          </p>
+</div>
+<a class="inline-flex items-center gap-space-xs font-label-md text-label-md text-primary hover:text-secondary transition-colors shrink-0" data-path="properties" href="#">
+<span>View All Developments</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-desktop">
+<article class="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden flex flex-col group">
+<div class="relative aspect-[16/10] w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Luxury high-rise residential tower overlooking the Arabian Sea in Worli Mumbai, warm golden hour sunlight hitting limestone facade and glass balconies, editorial real estate photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHkVwmU8OdETqy6kKpBOkxqn0z-TdvLrg7-qGXIMSGsI6rcT6SElFnL2P3KbTe9Qf_TZXMhqadeZjRAywCGLYhhPfuf844fPRXZMlLJm1eF7rGWo-oxsyeITHiccaygzyf9jCgMHEB6MDn8ahOn1v6n6_cNKljNETXUyIqwCcAqdDF5erJAxo8YMpCBVqUD7UyBaLZHNddcD_OGQ62u10URktTDjzcB6w8m8zISAQ"/>
+<div class="absolute top-3 left-3 flex flex-wrap gap-space-xs">
+<span class="px-space-sm py-space-xs rounded bg-primary/90 text-on-primary font-label-caps text-label-caps uppercase">Apartment</span>
+<span class="px-space-sm py-space-xs rounded bg-tertiary-fixed-dim text-on-tertiary-fixed font-label-caps text-label-caps uppercase">Ready to Move</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md flex-1">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Aurelia Seaface Residences</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Worli Sea Face, Mumbai</span>
+</p>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low rounded-lg p-space-md">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Price Range</div>
+<div class="font-label-md text-label-md text-primary">₹12.5 Cr – ₹18.0 Cr</div>
+</div>
+<div class="text-right">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Area</div>
+<div class="font-label-md text-label-md text-primary">3,400 – 4,800 sq.ft</div>
+</div>
+</div>
+<div class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm w-fit">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+<span>RERA No: P51900048210</span>
+</div>
+<div class="relative mt-auto pt-space-sm rounded-lg overflow-hidden bg-surface-container-low p-space-md">
+<div class="blur-sm select-none pointer-events-none flex flex-col gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<span>Floor Plans: 4 BHK &amp; 5 BHK Sky Villas</span>
+<span>Possession: Immediate • Private Lift</span>
+</div>
+<div class="absolute inset-0 bg-surface-container-lowest/75 backdrop-blur-[2px] flex flex-col items-center justify-center gap-space-xs p-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">lock</span>
+<a class="px-space-md py-space-xs rounded-lg bg-primary text-on-primary font-label-sm text-label-sm hover:bg-primary-container transition-colors" data-path="login-sign-up" href="#">
+                  Login to view full details
+                </a>
+</div>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden flex flex-col group">
+<div class="relative aspect-[16/10] w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Contemporary tropical luxury villa in Juhu Mumbai with travertine stone walls, cantilevered timber roof, private courtyard pool, and lush palms in soft morning light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmu7_f2gnihVJuHJwilgqbKoUT_BwVlr5cuFE-J8AmgWBk2ykN9fsZK0vcjkZZbbZeksR-0GknlPyIbGLnQfSXLJE39KDf1CFV-PZCIQ23pNkNRyioym5lQeI9rz1YaSIWtuq1euoJesb1uWPEHzF2Xy1UK8mIgoy0jfaKbkjlSAto5rub_dvTax8Dlpb4BZIOn4ZhwSUPQE3NI5bEYCvyJSfNFJ_g7qqOBEE1iZA"/>
+<div class="absolute top-3 left-3 flex flex-wrap gap-space-xs">
+<span class="px-space-sm py-space-xs rounded bg-primary/90 text-on-primary font-label-caps text-label-caps uppercase">Villa</span>
+<span class="px-space-sm py-space-xs rounded bg-secondary-container text-on-secondary-fixed font-label-caps text-label-caps uppercase">Under Construction</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md flex-1">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">The Juhu Pavilion Villas</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Juhu Tara Road, Mumbai</span>
+</p>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low rounded-lg p-space-md">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Price Range</div>
+<div class="font-label-md text-label-md text-primary">₹24.0 Cr – ₹32.0 Cr</div>
+</div>
+<div class="text-right">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Area</div>
+<div class="font-label-md text-label-md text-primary">5,200 – 6,800 sq.ft</div>
+</div>
+</div>
+<div class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm w-fit">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+<span>RERA No: P51800051904</span>
+</div>
+<div class="relative mt-auto pt-space-sm rounded-lg overflow-hidden bg-surface-container-low p-space-md">
+<div class="blur-sm select-none pointer-events-none flex flex-col gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<span>Floor Plans: 5 BHK Independent Villa</span>
+<span>Possession: Dec 2026 • Private Pool</span>
+</div>
+<div class="absolute inset-0 bg-surface-container-lowest/75 backdrop-blur-[2px] flex flex-col items-center justify-center gap-space-xs p-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">lock</span>
+<a class="px-space-md py-space-xs rounded-lg bg-primary text-on-primary font-label-sm text-label-sm hover:bg-primary-container transition-colors" data-path="login-sign-up" href="#">
+                  Login to view full details
+                </a>
+</div>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden flex flex-col group">
+<div class="relative aspect-[16/10] w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Boutique luxury residential building in Bandra West Mumbai with warm sandstone facade, brass accents, landscaped terrace gardens, and serene twilight ambiance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp_f-kpqIJCed-nJm2033a4P5iqBaC5dwxLbthNvQpftZE47Rt_mex3HoKeHHmfG-CplfpLxPZdkMi5y24tmBVzk9_60VR0-dHAP4WfZD75LtYqd-fuQSMgywGLq5B-0Ed-7d0XdW7ODXwgHm6bM8UnAWLL9-Y80jP0d2LQSHxs2ifuWnGQiqa_UGG2PkAojrm3x4wWqIZUzEmmDJvgP3BGCF232UWjwdeIFgLkws"/>
+<div class="absolute top-3 left-3 flex flex-wrap gap-space-xs">
+<span class="px-space-sm py-space-xs rounded bg-primary/90 text-on-primary font-label-caps text-label-caps uppercase">Apartment</span>
+<span class="px-space-sm py-space-xs rounded bg-tertiary-fixed-dim text-on-tertiary-fixed font-label-caps text-label-caps uppercase">Ready to Move</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md flex-1">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Aurelia Pali Crest</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Pali Hill, Bandra West</span>
+</p>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low rounded-lg p-space-md">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Price Range</div>
+<div class="font-label-md text-label-md text-primary">₹8.5 Cr – ₹14.2 Cr</div>
+</div>
+<div class="text-right">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Area</div>
+<div class="font-label-md text-label-md text-primary">2,200 – 3,100 sq.ft</div>
+</div>
+</div>
+<div class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm w-fit">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+<span>RERA No: P51800039412</span>
+</div>
+<div class="relative mt-auto pt-space-sm rounded-lg overflow-hidden bg-surface-container-low p-space-md">
+<div class="blur-sm select-none pointer-events-none flex flex-col gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<span>Floor Plans: 3 BHK &amp; 4 BHK Suites</span>
+<span>Possession: Immediate • 3 Car Parks</span>
+</div>
+<div class="absolute inset-0 bg-surface-container-lowest/75 backdrop-blur-[2px] flex flex-col items-center justify-center gap-space-xs p-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">lock</span>
+<a class="px-space-md py-space-xs rounded-lg bg-primary text-on-primary font-label-sm text-label-sm hover:bg-primary-container transition-colors" data-path="login-sign-up" href="#">
+                  Login to view full details
+                </a>
+</div>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden flex flex-col group">
+<div class="relative aspect-[16/10] w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Grade-A commercial tower in Bandra Kurla Complex Mumbai with sleek glass curtain wall, double-height marble lobby, and manicured plaza, architectural photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiVsEXC-9pSgNX2n64VmyCp14Jj4y9uzwD3FJAvBoRXMZksQqanLDL9rvEebIzXB9wtp6kbtIEbQ6hvi1C74O1EZ2BuaxZkK7n7nAbyDuXsTkhWlUK_s1BbGX0eaHXWr5oJAkq2x_ZRAITxX8uY1NWXBFHAWsR1ve8KlZxqrAbwvtTxY5ILpTWewQ-6favCgeNQ8Kr0jmhqQNl1JFD0poLq6IWt9FMqnwRkYbpCpQ"/>
+<div class="absolute top-3 left-3 flex flex-wrap gap-space-xs">
+<span class="px-space-sm py-space-xs rounded bg-primary/90 text-on-primary font-label-caps text-label-caps uppercase">Commercial</span>
+<span class="px-space-sm py-space-xs rounded bg-secondary-container text-on-secondary-fixed font-label-caps text-label-caps uppercase">Under Construction</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md flex-1">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Aurelia One BKC</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Bandra Kurla Complex, Mumbai</span>
+</p>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low rounded-lg p-space-md">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Price Range</div>
+<div class="font-label-md text-label-md text-primary">₹6.2 Cr – ₹19.5 Cr</div>
+</div>
+<div class="text-right">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Area</div>
+<div class="font-label-md text-label-md text-primary">1,800 – 5,500 sq.ft</div>
+</div>
+</div>
+<div class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm w-fit">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+<span>RERA No: P51800060128</span>
+</div>
+<div class="relative mt-auto pt-space-sm rounded-lg overflow-hidden bg-surface-container-low p-space-md">
+<div class="blur-sm select-none pointer-events-none flex flex-col gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<span>Floor Plans: Executive Office Suites</span>
+<span>Possession: Mar 2027 • LEED Gold</span>
+</div>
+<div class="absolute inset-0 bg-surface-container-lowest/75 backdrop-blur-[2px] flex flex-col items-center justify-center gap-space-xs p-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">lock</span>
+<a class="px-space-md py-space-xs rounded-lg bg-primary text-on-primary font-label-sm text-label-sm hover:bg-primary-container transition-colors" data-path="login-sign-up" href="#">
+                  Login to view full details
+                </a>
+</div>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden flex flex-col group">
+<div class="relative aspect-[16/10] w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Exclusive gated coastal estate plot in Alibaug near Mumbai with manicured green lawns, stone boundary walls, mature coconut palms, and ocean breeze at sunset." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0BHg9hnPrrBIyRhbxXLpkEB3zAiwb6jylKZCZ7htkGdkpD8rCVIF-A_kQZXuod6x9fxNZw7lo9eujtnAj0TAzOjK1GawHUdAOZF_cpu-Zxgvs_mQrMlaZ-4-UT9LbaJ-oLp3qVpNi8SdHfP5JdnQjocT_oeeWBCiHa4KIhajB5_wh26NdwWw9JFNOEru4hp9XwwdfF-4c1bRbnAYXUrdCW509jJCYFL3Q4ieVt_o"/>
+<div class="absolute top-3 left-3 flex flex-wrap gap-space-xs">
+<span class="px-space-sm py-space-xs rounded bg-primary/90 text-on-primary font-label-caps text-label-caps uppercase">Plot</span>
+<span class="px-space-sm py-space-xs rounded bg-tertiary-fixed-dim text-on-tertiary-fixed font-label-caps text-label-caps uppercase">Ready to Move</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md flex-1">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Aurelia Coastal Estates</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Mandwa – Alibaug, MMR</span>
+</p>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low rounded-lg p-space-md">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Price Range</div>
+<div class="font-label-md text-label-md text-primary">₹4.5 Cr – ₹9.0 Cr</div>
+</div>
+<div class="text-right">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Area</div>
+<div class="font-label-md text-label-md text-primary">6,000 – 12,000 sq.ft</div>
+</div>
+</div>
+<div class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm w-fit">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+<span>RERA No: P52000044719</span>
+</div>
+<div class="relative mt-auto pt-space-sm rounded-lg overflow-hidden bg-surface-container-low p-space-md">
+<div class="blur-sm select-none pointer-events-none flex flex-col gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<span>Plot Specs: NA Approved • Jetty 10 mins</span>
+<span>Possession: Immediate • Clubhouse</span>
+</div>
+<div class="absolute inset-0 bg-surface-container-lowest/75 backdrop-blur-[2px] flex flex-col items-center justify-center gap-space-xs p-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">lock</span>
+<a class="px-space-md py-space-xs rounded-lg bg-primary text-on-primary font-label-sm text-label-sm hover:bg-primary-container transition-colors" data-path="login-sign-up" href="#">
+                  Login to view full details
+                </a>
+</div>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden flex flex-col group">
+<div class="relative aspect-[16/10] w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Iconic supertall luxury residential skyscraper in Lower Parel Mumbai with illuminated crown, sky deck infinity pool, and panoramic city skyline view at dusk." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYVnCK8m0_xf5vX-npGptg68FJfZkEWaxyS27p_2Ikg1y8FglE8QzJ2VZtx5pwG-nBFVMOb6jEKhEpQ3PjEwNjkZdRfv5mIL4qkXwVV4h-3_egDS3ZFdvlTSM_kOp38xWvjh3ewViKL5BHc9iFmHDYa6ETu2F3RhBm4c1rp836mgM5C8SYPmya_El6YL8cYTwbaJ3fK1vfOHhE_t6loC8ocQw6ngJidRPMdEBEQwk"/>
+<div class="absolute top-3 left-3 flex flex-wrap gap-space-xs">
+<span class="px-space-sm py-space-xs rounded bg-primary/90 text-on-primary font-label-caps text-label-caps uppercase">Apartment</span>
+<span class="px-space-sm py-space-xs rounded bg-secondary-container text-on-secondary-fixed font-label-caps text-label-caps uppercase">Under Construction</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md flex-1">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Aurelia Imperial Crown</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Lower Parel, Mumbai</span>
+</p>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low rounded-lg p-space-md">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Price Range</div>
+<div class="font-label-md text-label-md text-primary">₹7.8 Cr – ₹13.5 Cr</div>
+</div>
+<div class="text-right">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Area</div>
+<div class="font-label-md text-label-md text-primary">2,450 – 3,600 sq.ft</div>
+</div>
+</div>
+<div class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm w-fit">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+<span>RERA No: P51900055301</span>
+</div>
+<div class="relative mt-auto pt-space-sm rounded-lg overflow-hidden bg-surface-container-low p-space-md">
+<div class="blur-sm select-none pointer-events-none flex flex-col gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<span>Floor Plans: 3 BHK &amp; 4 BHK Residences</span>
+<span>Possession: Aug 2026 • Sky Lounge</span>
+</div>
+<div class="absolute inset-0 bg-surface-container-lowest/75 backdrop-blur-[2px] flex flex-col items-center justify-center gap-space-xs p-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">lock</span>
+<a class="px-space-md py-space-xs rounded-lg bg-primary text-on-primary font-label-sm text-label-sm hover:bg-primary-container transition-colors" data-path="login-sign-up" href="#">
+                  Login to view full details
+                </a>
+</div>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="w-full bg-surface-container-low py-space-3xl">
+<div class="max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-center">
+<div class="lg:col-span-6 flex flex-col gap-space-lg">
+<span class="font-label-caps text-label-caps uppercase text-secondary">Our Heritage</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Crafting Landmarks of Enduring Value</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Founded in 2010, Aurelia Developers has shaped Mumbai’s skyline with over 50 landmark residential and commercial developments. We believe true luxury lies in thoughtful proportions, natural light, and uncompromising structural integrity.
+          </p>
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<p class="font-body-md text-body-md text-primary italic">
+              “Every Aurelia residence is conceived as a generational asset—built with institutional transparency, timeless materials, and deep respect for the families who call it home.”
+            </p>
+<div class="flex items-center gap-space-md">
+<img class="w-14 h-14 rounded-full object-cover shrink-0" data-alt="Executive portrait of Vikramaditya Mehta, Founder and Chairman of Aurelia Developers, wearing a tailored charcoal suit in a sunlit architectural office with limestone walls, editorial corporate photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCO63FN5LeGff0LvhVoi5em92SFnNKIwZg65KA3oASG_K8zhg-RDSbVO4ebNRb-Hd0WMPWCkZrQlDXqclPA3XfLRr6kgk9RIy-1s7kRea6SQ8G7UZdHmMmcLgF4JSNe2gizbUiQngbtDskUled4wVaWMD8IM-_I8dKd6TKK1-q4mCSIh2cZG-fggQxHKLboBT2G-hWpQNlpicYU4FGV2lbCpGGom_e-iqN0WdPcQNY"/>
+<div>
+<div class="font-label-md text-label-md text-primary">Vikramaditya Mehta</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Founder &amp; Chairman, Aurelia Developers</div>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-6 grid grid-cols-1 gap-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">architecture</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Our Mission</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                To deliver architectural excellence and transparent homeownership experiences across Mumbai’s most sought-after neighbourhoods.
+              </p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-secondary-container text-on-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">visibility</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Our Vision</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                To be India’s most trusted luxury real estate institution, setting benchmarks in sustainable design and timely delivery.
+              </p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">diamond</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Core Values</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Integrity in every title deed, precision in every detail, and lifelong stewardship for our 2,000+ resident families.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full py-space-3xl">
+<div class="max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+<div class="text-center max-w-2xl mx-auto mb-space-2xl flex flex-col gap-space-sm">
+<span class="font-label-caps text-label-caps uppercase text-secondary">The Aurelia Advantage</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Why Choose Us</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Four pillars of institutional trust that define every Aurelia acquisition.
+        </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-md flex flex-col gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">gavel</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Legal Transparency</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            100% RERA-compliant developments with clear, vetted title deeds and zero hidden clauses.
+          </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-md flex flex-col gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-secondary-container text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">pin_drop</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Prime Locations</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Handpicked sea-facing and central addresses in Worli, Bandra, Juhu, and BKC.
+          </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-md flex flex-col gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">schedule</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">On-time Delivery</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            A 15-year track record of handing over keys on or ahead of committed possession dates.
+          </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-md flex flex-col gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-secondary-container text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">account_balance</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Easy Financing</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Pre-approved tie-ups with leading private and nationalized banks for seamless sanctions.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full bg-primary text-on-primary py-space-3xl">
+<div class="max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-lg mb-space-2xl">
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-caps text-label-caps uppercase text-secondary-fixed">Resident Stories</span>
+<h2 class="font-headline-lg text-headline-lg text-on-primary">Words from Our Families</h2>
+</div>
+<div class="flex items-center gap-space-sm">
+<button aria-label="Previous testimonial" class="w-11 h-11 rounded-full bg-primary-container text-on-primary hover:bg-secondary-container hover:text-on-secondary-fixed transition-colors flex items-center justify-center" id="testimonial-prev" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<button aria-label="Next testimonial" class="w-11 h-11 rounded-full bg-primary-container text-on-primary hover:bg-secondary-container hover:text-on-secondary-fixed transition-colors flex items-center justify-center" id="testimonial-next" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="relative overflow-hidden" id="testimonial-carousel">
+<div class="testimonial-slide bg-primary-container rounded-xl p-space-xl md:p-space-2xl flex flex-col md:flex-row items-center gap-space-xl">
+<img class="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover shrink-0" data-alt="Portrait of a smiling Indian couple in their 40s, dressed in smart-casual linen attire, standing in a sunlit luxury apartment living room in Mumbai." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoILz_nX-bUoadCaa6N7WiZb9Q7BAi4ZIDCqSC8AXSl3Lv96S10TctAoQ-SUr5gzt7-zXBaIB7e6h4oNVEzNLR36roHOKl9GOsT1byI4GQSmtLaBU2mctWnlCscxkP9O2eCFXzq_7smiAOigEbZxWM49eB-a7-nYzN7FM5EsxTw90pKf24LA_hwjWyIv-fzTa9oyQ_XvZvz4D3jpjQh1Ne6JQKe-MSD3ImMrYDt58"/>
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center gap-1 text-secondary-fixed">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-primary">
+              “Moving into Aurelia Seaface Residences was effortless. Every legal document was transparent, and our home was handed over two months ahead of schedule.”
+            </p>
+<div>
+<div class="font-label-md text-label-md text-secondary-fixed">Rohan &amp; Ananya Deshmukh</div>
+<div class="font-label-sm text-label-sm text-primary-fixed">Homeowners, Worli Sea Face</div>
+</div>
+</div>
+</div>
+<div class="testimonial-slide hidden bg-primary-container rounded-xl p-space-xl md:p-space-2xl flex flex-col md:flex-row items-center gap-space-xl">
+<img class="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover shrink-0" data-alt="Portrait of a distinguished Indian businessman in his 50s wearing a tailored blazer, smiling warmly in a modern marble-clad office lobby." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9NaA9sMjpd5QiBhXT_XrMyyZBSGRK8k0z5ydo_9uCS7iltubNDiiBdi5IHEDX1pmcf-vrIV_U3rwsBgFvak20ZhQr7HqA8x8vdJsuD3SFv4SmLT9iBc2H3mJ3dkRTExT5C-VCofoLsAknNCX3z0VkocCk0A2oAsIxGWYCpRc9c3paF7c1TVcKcYC8TpJEWJGuomLkXmVeg4zBGWv5oMi9TYTUPF7lwHfyyMARgtE"/>
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center gap-1 text-secondary-fixed">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-primary">
+              “Aurelia’s advisory team guided us through financing and RERA verification with remarkable professionalism. Truly a class apart in Mumbai real estate.”
+            </p>
+<div>
+<div class="font-label-md text-label-md text-secondary-fixed">Siddharth Kapoor</div>
+<div class="font-label-sm text-label-sm text-primary-fixed">Investor, Aurelia One BKC</div>
+</div>
+</div>
+</div>
+<div class="testimonial-slide hidden bg-primary-container rounded-xl p-space-xl md:p-space-2xl flex flex-col md:flex-row items-center gap-space-xl">
+<img class="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover shrink-0" data-alt="Portrait of a poised Indian woman architect in her late 30s, smiling in a bright contemporary apartment with floor-to-ceiling windows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCH79jxC8Qv1HPWOQXtLqj088tYi34H0xC77_8IWmFrQeCjGQPs1gkMylDkPcedxcYmD4qcMW6uG6IgHi8jDHw7u1fGJujmE5I1C_s-kvwHoH_a03j8-_F2hIVhXKba3M-ZMOeE0WpYAKothNdp8GHGtWkI0hURIbKcQFYdFfuYmb1MsxJIFGWMNrJl_TkUzikTUruO0KLyTPOEFzwTm8Nmvt0kXaObILzYeQzuSHk"/>
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center gap-1 text-secondary-fixed">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-primary">
+              “The attention to natural light, acoustic privacy, and limestone finishes at Pali Crest exceeded every expectation we had.”
+            </p>
+<div>
+<div class="font-label-md text-label-md text-secondary-fixed">Meera Nair</div>
+<div class="font-label-sm text-label-sm text-primary-fixed">Resident, Bandra West</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full py-space-3xl">
+<div class="max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-stretch">
+<div class="lg:col-span-6">
+<div class="w-full h-full min-h-[380px] bg-cover bg-center rounded-xl shadow-md" data-location="Bandra Kurla Complex, Mumbai, India" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC-3e1YBP_GWbY1em8Md8cL90_p_QJkYFUhYGvCf72wVKaL2NK6jfLpMzz180l3gMKeZrdzCm4X4xV1cBQeJsK6qBc4ln2A7rGloPQCfQtymCE6xbkloturIshj3K9AfNtpPpBbzBmza1V3iwIJLqPnZyr_-Jass_R0VMbu8IN0wsZCNEZySNwjfJVUedouFwRiAFvYbjR4N-21tQJP1C8K3Wg0R1aV46P_dgJ2gYs')"></div>
+</div>
+<div class="lg:col-span-6 bg-surface-container-lowest rounded-xl p-space-xl md:p-space-2xl shadow-md flex flex-col justify-between gap-space-lg">
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-caps text-label-caps uppercase text-secondary">Visit Us</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Head Office — Mumbai</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Schedule a private consultation with our senior real estate advisors at our Bandra Kurla Complex flagship gallery.
+            </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-lg">
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">location_on</span>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Address</div>
+<div class="font-body-sm text-body-sm text-on-surface">Level 14, Aurelia House, G Block, Bandra Kurla Complex, Mumbai 400051</div>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">call</span>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Phone</div>
+<div class="font-body-sm text-body-sm text-on-surface">+91 22 6890 4400</div>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">mail</span>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Email</div>
+<div class="font-body-sm text-body-sm text-on-surface">advisory@aureliadevelopers.in</div>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">schedule</span>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Office Hours</div>
+<div class="font-body-sm text-body-sm text-on-surface">Mon – Sat: 9:30 AM – 7:00 PM</div>
+</div>
+</div>
+</div>
+<div>
+<a class="inline-flex items-center gap-space-sm px-space-lg py-3 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors" href="https://maps.google.com/?q=Bandra+Kurla+Complex+Mumbai" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[20px]">directions</span>
+<span>Get Directions</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full bg-surface-container-low py-space-3xl">
+<div class="max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+<div class="max-w-3xl mx-auto bg-surface-container-lowest rounded-xl p-space-xl md:p-space-2xl shadow-md">
+<div class="text-center flex flex-col gap-space-sm mb-space-xl">
+<span class="font-label-caps text-label-caps uppercase text-secondary">Private Inquiry</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Connect with Our Advisory</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Leave your details below and a dedicated relationship manager will reach out within 24 hours.
+          </p>
+</div>
+<form class="flex flex-col gap-space-lg" id="home-contact-form">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="contact-name">Full Name</label>
+<input class="w-full px-4 py-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none" id="contact-name" placeholder="Enter your full name" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="contact-phone">Phone Number</label>
+<input class="w-full px-4 py-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none" id="contact-phone" placeholder="+91 98XXX XXXXX" required="" type="tel"/>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="contact-email">Email Address</label>
+<input class="w-full px-4 py-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none" id="contact-email" placeholder="name@example.com" required="" type="email"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="contact-message">Message / Preferred Property</label>
+<textarea class="w-full px-4 py-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none" id="contact-message" placeholder="Tell us about your preferred location, configuration, or schedule a site visit..." required="" rows="4"></textarea>
+</div>
+<label class="flex items-start gap-space-sm cursor-pointer">
+<input class="mt-1 w-4 h-4 accent-primary rounded" id="contact-consent" required="" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+              I agree to be contacted via phone/WhatsApp/email
+            </span>
+</label>
+<button class="w-full py-3.5 px-6 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors shadow-md" type="submit">
+            Submit Inquiry
+          </button>
+<div class="hidden p-space-md rounded-lg bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md text-center" id="contact-success">
+            Thank you. Our Mumbai advisory team has received your inquiry and will contact you shortly.
+          </div>
+</form>
+</div>
+</div>
+</section>
+<script>
+    (function () {
+      const searchForm = document.getElementById('hero-search-form');
+      if (searchForm) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const target = document.getElementById('featured-properties');
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      }
+
+      const slides = document.querySelectorAll('.testimonial-slide');
+      const prevBtn = document.getElementById('testimonial-prev');
+      const nextBtn = document.getElementById('testimonial-next');
+      let currentSlide = 0;
+
+      function showSlide(index) {
+        if (!slides.length) return;
+        slides.forEach(function (slide, i) {
+          if (i === index) {
+            slide.classList.remove('hidden');
+          } else {
+            slide.classList.add('hidden');
+          }
+        });
+      }
+
+      if (prevBtn && nextBtn && slides.length) {
+        prevBtn.addEventListener('click', function () {
+          currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+          showSlide(currentSlide);
+        });
+        nextBtn.addEventListener('click', function () {
+          currentSlide = (currentSlide + 1) % slides.length;
+          showSlide(currentSlide);
+        });
+      }
+
+      const contactForm = document.getElementById('home-contact-form');
+      const contactSuccess = document.getElementById('contact-success');
+      if (contactForm && contactSuccess) {
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          contactSuccess.classList.remove('hidden');
+          contactForm.reset();
+        });
+      }
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-low py-space-2xl"><div class="max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop"><div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-desktop pb-space-xl"><div class="flex flex-col gap-space-md"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-primary">apartment</span><span class="font-headline-sm text-headline-sm text-primary">Aurelia Developers</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Architectural permanence, institutional trust, and understated luxury across curated residential developments.</p><div class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm w-fit"><span class="material-symbols-outlined text-[16px]">verified_user</span><span>RERA No: PRM/KA/RERA/1251/310/PR/190820/003890</span></div></div><div class="flex flex-col gap-space-md"><span class="font-label-caps text-label-caps uppercase text-on-surface">Quick Links</span><div class="flex flex-col gap-space-sm"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#">Home</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#">About</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="properties" href="#">Properties</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="careers" href="#">Careers</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#">Contact</a></div></div><div class="flex flex-col gap-space-md"><span class="font-label-caps text-label-caps uppercase text-on-surface">Connect</span><div class="flex items-center gap-space-md"><a aria-label="Website" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">public</span></a><a aria-label="Share" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">share</span></a><a aria-label="Email" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">mail</span></a><a aria-label="Call" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">call</span></a></div></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md font-label-sm text-label-sm text-on-surface-variant"><span>© 2025 Aurelia Developers. All rights reserved.</span><div class="flex items-center gap-space-lg"><a class="hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a><a class="hover:text-on-surface transition-colors" data-path="terms-of-service" href="#">Terms of Service</a></div></div></div></footer><a aria-label="Chat on WhatsApp" class="fixed bottom-space-lg right-space-lg z-50 flex items-center gap-space-sm" href="#"><span class="hidden md:inline-flex px-space-md py-space-sm rounded-full bg-surface-container-lowest text-primary font-label-sm text-label-sm shadow-[0_12px_32px_-4px_rgba(15,42,68,0.12)]">Inquire with Advisory</span><div class="w-14 h-14 rounded-full bg-tertiary-fixed-dim text-on-tertiary-fixed flex items-center justify-center shadow-[0_10px_24px_rgba(37,211,102,0.35)] hover:bg-tertiary-fixed hover:text-on-tertiary-fixed transition-colors"><span class="material-symbols-outlined text-[28px]">chat</span></div></a></body></html>

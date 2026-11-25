@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-surface text-ink font-sans;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-navy;
+  }
+  :focus-visible {
+    outline: 2px solid #c9a24d;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-page px-5 md:px-10 lg:px-16;
+  }
+  .label-caps {
+    @apply text-label-caps uppercase;
+  }
+  .card {
+    @apply rounded-2xl border border-hair bg-white shadow-card;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-navy text-white hover:bg-navy-deep hover:ring-1 hover:ring-gold;
+  }
+  .btn-outline {
+    @apply btn border border-navy text-navy hover:bg-navy/[0.04];
+  }
+  .btn-gold {
+    @apply btn bg-gradient-to-b from-gold-bright to-[#BF963E] text-navy hover:brightness-105;
+  }
+  .btn-ghost {
+    @apply btn text-navy hover:bg-navy/[0.05];
+  }
+  .btn-sm {
+    @apply px-3 py-2 text-xs;
+  }
+  .input {
+    @apply w-full rounded-lg border border-navy/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-slate-aurelia/70 focus:border-navy focus:outline-none focus:ring-2 focus:ring-gold/25;
+  }
+  .field-label {
+    @apply mb-1.5 block text-xs font-medium text-slate-aurelia;
+  }
+  .badge-gold {
+    @apply inline-flex items-center gap-1 rounded border border-gold bg-gold/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-gold-text;
+  }
+  .badge-navy {
+    @apply inline-flex items-center gap-1 rounded bg-navy px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white;
+  }
+  .rera-tag {
+    @apply inline-flex items-center gap-1 rounded border border-navy/15 bg-navy/[0.06] px-2 py-1 text-[11px] font-medium text-slate-aurelia;
+  }
+  .admin-th {
+    @apply px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-aurelia;
+  }
+  .admin-td {
+    @apply px-4 py-3 align-middle text-sm;
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  line-height: 1;
+  user-select: none;
+}
+.icon-fill {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}

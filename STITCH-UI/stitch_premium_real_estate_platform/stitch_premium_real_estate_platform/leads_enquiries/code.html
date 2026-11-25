@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>Aurelia Developers | Enterprise Admin Portal</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"tertiary-fixed": "#66ff8e", "primary-fixed": "#d1e4ff", primary: "#00152a", "tertiary-container": "#003011", "on-surface": "#0f1d29", outline: "#74777e", "inverse-on-surface": "#e8f2ff", tertiary: "#001906", "surface-container-low": "#edf4ff", "inverse-primary": "#b0c9ea", surface: "#f7f9ff", "on-background": "#0f1d29", "on-primary": "#ffffff", "surface-container": "#e2efff", "on-error-container": "#93000a", "on-error": "#ffffff", "primary-container": "#0f2a44", "outline-variant": "#c3c6ce", "on-tertiary-container": "#00a64b", "on-secondary-container": "#775804", "primary-fixed-dim": "#b0c9ea", "on-tertiary-fixed-variant": "#005322", "surface-variant": "#d6e4f5", "inverse-surface": "#24323f", "surface-bright": "#f7f9ff", "on-tertiary": "#ffffff", "surface-tint": "#48607d", "on-surface-variant": "#43474d", "secondary-container": "#fdd177", "surface-container-lowest": "#ffffff", error: "#ba1a1a", "error-container": "#ffdad6", secondary: "#795905", background: "#f7f9ff", "surface-container-highest": "#d6e4f5", "on-primary-fixed": "#001d36", "tertiary-fixed-dim": "#3de273", "surface-container-high": "#dbeafb", "on-tertiary-fixed": "#002109", "on-primary-fixed-variant": "#304864", "on-secondary-fixed-variant": "#5c4300", "on-primary-container": "#7992b1", "on-secondary-fixed": "#261a00", "secondary-fixed-dim": "#ebc168", "surface-dim": "#cddced", "secondary-fixed": "#ffdf9f", "on-secondary": "#ffffff"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"space-3xl": "6rem", "margin-tablet": "2.5rem", "space-xs": "0.25rem", margin: "1.25rem", gutter: "1.5rem", "gutter-desktop": "2rem", "space-xl": "2.5rem", "margin-desktop": "4rem", "space-lg": "1.5rem", "space-md": "1rem", "space-2xl": "4rem", "space-sm": "0.5rem"}, fontFamily: {"label-sm": ["Inter"], "display-hero-mobile": ["Playfair Display"], "label-caps": ["Inter"], "headline-sm": ["Playfair Display"], "headline-lg": ["Playfair Display"], "body-lg": ["Inter"], "headline-lg-mobile": ["Playfair Display"], "body-sm": ["Inter"], "display-hero": ["Playfair Display"], "headline-md": ["Playfair Display"], "label-md": ["Inter"], "body-md": ["Inter"], headline: ["Outfit"], display: ["Outfit"], body: ["Inter"], label: ["Inter"]}, fontSize: {"label-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}], "display-hero-mobile": ["36px", {lineHeight: "44px", letterSpacing: "-0.01em", fontWeight: "600"}], "label-caps": ["11px", {lineHeight: "16px", letterSpacing: "0.12em", fontWeight: "600"}], "headline-sm": ["22px", {lineHeight: "30px", fontWeight: "500"}], "headline-lg": ["40px", {lineHeight: "52px", letterSpacing: "-0.015em", fontWeight: "600"}], "body-lg": ["18px", {lineHeight: "30px", fontWeight: "400"}], "headline-lg-mobile": ["28px", {lineHeight: "36px", letterSpacing: "-0.01em", fontWeight: "600"}], "body-sm": ["14px", {lineHeight: "22px", fontWeight: "400"}], "display-hero": ["56px", {lineHeight: "68px", letterSpacing: "-0.02em", fontWeight: "600"}], "headline-md": ["30px", {lineHeight: "40px", fontWeight: "500"}], "label-md": ["14px", {lineHeight: "20px", fontWeight: "500"}], "body-md": ["16px", {lineHeight: "26px", fontWeight: "400"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-container"><aside class="fixed left-0 top-0 bottom-0 w-72 bg-primary-container z-50 flex flex-col justify-between shadow-[0_12px_32px_-4px_rgba(15,42,68,0.25)]"><div class="flex flex-col"><div class="h-20 px-space-lg flex items-center justify-between bg-primary/40"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-lg bg-gradient-to-br from-secondary-fixed to-secondary flex items-center justify-center shadow-md"><span class="material-symbols-outlined text-primary text-[20px]">apartment</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-primary tracking-tight leading-none">AURELIA</span><span class="font-label-caps text-label-caps text-secondary-fixed-dim uppercase tracking-widest mt-1">Developers</span></div></div><span class="px-space-xs py-0.5 rounded text-[10px] font-label-caps uppercase bg-primary-fixed-dim/20 text-primary-fixed">Admin</span></div><div class="px-space-md py-space-sm"><p class="px-space-sm pt-space-md pb-space-xs font-label-caps text-label-caps uppercase tracking-wider text-on-primary-container/70">Enterprise Core</p><nav class="flex flex-col gap-1" data-active-classes="bg-secondary-container text-on-secondary-container font-semibold shadow-sm"><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-all font-label-md text-label-md" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-all font-label-md text-label-md" data-path="properties-management" href="#"><span class="material-symbols-outlined text-[20px]">real_estate_agent</span><span>Properties</span></a><a aria-current="page" class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg transition-all bg-secondary-container text-on-secondary-container font-semibold shadow-sm" data-path="leads-&amp;-enquiries" href="#"><span class="material-symbols-outlined text-[20px]">call</span><span>Leads &amp; Enquiries</span></a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-all font-label-md text-label-md" data-path="users-management" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span>Users &amp; Patrons</span></a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-all font-label-md text-label-md" data-path="careers-management" href="#"><span class="material-symbols-outlined text-[20px]">badge</span><span>Careers</span></a></nav><p class="px-space-sm pt-space-lg pb-space-xs font-label-caps text-label-caps uppercase tracking-wider text-on-primary-container/70">Intelligence</p><nav class="flex flex-col gap-1" data-active-classes="bg-secondary-container text-on-secondary-container font-semibold shadow-sm"><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-all font-label-md text-label-md" data-path="ai-assistant" href="#"><span class="material-symbols-outlined text-[20px]">smart_toy</span><div class="flex items-center justify-between flex-1"><span>AI Assistant</span><span class="px-1.5 py-0.5 rounded-full text-[10px] font-label-caps bg-tertiary-container text-on-tertiary-container">Active</span></div></a></nav></div></div><div class="p-space-md m-space-md rounded-xl bg-primary/60 flex items-center justify-between"><div class="flex items-center gap-space-sm overflow-hidden"><div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-primary font-semibold text-xs shrink-0">AD</div><div class="flex flex-col truncate"><span class="font-label-sm text-label-sm text-on-primary font-medium truncate">Executive Suite</span><span class="font-label-caps text-label-caps text-on-primary-container truncate">RERA #DXB-9482</span></div></div><a class="text-on-primary-container hover:text-secondary-fixed transition-colors" data-path="admin-login" href="#"><span class="material-symbols-outlined text-[20px]">logout</span></a></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-20 bg-surface-container-lowest/90 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(15,42,68,0.04)]"><div class="h-20 w-full px-space-xl flex items-center justify-between gap-space-lg"><div class="flex-1 max-w-xl"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3.5 text-outline text-[20px]">search</span><input class="w-full pl-11 pr-4 py-2 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-secondary/30 transition-all" placeholder="Search inventory, unit ID, buyer name, or reference..." type="text"/></div></div><div class="flex items-center gap-space-lg shrink-0"><div class="hidden xl:flex items-center gap-space-lg px-space-md py-1.5 rounded-lg bg-surface-container-low"><div class="flex items-center gap-2"><span class="font-label-caps text-label-caps uppercase text-outline">Inventory</span><span class="font-label-md text-label-md text-on-surface font-semibold">482 Units</span></div><div class="h-4 w-px bg-outline-variant"></div><div class="flex items-center gap-2"><span class="font-label-caps text-label-caps uppercase text-outline">Active Leads</span><span class="font-label-md text-label-md text-secondary font-semibold">148 Hot</span></div><div class="h-4 w-px bg-outline-variant"></div><div class="flex items-center gap-2"><span class="font-label-caps text-label-caps uppercase text-outline">Target Rev</span><span class="font-label-md text-label-md text-on-surface font-semibold">$42.8M</span></div></div><div class="flex items-center gap-space-sm"><button aria-label="Notifications" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span></button><button aria-label="Help &amp; Guides" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">help_outline</span></button></div><div class="h-8 w-px bg-outline-variant"></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right hidden sm:flex"><span class="font-label-md text-label-md text-on-surface font-semibold">Arch. Julian Vance</span><span class="font-label-caps text-label-caps text-outline uppercase">Director of Operations</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="w-full pt-20 px-space-xl pb-space-2xl min-h-screen bg-surface"><div class="flex flex-col w-full">
+<!-- Top Navigation & View Controller -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg mb-space-xl">
+<div>
+<div class="flex items-center gap-space-xs text-secondary mb-1">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest">Aurelia Private Wealth &amp; Acquisitions</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Leads &amp; Site Visit Bookings Pipeline</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">High-net-worth real estate enquiries, bespoke chauffeured viewings, and institutional closures.</p>
+</div>
+<!-- Actions & View Switcher -->
+<div class="flex flex-wrap items-center gap-space-md">
+<!-- Toggle Group -->
+<div class="inline-flex p-1 rounded-xl bg-surface-container-high shadow-inner">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg font-label-md text-label-md bg-surface-container-lowest text-primary shadow-sm transition-all duration-200" id="btn-kanban" onclick="switchView('kanban')">
+<span class="material-symbols-outlined text-[18px]">view_kanban</span>
+<span>Pipeline Kanban</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-200" id="btn-grid" onclick="switchView('grid')">
+<span class="material-symbols-outlined text-[18px]">table_rows</span>
+<span>Tabular Data Grid</span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant/40 hidden sm:block"></div>
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-all shadow-md" onclick="openLeadModal('Vikramaditya Singhania', 'The Sky Villas at Aurelia Crest', '₹35 - 40 Cr', '98/100', 'Private Bank Referral', 'Raghavendra Sharma')">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Register HNW Lead</span>
+</button>
+<button class="p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant transition-colors" title="Export Pipeline Report">
+<span class="material-symbols-outlined text-[20px]">ios_share</span>
+</button>
+</div>
+</div>
+<!-- Pipeline Summary Metric Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-lg mb-space-2xl">
+<!-- Card 1 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-space-lg shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Total Pipeline Enquiries</span>
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">contact_page</span>
+</div>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="font-headline-lg text-headline-lg text-primary">184</span>
+<span class="inline-flex items-center text-on-tertiary-container font-label-sm text-label-sm bg-tertiary-container/10 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px] mr-0.5">trending_up</span> +18.4%
+        </span>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Verified Patron Ratio</span>
+<span class="font-semibold text-primary">92.4%</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-space-lg shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">New Submissions Today</span>
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">bolt</span>
+</div>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="font-headline-lg text-headline-lg text-secondary">14</span>
+<span class="inline-flex items-center text-secondary font-label-sm text-label-sm bg-secondary-container/40 px-2 py-0.5 rounded">
+          4 VIP Ultra-HNW
+        </span>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Avg. First Contact SLA</span>
+<span class="font-semibold text-primary">11 mins</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-space-lg shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Site Visits Scheduled</span>
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[22px]">directions_car</span>
+</div>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="font-headline-lg text-headline-lg text-primary">34</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">This 7-Day Window</span>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Chauffeured Fleet Dispatches</span>
+<span class="font-semibold text-primary">28 S-Class / Maybach</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="relative overflow-hidden rounded-xl bg-primary-container text-on-primary p-space-lg shadow-md">
+<div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-secondary-container/10 blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-caps text-label-caps uppercase text-secondary-fixed-dim">Potential Deal Value</span>
+<div class="w-10 h-10 rounded-lg bg-primary/80 flex items-center justify-center text-secondary-fixed">
+<span class="material-symbols-outlined text-[22px]">currency_rupee</span>
+</div>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="font-headline-lg text-headline-lg text-on-primary">₹285 <span class="font-headline-sm text-headline-sm text-secondary-fixed-dim">Cr</span></span>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-on-primary-container font-body-sm text-body-sm">
+<span>Weighted Conversion Rate</span>
+<span class="font-semibold text-secondary-fixed">₹142.5 Cr (50%)</span>
+</div>
+</div>
+</div>
+<!-- KANBAN BOARD CONTAINER -->
+<div class="w-full flex flex-col gap-space-lg" id="kanban-view">
+<!-- Filters & Search Bar for Board -->
+<div class="w-full p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex flex-wrap items-center gap-space-sm flex-1 min-w-[280px]">
+<div class="relative flex-1 max-w-sm">
+<span class="material-symbols-outlined absolute left-3.5 top-2.5 text-outline text-[18px]">filter_alt</span>
+<input class="w-full pl-10 pr-3 py-1.5 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-secondary" placeholder="Quick filter by patron, advisor, unit..." type="text"/>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors flex items-center gap-1.5">
+<span>Development: All 6 Masterplans</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors flex items-center gap-1.5">
+<span>Ticket: ₹10 Cr+</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors flex items-center gap-1.5">
+<span>Source: All</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim animate-pulse"></span>
+<span>Real-time webhook sync enabled</span>
+</div>
+</div>
+<!-- 5-Column Architectural Kanban Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-space-md items-start">
+<!-- STAGE 1: NEW -->
+<div class="flex flex-col rounded-xl bg-surface-container-low p-space-md">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md text-primary font-semibold">New Enquiries</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-caps text-label-caps text-on-surface">24</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-[18px]">more_horiz</span></button>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Card 1.1 -->
+<div class="cursor-pointer group p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-bright shadow-sm hover:shadow-md transition-all" onclick="openLeadModal('Dr. Aris Thorne', 'The Sky Villas at Aurelia Crest', '₹22 - 28 Cr', '96/100', 'Private Website VIP Form', 'Unassigned')">
+<div class="flex items-start justify-between gap-2 mb-2">
+<span class="px-2 py-0.5 rounded font-label-caps text-label-caps uppercase bg-secondary-container/40 text-on-secondary-container">Website Concierge</span>
+<span class="font-label-caps text-label-caps text-outline">12m ago</span>
+</div>
+<h4 class="font-headline-sm text-[18px] text-primary group-hover:text-secondary transition-colors">Dr. Aris Thorne</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">The Sky Villas at Aurelia Crest</p>
+<div class="my-2.5 p-2 rounded-lg bg-surface-container-low flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-outline uppercase">Budget</span>
+<span class="font-label-md text-label-md font-semibold text-primary">₹22 - 28 Cr</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-error">assignment_ind</span>
+<span>Unassigned</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded-md hover:bg-surface-container text-primary transition-colors" onclick="event.stopPropagation(); quickAction('call', 'Dr. Aris Thorne')" title="Instant Phone Call"><span class="material-symbols-outlined text-[16px]">call</span></button>
+<button class="p-1.5 rounded-md hover:bg-surface-container text-on-tertiary-container transition-colors" onclick="event.stopPropagation(); quickAction('whatsapp', 'Dr. Aris Thorne')" title="Launch WhatsApp"><span class="material-symbols-outlined text-[16px]">chat</span></button>
+</div>
+</div>
+</div>
+<!-- Card 1.2 -->
+<div class="cursor-pointer group p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-bright shadow-sm hover:shadow-md transition-all" onclick="openLeadModal('Kavita &amp; Sanjeev Goenka', 'The Glasshouse Promenade, Penthouse B', '₹35 Cr', '99/100', 'WhatsApp Direct', 'Unassigned')">
+<div class="flex items-start justify-between gap-2 mb-2">
+<span class="px-2 py-0.5 rounded font-label-caps text-label-caps uppercase bg-tertiary-fixed-dim/20 text-on-tertiary-container">WhatsApp Direct</span>
+<span class="font-label-caps text-label-caps text-outline">42m ago</span>
+</div>
+<h4 class="font-headline-sm text-[18px] text-primary group-hover:text-secondary transition-colors">Kavita &amp; Sanjeev Goenka</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">The Glasshouse, Penthouse B</p>
+<div class="my-2.5 p-2 rounded-lg bg-surface-container-low flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-outline uppercase">Budget</span>
+<span class="font-label-md text-label-md font-semibold text-primary">₹35 Cr</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="inline-flex items-center gap-1 font-label-caps text-label-caps text-secondary font-semibold">
+<span class="material-symbols-outlined text-[14px]">star</span> Ultra HNW
+              </span>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded-md hover:bg-surface-container text-primary transition-colors" onclick="event.stopPropagation(); quickAction('call', 'Sanjeev Goenka')"><span class="material-symbols-outlined text-[16px]">call</span></button>
+<button class="p-1.5 rounded-md hover:bg-surface-container text-on-tertiary-container transition-colors" onclick="event.stopPropagation(); quickAction('whatsapp', 'Sanjeev Goenka')"><span class="material-symbols-outlined text-[16px]">chat</span></button>
+</div>
+</div>
+</div>
+<!-- Card 1.3 -->
+<div class="cursor-pointer group p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-bright shadow-sm hover:shadow-md transition-all" onclick="openLeadModal('Ananya Mehra', 'Aurelia Marina Residences', '₹15 - 18 Cr', '91/100', 'Institutional Wealth Advisory', 'Priya Nambiar')">
+<div class="flex items-start justify-between gap-2 mb-2">
+<span class="px-2 py-0.5 rounded font-label-caps text-label-caps uppercase bg-primary-fixed-dim/30 text-primary">Family Office Ref</span>
+<span class="font-label-caps text-label-caps text-outline">2h ago</span>
+</div>
+<h4 class="font-headline-sm text-[18px] text-primary group-hover:text-secondary transition-colors">Ananya Mehra</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Aurelia Marina Residences (4BHK)</p>
+<div class="my-2.5 p-2 rounded-lg bg-surface-container-low flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-outline uppercase">Budget</span>
+<span class="font-label-md text-label-md font-semibold text-primary">₹15 - 18 Cr</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Assigned: Priya N.</span>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded-md hover:bg-surface-container text-primary transition-colors" onclick="event.stopPropagation(); quickAction('call', 'Ananya Mehra')"><span class="material-symbols-outlined text-[16px]">call</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- STAGE 2: CONTACTED -->
+<div class="flex flex-col rounded-xl bg-surface-container-low p-space-md">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-tint"></span>
+<span class="font-label-md text-label-md text-primary font-semibold">Contacted &amp; Vetted</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-caps text-label-caps text-on-surface">48</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-[18px]">more_horiz</span></button>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Card 2.1 -->
+<div class="cursor-pointer group p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-bright shadow-sm hover:shadow-md transition-all" onclick="openLeadModal('Capt. R. K. Singhal', 'The Monarch Estate, Villa 12', '₹42 Cr', '95/100', 'Private Banker Connect', 'Raghavendra Sharma')">
+<div class="flex items-start justify-between gap-2 mb-2">
+<span class="px-2 py-0.5 rounded font-label-caps text-label-caps uppercase bg-surface-variant text-on-surface-variant">Video Briefing Done</span>
+<span class="font-label-caps text-label-caps text-tertiary-fixed-variant font-semibold">Followup 4:00 PM</span>
+</div>
+<h4 class="font-headline-sm text-[18px] text-primary group-hover:text-secondary transition-colors">Capt. R. K. Singhal</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">The Monarch Estate, Villa 12</p>
+<p class="font-body-sm text-body-sm text-outline italic line-clamp-2 mt-2 bg-surface-container-low/50 p-2 rounded">
+              "Seeking 7,500 sq ft standalone pavilion with private lap pool. Wants MahaRERA title audit document emailed."
+            </p>
+<div class="flex items-center justify-between pt-3">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary text-on-primary font-label-caps text-[10px] flex items-center justify-center font-bold">RS</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Raghavendra S.</span>
+</div>
+<span class="font-label-md text-label-md font-semibold text-primary">₹42 Cr</span>
+</div>
+</div>
+<!-- Card 2.2 -->
+<div class="cursor-pointer group p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-bright shadow-sm hover:shadow-md transition-all" onclick="openLeadModal('Meera Chopra-Tata', 'The Sky Villas at Aurelia Crest', '₹26 Cr', '92/100', 'Art Basel Lounge Guest', 'Siddharth Varma')">
+<div class="flex items-start justify-between gap-2 mb-2">
+<span class="px-2 py-0.5 rounded font-label-caps text-label-caps uppercase bg-surface-variant text-on-surface-variant">Brochure Dispatched</span>
+<span class="font-label-caps text-label-caps text-outline">Yesterday</span>
+</div>
+<h4 class="font-headline-sm text-[18px] text-primary group-hover:text-secondary transition-colors">Meera Chopra-Tata</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Sky Villa 3802 (Triplex)</p>
+<p class="font-body-sm text-body-sm text-outline italic line-clamp-2 mt-2 bg-surface-container-low/50 p-2 rounded">
+              "Reviewed architectural monograph. Advisory call scheduled for tomorrow morning."
+            </p>
+<div class="flex items-center justify-between pt-3">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-secondary text-on-secondary font-label-caps text-[10px] flex items-center justify-center font-bold">SV</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Siddharth V.</span>
+</div>
+<span class="font-label-md text-label-md font-semibold text-primary">₹26 Cr</span>
+</div>
+</div>
+</div>
+</div>
+<!-- STAGE 3: SITE VISIT (CONFIRMED PRIVATE CHAUFFEUR) -->
+<div class="flex flex-col rounded-xl bg-surface-container-low p-space-md">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-fixed-dim"></span>
+<span class="font-label-md text-label-md text-primary font-semibold">Site Visit Booked</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-caps text-label-caps text-on-surface">34</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-[18px]">more_horiz</span></button>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Card 3.1 -->
+<div class="cursor-pointer group p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-bright shadow-sm hover:shadow-md transition-all" onclick="openLeadModal('Vikramaditya Singhania', 'The Sky Villas at Aurelia Crest', '₹38 Cr', '98/100', 'Private Bank Referral', 'Raghavendra Sharma')">
+<div class="flex items-start justify-between gap-2 mb-2">
+<span class="px-2 py-0.5 rounded font-label-caps text-label-caps uppercase bg-secondary-fixed/50 text-secondary font-semibold">Chauffeured Visit</span>
+<span class="font-label-caps text-label-caps text-secondary font-semibold">Tomorrow, 11 AM</span>
+</div>
+<h4 class="font-headline-sm text-[18px] text-primary group-hover:text-secondary transition-colors">Vikramaditya Singhania</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Aurelia Crest - Penthouse Royal</p>
+<!-- Logistics snippet -->
+<div class="my-2.5 p-2 rounded-lg bg-surface-container-high/60 flex flex-col gap-1 text-on-surface">
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px] text-secondary">minor_crash</span>
+<span>Mercedes Maybach S-680 (MH-01-EA-0001)</span>
+</div>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-primary">person_pin</span>
+<span>Host: Julian Vance &amp; Raghavendra</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-caps text-label-caps uppercase text-tertiary-fixed-variant bg-tertiary-container/10 px-2 py-0.5 rounded font-bold">Helipad Reception</span>
+<span class="font-label-md text-label-md font-semibold text-primary">₹38 Cr</span>
+</div>
+</div>
+<!-- Card 3.2 -->
+<div class="cursor-pointer group p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-bright shadow-sm hover:shadow-md transition-all" onclick="openLeadModal('Zainab Al-Futtaim', 'The Seaside Bastion Residences', '₹29 Cr', '94/100', 'Dubai Concierge Desk', 'Priya Nambiar')">
+<div class="flex items-start justify-between gap-2 mb-2">
+<span class="px-2 py-0.5 rounded font-label-caps text-label-caps uppercase bg-surface-variant text-on-surface-variant">Show Villa Tour</span>
+<span class="font-label-caps text-label-caps text-outline">Sat, 26 Oct</span>
+</div>
+<h4 class="font-headline-sm text-[18px] text-primary group-hover:text-secondary transition-colors">Zainab Al-Futtaim</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Seaside Bastion Unit 1401</p>
+<div class="my-2.5 p-2 rounded-lg bg-surface-container-high/60 flex flex-col gap-1 text-on-surface">
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px] text-secondary">minor_crash</span>
+<span>Range Rover Autobiography (Chauffeur Dev)</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Host: Priya Nambiar</span>
+<span class="font-label-md text-label-md font-semibold text-primary">₹29 Cr</span>
+</div>
+</div>
+</div>
+</div>
+<!-- STAGE 4: NEGOTIATION -->
+<div class="flex flex-col rounded-xl bg-surface-container-low p-space-md">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="font-label-md text-label-md text-primary font-semibold">Negotiation</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-caps text-label-caps text-on-surface">16</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-[18px]">more_horiz</span></button>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Card 4.1 -->
+<div class="cursor-pointer group p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-bright shadow-sm hover:shadow-md transition-all" onclick="openLeadModal('Harshwardhan Neotia', 'The Crown Residences, Floor 52', '₹54 Cr', '97/100', 'Direct Board Connect', 'Julian Vance')">
+<div class="flex items-start justify-between gap-2 mb-2">
+<span class="px-2 py-0.5 rounded font-label-caps text-label-caps uppercase bg-secondary-container/30 text-on-secondary-container font-medium">Token Discussion</span>
+<span class="font-label-caps text-label-caps text-outline">Stage 2</span>
+</div>
+<h4 class="font-headline-sm text-[18px] text-primary group-hover:text-secondary transition-colors">Harshwardhan Neotia</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">The Crown Residences, Duplex 52</p>
+<div class="my-2.5 p-2 rounded-lg bg-surface-container-low flex flex-col gap-1">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Offer vs Ask:</span>
+<span class="font-semibold text-primary">₹51.5 Cr vs ₹54 Cr</span>
+</div>
+<div class="w-full bg-outline-variant/30 h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-secondary h-full rounded-full" style="width: 85%;"></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-caps text-label-caps text-on-surface font-semibold">MahaRERA Agreement Drafted</span>
+<button class="text-secondary hover:text-primary"><span class="material-symbols-outlined text-[18px]">description</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- STAGE 5: CLOSED / BOOKED -->
+<div class="flex flex-col rounded-xl bg-surface-container-low p-space-md">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-on-tertiary-container"></span>
+<span class="font-label-md text-label-md text-primary font-semibold">Closed &amp; Booked</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-caps text-label-caps text-on-surface">62</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-[18px]">more_horiz</span></button>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Card 5.1 Celebratory -->
+<div class="cursor-pointer group p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-bright shadow-sm hover:shadow-md transition-all" onclick="openLeadModal('Rajeshwari Devi Barman', 'The Sky Villas at Aurelia Crest', '₹44.5 Cr', '100/100', 'Private Family Trust', 'Raghavendra Sharma')">
+<div class="flex items-start justify-between gap-2 mb-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded font-label-caps text-label-caps uppercase bg-tertiary-container text-on-tertiary-container font-semibold">
+<span class="material-symbols-outlined text-[12px]">verified</span> Deed Signed
+              </span>
+<span class="font-label-caps text-label-caps text-outline">Today</span>
+</div>
+<h4 class="font-headline-sm text-[18px] text-primary group-hover:text-secondary transition-colors">Rajeshwari Devi Barman</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Villa Aurelia Royale #4</p>
+<div class="my-2.5 p-2.5 rounded-lg bg-surface-container-low flex items-center justify-between">
+<div>
+<p class="font-label-caps text-label-caps text-outline uppercase">Final Consideration</p>
+<p class="font-headline-sm text-[16px] text-primary font-bold">₹44,50,00,000</p>
+</div>
+<span class="px-2 py-1 rounded bg-secondary-fixed text-primary font-label-caps text-label-caps font-bold">Token 10% Deposited</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">RM: Raghavendra S.</span>
+<span class="text-secondary font-label-caps text-label-caps uppercase tracking-wider font-semibold">VIP Welcome Kit Sent</span>
+</div>
+</div>
+<!-- Card 5.2 -->
+<div class="cursor-pointer group p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-bright shadow-sm hover:shadow-md transition-all" onclick="openLeadModal('Alok &amp; Tanya Jindal', 'The Glasshouse Promenade, Apt 1801', '₹27.8 Cr', '100/100', 'Institutional Wealth Advisory', 'Priya Nambiar')">
+<div class="flex items-start justify-between gap-2 mb-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded font-label-caps text-label-caps uppercase bg-tertiary-container text-on-tertiary-container font-semibold">
+<span class="material-symbols-outlined text-[12px]">verified</span> Sale Deed
+              </span>
+<span class="font-label-caps text-label-caps text-outline">2d ago</span>
+</div>
+<h4 class="font-headline-sm text-[18px] text-primary group-hover:text-secondary transition-colors">Alok &amp; Tanya Jindal</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Glasshouse Apt 1801</p>
+<div class="my-2.5 p-2 rounded-lg bg-surface-container-low flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-outline uppercase">Settlement</span>
+<span class="font-label-md text-label-md font-semibold text-primary">₹27.8 Cr</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">RM: Priya Nambiar</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">celebration</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- TABULAR DATA GRID CONTAINER -->
+<div class="w-full flex flex-col gap-space-lg hidden" id="grid-view">
+<!-- Grid Control Bar -->
+<div class="w-full p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm flex-1 min-w-[280px]">
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3.5 top-2.5 text-outline text-[18px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-secondary" placeholder="Search table by patron, phone, CRM code, unit..." type="text"/>
+</div>
+<select class="px-3 py-2 bg-surface-container-low rounded-lg font-label-sm text-label-sm text-on-surface focus:outline-none">
+<option>All Status Stages (5)</option>
+<option>New Enquiries Only</option>
+<option>Site Visits Scheduled</option>
+<option>Negotiation</option>
+<option>Closed / Deed Executed</option>
+</select>
+<select class="px-3 py-2 bg-surface-container-low rounded-lg font-label-sm text-label-sm text-on-surface focus:outline-none">
+<option>Sort: Highest Deal Value</option>
+<option>Sort: Most Recent</option>
+<option>Sort: Intent Score (Desc)</option>
+</select>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-3 py-2 rounded-lg bg-surface-container-low text-primary font-label-sm text-label-sm hover:bg-surface-container transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export Excel</span>
+</button>
+</div>
+</div>
+<!-- Table Surface -->
+<div class="w-full overflow-x-auto rounded-xl bg-surface-container-lowest shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-caps text-label-caps uppercase tracking-wider">
+<th class="py-3.5 px-space-md">Patron Profile &amp; Contact</th>
+<th class="py-3.5 px-space-md">Target Property &amp; Unit</th>
+<th class="py-3.5 px-space-md">Budget Range</th>
+<th class="py-3.5 px-space-md">Intent Score</th>
+<th class="py-3.5 px-space-md">Stage / Status</th>
+<th class="py-3.5 px-space-md">Assigned Advisor</th>
+<th class="py-3.5 px-space-md">Site Visit Details</th>
+<th class="py-3.5 px-space-md text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20 font-body-sm text-body-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-headline-sm text-[16px] text-primary font-semibold">Vikramaditya Singhania</span>
+<span class="text-outline text-xs">singhania.capital@singhania.in • +91 98200 48291</span>
+<span class="inline-flex mt-1 text-[10px] font-label-caps text-secondary uppercase">Private Bank Referral</span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-semibold text-primary">The Sky Villas at Aurelia Crest</span>
+<span class="text-on-surface-variant text-xs">Penthouse Royal #4201</span>
+</div>
+</td>
+<td class="py-4 px-space-md font-semibold text-primary">₹38 Cr</td>
+<td class="py-4 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-tertiary-container/10 text-on-tertiary-container font-label-sm text-label-sm font-semibold">
+                98/100 High
+              </span>
+</td>
+<td class="py-4 px-space-md">
+<span class="px-2 py-1 rounded bg-secondary-fixed/50 text-secondary font-label-caps text-label-caps uppercase font-semibold">Site Visit Booked</span>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary text-on-primary font-label-caps text-[10px] flex items-center justify-center font-bold">RS</div>
+<span class="text-on-surface">Raghavendra S.</span>
+</div>
+</td>
+<td class="py-4 px-space-md text-xs">
+<span class="font-medium text-primary block">Tomorrow, 11:00 AM</span>
+<span class="text-outline">Maybach S-680 Assigned</span>
+</td>
+<td class="py-4 px-space-md text-right">
+<button class="p-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-primary transition-colors" onclick="openLeadModal('Vikramaditya Singhania', 'The Sky Villas at Aurelia Crest', '₹38 Cr', '98/100', 'Private Bank Referral', 'Raghavendra Sharma')">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-headline-sm text-[16px] text-primary font-semibold">Rajeshwari Devi Barman</span>
+<span class="text-outline text-xs">barman.trust@royalholdings.co • +91 99102 77102</span>
+<span class="inline-flex mt-1 text-[10px] font-label-caps text-secondary uppercase">Private Family Trust</span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-semibold text-primary">The Sky Villas at Aurelia Crest</span>
+<span class="text-on-surface-variant text-xs">Villa Royale #04</span>
+</div>
+</td>
+<td class="py-4 px-space-md font-semibold text-primary">₹44.5 Cr</td>
+<td class="py-4 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm font-semibold">
+                100/100 Executed
+              </span>
+</td>
+<td class="py-4 px-space-md">
+<span class="px-2 py-1 rounded bg-tertiary-container/20 text-on-tertiary-container font-label-caps text-label-caps uppercase font-semibold">Sale Deed Signed</span>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary text-on-primary font-label-caps text-[10px] flex items-center justify-center font-bold">RS</div>
+<span class="text-on-surface">Raghavendra S.</span>
+</div>
+</td>
+<td class="py-4 px-space-md text-xs">
+<span class="text-on-tertiary-container font-medium block">Completed on 21 Oct</span>
+<span class="text-outline">Private Viewing Suite</span>
+</td>
+<td class="py-4 px-space-md text-right">
+<button class="p-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-primary transition-colors" onclick="openLeadModal('Rajeshwari Devi Barman', 'The Sky Villas at Aurelia Crest', '₹44.5 Cr', '100/100', 'Private Family Trust', 'Raghavendra Sharma')">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-headline-sm text-[16px] text-primary font-semibold">Harshwardhan Neotia</span>
+<span class="text-outline text-xs">h.neotia@neotiacorp.com • +91 98310 99401</span>
+<span class="inline-flex mt-1 text-[10px] font-label-caps text-secondary uppercase">Direct Board Connect</span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-semibold text-primary">The Crown Residences</span>
+<span class="text-on-surface-variant text-xs">Duplex 52</span>
+</div>
+</td>
+<td class="py-4 px-space-md font-semibold text-primary">₹54 Cr</td>
+<td class="py-4 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-tertiary-container/10 text-on-tertiary-container font-label-sm text-label-sm font-semibold">
+                97/100 High
+              </span>
+</td>
+<td class="py-4 px-space-md">
+<span class="px-2 py-1 rounded bg-secondary-container/30 text-on-secondary-container font-label-caps text-label-caps uppercase font-semibold">Negotiation</span>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-secondary text-on-secondary font-label-caps text-[10px] flex items-center justify-center font-bold">JV</div>
+<span class="text-on-surface">Julian Vance</span>
+</div>
+</td>
+<td class="py-4 px-space-md text-xs">
+<span class="text-on-surface font-medium block">Completed on 18 Oct</span>
+<span class="text-outline">Helipad Arrival</span>
+</td>
+<td class="py-4 px-space-md text-right">
+<button class="p-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-primary transition-colors" onclick="openLeadModal('Harshwardhan Neotia', 'The Crown Residences, Floor 52', '₹54 Cr', '97/100', 'Direct Board Connect', 'Julian Vance')">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-headline-sm text-[16px] text-primary font-semibold">Dr. Aris Thorne</span>
+<span class="text-outline text-xs">aris.thorne@medtechcorp.co.uk • +44 7700 900142</span>
+<span class="inline-flex mt-1 text-[10px] font-label-caps text-secondary uppercase">Website Concierge</span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-semibold text-primary">The Sky Villas at Aurelia Crest</span>
+<span class="text-on-surface-variant text-xs">Villa 2404</span>
+</div>
+</td>
+<td class="py-4 px-space-md font-semibold text-primary">₹22 - 28 Cr</td>
+<td class="py-4 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-tertiary-container/10 text-on-tertiary-container font-label-sm text-label-sm font-semibold">
+                96/100 High
+              </span>
+</td>
+<td class="py-4 px-space-md">
+<span class="px-2 py-1 rounded bg-surface-container text-on-surface font-label-caps text-label-caps uppercase font-semibold">New</span>
+</td>
+<td class="py-4 px-space-md">
+<span class="text-error font-label-sm text-label-sm">Unassigned</span>
+</td>
+<td class="py-4 px-space-md text-xs">
+<span class="text-outline">Pending First Contact</span>
+</td>
+<td class="py-4 px-space-md text-right">
+<button class="p-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-primary transition-colors" onclick="openLeadModal('Dr. Aris Thorne', 'The Sky Villas at Aurelia Crest', '₹22 - 28 Cr', '96/100', 'Private Website VIP Form', 'Unassigned')">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination & Meta -->
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant py-2">
+<span>Showing 1 to 4 of 184 active enterprise opportunities</span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface disabled:opacity-50">Previous</button>
+<span class="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary">1</span>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface">2</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface">3</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface">Next</button>
+</div>
+</div>
+</div>
+<!-- LEAD DETAIL DRAWER / QUICK ACTION MODAL -->
+<div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-50 hidden transition-opacity" id="lead-drawer-backdrop" onclick="closeLeadModal()"></div>
+<div class="fixed right-0 top-0 bottom-0 w-full max-w-2xl bg-surface-container-lowest shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between overflow-y-auto" id="lead-drawer">
+<!-- Header -->
+<div class="p-space-lg bg-surface-container-low flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded font-label-caps text-label-caps uppercase bg-secondary text-on-secondary font-semibold" id="drawer-source">Private Bank Referral</span>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Aurelia CRM #AUR-9921</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary mt-1" id="drawer-name">Vikramaditya Singhania</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="drawer-property">The Sky Villas at Aurelia Crest • Penthouse Royal</p>
+</div>
+<button class="p-2 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" onclick="closeLeadModal()">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+</div>
+<!-- Content Sections -->
+<div class="p-space-lg flex flex-col gap-space-lg flex-1">
+<!-- Key Metrics Strip -->
+<div class="grid grid-cols-3 gap-space-md p-space-md rounded-xl bg-surface-container-low">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-outline">Intent Score</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-headline-sm text-headline-sm text-on-tertiary-container" id="drawer-score">98/100</span>
+<span class="material-symbols-outlined text-[16px] text-on-tertiary-container">verified</span>
+</div>
+<span class="text-[11px] text-outline">High Propensity to Buy</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps uppercase text-outline">Declared Budget</span>
+<p class="font-headline-sm text-headline-sm text-primary mt-0.5" id="drawer-budget">₹35 - 40 Cr</p>
+<span class="text-[11px] text-outline">Self-Funded / Liquidity Verified</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps uppercase text-outline">Current Status</span>
+<p class="font-label-md text-label-md font-semibold text-secondary mt-1">Site Visit Confirmed</p>
+<span class="text-[11px] text-outline">Stage 3 of 5</span>
+</div>
+</div>
+<!-- Assigned Relationship Manager Section -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant">Assigned Relationship Manager</label>
+<div class="flex items-center justify-between p-space-md rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary font-headline-sm text-[16px] flex items-center justify-center font-bold" id="drawer-rm-avatar">RS</div>
+<div>
+<p class="font-label-md text-label-md font-semibold text-primary" id="drawer-rm">Raghavendra Sharma</p>
+<p class="font-label-sm text-label-sm text-outline">Senior VP - Ultra High Net Worth Advisory</p>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-primary font-label-sm text-label-sm hover:bg-surface-bright shadow-sm transition-colors">
+            Reassign
+          </button>
+</div>
+</div>
+<!-- Site Visit Logistics & Reschedule Widget -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">directions_car</span>
+<span class="font-label-md text-label-md font-semibold text-primary">Private Chauffeured Viewing Protocol</span>
+</div>
+<span class="px-2 py-0.5 rounded font-label-caps text-label-caps uppercase bg-tertiary-container text-on-tertiary-container font-medium">Chauffeur Dispatched</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm text-on-surface font-body-sm text-body-sm">
+<div class="p-3 rounded-lg bg-surface-container-lowest shadow-sm">
+<span class="font-label-caps text-label-caps text-outline block uppercase">Date &amp; Timing</span>
+<span class="font-semibold text-primary">Tomorrow, 11:00 AM IST</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-lowest shadow-sm">
+<span class="font-label-caps text-label-caps text-outline block uppercase">Fleet Asset</span>
+<span class="font-semibold text-primary">Maybach S-680 (Chauffeur Dev)</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-lowest shadow-sm">
+<span class="font-label-caps text-label-caps text-outline block uppercase">Pickup Location</span>
+<span class="font-semibold text-primary truncate block">Altamount Road Private Residence</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-lowest shadow-sm">
+<span class="font-label-caps text-label-caps text-outline block uppercase">Concierge Welcome</span>
+<span class="font-semibold text-primary">Dom Pérignon &amp; Architectural Dossier</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 pt-1">
+<button class="px-4 py-2 rounded-lg bg-surface-container-lowest text-primary font-label-sm text-label-sm hover:bg-surface-bright shadow-sm transition-colors" onclick="rescheduleNotification()">
+            Reschedule Viewing Window
+          </button>
+</div>
+</div>
+<!-- Activity Timeline -->
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Patron Activity &amp; Engagement Log</span>
+<div class="flex flex-col gap-4 pl-2">
+<!-- Item 1 -->
+<div class="flex items-start gap-3">
+<div class="w-2.5 h-2.5 rounded-full bg-secondary mt-1.5 shrink-0"></div>
+<div>
+<p class="font-body-sm text-body-sm font-semibold text-primary">Chauffeured Site Visit Itinerary Approved</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Patron accepted digital calendar invite for 11:00 AM private showing.</p>
+<span class="font-label-caps text-label-caps text-outline">Today, 2:15 PM • Logged by Raghavendra</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-start gap-3">
+<div class="w-2.5 h-2.5 rounded-full bg-outline-variant mt-1.5 shrink-0"></div>
+<div>
+<p class="font-body-sm text-body-sm font-semibold text-primary">High-Resolution Architectural Floorplan Dispatched</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Penthouse Royal 10,800 sq.ft blueprint with interior specifications sent via encrypted link.</p>
+<span class="font-label-caps text-label-caps text-outline">Yesterday, 5:40 PM • Opened 4 times</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-start gap-3">
+<div class="w-2.5 h-2.5 rounded-full bg-outline-variant mt-1.5 shrink-0"></div>
+<div>
+<p class="font-body-sm text-body-sm font-semibold text-primary">Lead Ingestion via Private Banking Desk</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Referred by Kotak Cherry / Standard Chartered Wealth Management team.</p>
+<span class="font-label-caps text-label-caps text-outline">Oct 23, 10:18 AM</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Add Internal Note Text Area -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant">Add Advisory Internal Note</label>
+<div class="relative">
+<textarea class="w-full p-space-md bg-surface-container-low rounded-xl font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-secondary resize-none" id="advisory-note" placeholder="Enter confidential patron preferences, tax structuring requirements, or family office notes..." rows="3"></textarea>
+<div class="flex items-center justify-between mt-2">
+<span class="text-xs text-outline">Visible to Aurelia Board &amp; Executive Suite only.</span>
+<button class="px-4 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm hover:bg-primary transition-colors" onclick="postNote()">
+              Save Note
+            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Drawer Footer Actions -->
+<div class="p-space-lg bg-surface-container-low flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-surface-container-lowest text-primary font-label-md text-label-md hover:bg-surface-bright shadow-sm transition-colors" onclick="quickAction('call', 'Patron')">
+<span class="material-symbols-outlined text-[18px]">call</span>
+<span>Direct Call</span>
+</button>
+<button class="flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-surface-container-lowest text-on-tertiary-container font-label-md text-label-md hover:bg-surface-bright shadow-sm transition-colors" onclick="quickAction('whatsapp', 'Patron')">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span>WhatsApp Dossier</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-secondary text-on-secondary font-label-md text-label-md hover:brightness-110 shadow-md transition-all" onclick="promoteStage()">
+<span>Advance to Negotiation</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Micro Interaction Script for Tabular/Kanban switch & Drawer -->
+<script>
+    function switchView(view) {
+      const kanbanEl = document.getElementById('kanban-view');
+      const gridEl = document.getElementById('grid-view');
+      const btnKanban = document.getElementById('btn-kanban');
+      const btnGrid = document.getElementById('btn-grid');
+
+      if (view === 'kanban') {
+        kanbanEl.classList.remove('hidden');
+        gridEl.classList.add('hidden');
+        
+        btnKanban.className = 'flex items-center gap-2 px-4 py-2 rounded-lg font-label-md text-label-md bg-surface-container-lowest text-primary shadow-sm transition-all duration-200';
+        btnGrid.className = 'flex items-center gap-2 px-4 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-200';
+      } else {
+        kanbanEl.classList.add('hidden');
+        gridEl.classList.remove('hidden');
+
+        btnGrid.className = 'flex items-center gap-2 px-4 py-2 rounded-lg font-label-md text-label-md bg-surface-container-lowest text-primary shadow-sm transition-all duration-200';
+        btnKanban.className = 'flex items-center gap-2 px-4 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-200';
+      }
+    }
+
+    function openLeadModal(name, property, budget, score, source, rm) {
+      document.getElementById('drawer-name').innerText = name;
+      document.getElementById('drawer-property').innerText = property;
+      document.getElementById('drawer-budget').innerText = budget;
+      document.getElementById('drawer-score').innerText = score;
+      document.getElementById('drawer-source').innerText = source;
+      document.getElementById('drawer-rm').innerText = rm;
+      
+      const initials = name.split(' ').map(n => n[0]).slice(0,2).join('');
+      document.getElementById('drawer-rm-avatar').innerText = initials || 'AD';
+
+      const drawer = document.getElementById('lead-drawer');
+      const backdrop = document.getElementById('lead-drawer-backdrop');
+
+      backdrop.classList.remove('hidden');
+      setTimeout(() => {
+        drawer.classList.remove('translate-x-full');
+      }, 10);
+    }
+
+    function closeLeadModal() {
+      const drawer = document.getElementById('lead-drawer');
+      const backdrop = document.getElementById('lead-drawer-backdrop');
+
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 300);
+    }
+
+    function postNote() {
+      const noteInput = document.getElementById('advisory-note');
+      if (noteInput.value.trim() === '') {
+        alert('Please specify confidential client remarks.');
+        return;
+      }
+      alert('Internal note encrypted and saved to patron audit log.');
+      noteInput.value = '';
+    }
+
+    function rescheduleNotification() {
+      alert('Chauffeured vehicle reassignment requested. Concierge dispatch notified.');
+    }
+
+    function quickAction(channel, patron) {
+      if (channel === 'call') {
+        alert('Connecting secure telephony bridge to ' + patron + '...');
+      } else {
+        alert('Opening branded WhatsApp presentation link for ' + patron + '...');
+      }
+    }
+
+    function promoteStage() {
+      alert('Deal successfully promoted to Negotiation Stage. MahaRERA draft agreement generated.');
+      closeLeadModal();
+    }
+  </script>
+</div></main></div></body></html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode: "class", theme: {extend: {colors: {"primary-container": "#0f2a44", "error-container": "#ffdad6", "secondary-fixed": "#ffdf9f", surface: "#f7f9ff", "inverse-surface": "#24323f", "on-primary-fixed-variant": "#304864", "on-secondary-fixed-variant": "#5c4300", secondary: "#795905", "on-surface": "#0f1d29", "outline-variant": "#c3c6ce", "on-error": "#ffffff", "on-primary": "#ffffff", error: "#ba1a1a", "on-secondary": "#ffffff", "primary-fixed-dim": "#b0c9ea", "surface-dim": "#cddced", "on-secondary-container": "#775804", background: "#f7f9ff", "surface-bright": "#f7f9ff", "surface-container": "#e2efff", primary: "#00152a", "inverse-primary": "#b0c9ea", "on-primary-fixed": "#001d36", "surface-tint": "#48607d", tertiary: "#001906", "on-surface-variant": "#43474d", "on-error-container": "#93000a", "surface-container-high": "#dbeafb", "inverse-on-surface": "#e8f2ff", "tertiary-fixed-dim": "#3de273", "on-secondary-fixed": "#261a00", "surface-container-lowest": "#ffffff", "on-tertiary-fixed": "#002109", "primary-fixed": "#d1e4ff", "on-tertiary": "#ffffff", "secondary-container": "#fdd177", "tertiary-container": "#003011", "secondary-fixed-dim": "#ebc168", outline: "#74777e", "tertiary-fixed": "#66ff8e", "on-tertiary-container": "#00a64b", "on-tertiary-fixed-variant": "#005322", "surface-container-low": "#edf4ff", "surface-variant": "#d6e4f5", "on-background": "#0f1d29", "on-primary-container": "#7992b1", "surface-container-highest": "#d6e4f5"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"space-sm": "0.5rem", "space-xl": "2.5rem", "margin-tablet": "2.5rem", "space-lg": "1.5rem", "space-3xl": "6rem", "gutter-desktop": "2rem", "space-2xl": "4rem", gutter: "1.5rem", "space-md": "1rem", margin: "1.25rem", "space-xs": "0.25rem", "margin-desktop": "4rem"}, fontFamily: {"body-sm": ["Inter"], "label-md": ["Inter"], "label-sm": ["Inter"], "body-lg": ["Inter"], "headline-lg-mobile": ["Playfair Display"], "headline-lg": ["Playfair Display"], "display-hero-mobile": ["Playfair Display"], "headline-md": ["Playfair Display"], "headline-sm": ["Playfair Display"], "display-hero": ["Playfair Display"], "label-caps": ["Inter"], "body-md": ["Inter"], headline: ["Outfit"], display: ["Outfit"], body: ["Inter"], label: ["Inter"]}, fontSize: {"body-sm": ["14px", {lineHeight: "22px", fontWeight: "400"}], "label-md": ["14px", {lineHeight: "20px", fontWeight: "500"}], "label-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}], "body-lg": ["18px", {lineHeight: "30px", fontWeight: "400"}], "headline-lg-mobile": ["28px", {lineHeight: "36px", letterSpacing: "-0.01em", fontWeight: "600"}], "headline-lg": ["40px", {lineHeight: "52px", letterSpacing: "-0.015em", fontWeight: "600"}], "display-hero-mobile": ["36px", {lineHeight: "44px", letterSpacing: "-0.01em", fontWeight: "600"}], "headline-md": ["30px", {lineHeight: "40px", fontWeight: "500"}], "headline-sm": ["22px", {lineHeight: "30px", fontWeight: "500"}], "display-hero": ["56px", {lineHeight: "68px", letterSpacing: "-0.02em", fontWeight: "600"}], "label-caps": ["11px", {lineHeight: "16px", letterSpacing: "0.12em", fontWeight: "600"}], "body-md": ["16px", {lineHeight: "26px", fontWeight: "400"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop flex items-center justify-between gap-gutter"><a class="flex items-center gap-space-sm" data-path="home" href="#"><span class="material-symbols-outlined text-primary">apartment</span><span class="font-headline-sm text-headline-sm tracking-tight text-primary">Aurelia Developers</span></a><nav class="hidden lg:flex items-center gap-space-xl" data-active-classes="text-primary font-semibold"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#">Home</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#">About</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="properties" href="#">Properties</a><a aria-current="page" class="transition-colors text-primary font-semibold" data-path="careers" href="#">Careers</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#">Contact</a></nav><div class="flex items-center gap-space-md"><a class="px-space-lg py-space-sm rounded-lg bg-secondary-container text-on-secondary-fixed font-label-md text-label-md hover:bg-secondary-fixed-dim hover:text-on-secondary-fixed transition-colors" data-path="login-sign-up" href="#">Login / Sign Up</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface"><div class="flex flex-col w-full">
+<section class="relative w-full -mt-20 pt-20 min-h-[620px] flex items-end overflow-hidden bg-primary-container">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Sunlit luxury architectural studio interior with floor-to-ceiling windows, warm limestone walls, a long oak drafting table with architectural scale models and blueprints, and a diverse team of architects and designers collaborating in tailored attire, natural morning light casting soft shadows, editorial photography style in navy, warm ivory, and brushed gold accents." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDrEUulMZdL4X_w-fDokaxYqbvltFSLleR7nBrOFLqs35JtwPCdMfRo3ISWcdOFcjYi_887MyTfW7XF1ZjkT7UNKDwn3u0GiUIcIUUxGp6-SFFeAAbqxWXmWwB_a8LFn7tIBgz4AHL0pL2jhvb7u4yIcvBeMQiAiQwqrHJiyGQ0f1nrjGfbyZYdoTNh1HJplaW3WIvPDyP3wuV7PXeyRmuOK1kSQBL9NuIitcnSPFc')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/70 to-primary/25"></div>
+<div class="relative z-10 w-full max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop py-space-2xl lg:py-space-3xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-end">
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<span class="font-label-caps text-label-caps uppercase text-secondary-fixed">01 / CAREERS AT AURELIA DEVELOPERS</span>
+<h1 class="font-display-hero text-display-hero text-on-primary">Build Your Career With Us</h1>
+<p class="font-body-lg text-body-lg text-primary-fixed max-w-2xl">Shape enduring architectural landmarks alongside master planners, structural visionaries, and private wealth advisors dedicated to timeless residential permanence.</p>
+</div>
+<div class="lg:col-span-4 flex lg:justify-end">
+<a class="inline-flex items-center gap-space-sm px-space-xl py-space-md rounded-lg bg-secondary-container text-on-secondary-fixed font-label-md text-label-md shadow-xl hover:bg-secondary-fixed-dim transition-colors" href="#open-positions">
+<span>Explore Open Roles</span>
+<span class="material-symbols-outlined text-[20px]">arrow_downward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full py-space-3xl bg-surface">
+<div class="max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-start mb-space-2xl">
+<div class="lg:col-span-5 flex flex-col gap-space-sm">
+<span class="font-label-caps text-label-caps uppercase text-secondary">02 / STUDIO CULTURE &amp; VALUES</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Where Craftsmanship Meets Institutional Rigor</h2>
+</div>
+<div class="lg:col-span-7 flex flex-col gap-space-md lg:pt-space-md">
+<p class="font-body-lg text-body-lg text-on-surface-variant">Our studio operates at the intersection of quiet editorial restraint and precision engineering. Every development begins with unhurried research, tactile materiality, and a deep respect for the urban fabric.</p>
+<div class="grid grid-cols-3 gap-space-md pt-space-sm">
+<div class="bg-surface-container-low rounded-xl p-space-md">
+<span class="font-headline-md text-headline-md text-primary block">18+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Years of Architectural Legacy</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md">
+<span class="font-headline-md text-headline-md text-primary block">94%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Multi-Year Team Retention</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md">
+<span class="font-headline-md text-headline-md text-primary block">12</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Landmark Developments</span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-stretch">
+<div class="lg:col-span-7 relative rounded-xl overflow-hidden shadow-md min-h-[380px]">
+<img class="w-full h-full object-cover" data-alt="Two senior architects and a structural engineer reviewing limestone facade samples and brass hardware finishes in a serene, sunlit design studio, warm natural light, minimalist oak shelving in background, architectural photography with navy and warm cream tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8tzU27m1KbiQmZ1SB1bE3hKLME3V-n7Yuaey4iYK2fGKLJLVX6TP7z8BH5SDrQQ2HkzwKjde5UpAcpcE-qCtPAMwnORUaQuv3ArUU9LKpy2ABRDyf7vkKOxIIWuB00xJmgvMby-qjYuTkLTPcmOhdTcsbkQ9cQFWSqWKCyeDjqmCWtvuqz--3_t6prttjUuFLbf58pVrUb-EwjwCxlkugfP-qD6iMpHPo-odkmKc"/>
+<div class="absolute bottom-space-lg left-space-lg right-space-lg bg-surface-container-lowest/95 backdrop-blur-md rounded-lg p-space-lg shadow-xl">
+<span class="font-label-caps text-label-caps uppercase text-secondary block mb-space-xs">MATERIALITY FIRST</span>
+<p class="font-body-sm text-body-sm text-on-surface">Weekly material critique sessions bring together landscape architects, interior stylists, and structural leads to evaluate every stone, timber, and bronze detail.</p>
+</div>
+</div>
+<div class="lg:col-span-5 flex flex-col gap-gutter">
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center mb-space-xs">
+<span class="material-symbols-outlined text-[20px]">architecture</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Design Autonomy</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">We empower principal leads and associates to own concepts from schematic sketches through final site handover without bureaucratic layers.</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-fixed flex items-center justify-center mb-space-xs">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Uncompromising Stewardship</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Every decision is measured against multi-generational durability, RERA transparency, and sustainable environmental performance.</p>
+</div>
+<div class="relative rounded-xl overflow-hidden shadow-sm h-48">
+<img class="w-full h-full object-cover" data-alt="Overhead editorial view of an architectural team gathered around a long marble conference table with coffee cups, rolled blueprints, and digital tablets, warm morning sunlight, refined corporate minimalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwliHCjKaz3EgmsLe9uT3RndjfBLa5XyfHXSly6O0c20SiWma3zd5s8bQ6eWB6HYBswvgsuxFY0pkg4m3_idI6JwSjsYfHYSbEWBbUQtgk9LSgVpFGs1VfFtf1toVMTDtpekoNZ8Oi-pGQiWY6IN36zc5IeNvojOwFOYjwlVSZFr0JvCMUK-kpkz7V5yA8iwEVEXcTWHT8HXJziu5O2UkwieREwmeBQAvwvYx-EZ0"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full py-space-3xl bg-surface-container-low" id="open-positions">
+<div class="max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg mb-space-2xl">
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-caps text-label-caps uppercase text-secondary">03 / OPEN POSITIONS</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Current Opportunities</h2>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm" id="department-filters">
+<button class="filter-btn px-space-md py-space-sm rounded-lg bg-primary text-on-primary font-label-md text-label-md transition-colors" data-filter="all" type="button">All Roles (4)</button>
+<button class="filter-btn px-space-md py-space-sm rounded-lg bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md hover:bg-surface-container transition-colors" data-filter="Architecture &amp; Design" type="button">Architecture &amp; Design</button>
+<button class="filter-btn px-space-md py-space-sm rounded-lg bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md hover:bg-surface-container transition-colors" data-filter="Project Management" type="button">Project Management</button>
+<button class="filter-btn px-space-md py-space-sm rounded-lg bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md hover:bg-surface-container transition-colors" data-filter="Advisory &amp; Sales" type="button">Advisory &amp; Sales</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-desktop" id="jobs-grid">
+<article class="job-card bg-surface-container-lowest rounded-xl p-space-xl shadow-sm hover:shadow-xl transition-shadow flex flex-col justify-between gap-space-lg" data-department="Architecture &amp; Design">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="px-space-sm py-space-xs rounded bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps uppercase">Architecture &amp; Design</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Full-Time</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Senior Principal Architect</h3>
+<div class="flex flex-wrap items-center gap-space-lg font-body-sm text-body-sm text-on-surface-variant">
+<span class="inline-flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px] text-primary">location_on</span>Bengaluru Studio</span>
+<span class="inline-flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px] text-primary">work_history</span>10+ Years Experience</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md bg-surface-container-low/50 -mx-space-xl -mb-space-xl px-space-xl py-space-md rounded-b-xl">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ref: AUR-ARCH-01</span>
+<button class="px-space-lg py-space-sm rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors inline-flex items-center gap-space-xs" onclick="selectJob('arch-01')" type="button">
+<span>View &amp; Apply</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</article>
+<article class="job-card bg-surface-container-lowest rounded-xl p-space-xl shadow-sm hover:shadow-xl transition-shadow flex flex-col justify-between gap-space-lg" data-department="Project Management">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="px-space-sm py-space-xs rounded bg-primary-fixed text-on-primary-fixed font-label-caps text-label-caps uppercase">Project Management</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Full-Time</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Lead Development Manager</h3>
+<div class="flex flex-wrap items-center gap-space-lg font-body-sm text-body-sm text-on-surface-variant">
+<span class="inline-flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px] text-primary">location_on</span>Mumbai &amp; Site</span>
+<span class="inline-flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px] text-primary">work_history</span>7-10 Years Experience</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md bg-surface-container-low/50 -mx-space-xl -mb-space-xl px-space-xl py-space-md rounded-b-xl">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ref: AUR-PM-04</span>
+<button class="px-space-lg py-space-sm rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors inline-flex items-center gap-space-xs" onclick="selectJob('pm-04')" type="button">
+<span>View &amp; Apply</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</article>
+<article class="job-card bg-surface-container-lowest rounded-xl p-space-xl shadow-sm hover:shadow-xl transition-shadow flex flex-col justify-between gap-space-lg" data-department="Advisory &amp; Sales">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="px-space-sm py-space-xs rounded bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps uppercase">Advisory &amp; Sales</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Full-Time</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Private Client Advisor</h3>
+<div class="flex flex-wrap items-center gap-space-lg font-body-sm text-body-sm text-on-surface-variant">
+<span class="inline-flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px] text-primary">location_on</span>Bengaluru Gallery</span>
+<span class="inline-flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px] text-primary">work_history</span>5+ Years Experience</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md bg-surface-container-low/50 -mx-space-xl -mb-space-xl px-space-xl py-space-md rounded-b-xl">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ref: AUR-ADV-02</span>
+<button class="px-space-lg py-space-sm rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors inline-flex items-center gap-space-xs" onclick="selectJob('adv-02')" type="button">
+<span>View &amp; Apply</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</article>
+<article class="job-card bg-surface-container-lowest rounded-xl p-space-xl shadow-sm hover:shadow-xl transition-shadow flex flex-col justify-between gap-space-lg" data-department="Architecture &amp; Design">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="px-space-sm py-space-xs rounded bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps uppercase">Architecture &amp; Design</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Full-Time</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Senior Landscape Architect</h3>
+<div class="flex flex-wrap items-center gap-space-lg font-body-sm text-body-sm text-on-surface-variant">
+<span class="inline-flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px] text-primary">location_on</span>Hyderabad Studio</span>
+<span class="inline-flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px] text-primary">work_history</span>6+ Years Experience</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md bg-surface-container-low/50 -mx-space-xl -mb-space-xl px-space-xl py-space-md rounded-b-xl">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ref: AUR-LAND-07</span>
+<button class="px-space-lg py-space-sm rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors inline-flex items-center gap-space-xs" onclick="selectJob('land-07')" type="button">
+<span>View &amp; Apply</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="w-full py-space-3xl bg-surface" id="job-detail-application">
+<div class="max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+<div class="flex flex-col gap-space-sm mb-space-2xl">
+<span class="font-label-caps text-label-caps uppercase text-secondary">04 / ROLE SPECIFICATION &amp; APPLICATION</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Job Detail &amp; Application</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-start">
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-xl lg:p-space-2xl shadow-sm flex flex-col gap-space-xl">
+<div class="flex flex-col gap-space-sm">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="px-space-sm py-space-xs rounded bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps uppercase" id="detail-dept">Architecture &amp; Design</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="detail-meta">Bengaluru Studio • 10+ Years Experience • Full-Time</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface" id="detail-title">Senior Principal Architect</h3>
+<p class="font-body-md text-body-md text-on-surface-variant" id="detail-summary">Lead the architectural vision for Aurelia Developers' flagship residential enclaves, translating site topography and natural light into enduring limestone, timber, and glass residences.</p>
+</div>
+<div class="flex flex-col gap-space-md">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Key Responsibilities</h4>
+<ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant" id="detail-responsibilities">
+<li class="flex items-start gap-space-sm"><span class="material-symbols-outlined text-secondary text-[20px] mt-1">check_circle</span><span>Direct conceptual master planning, facade articulation, and spatial programming for luxury residential towers and villas.</span></li>
+<li class="flex items-start gap-space-sm"><span class="material-symbols-outlined text-secondary text-[20px] mt-1">check_circle</span><span>Mentor a multidisciplinary studio of 12+ architects, BIM specialists, and interior designers through all RIBA/AIA-aligned stages.</span></li>
+<li class="flex items-start gap-space-sm"><span class="material-symbols-outlined text-secondary text-[20px] mt-1">check_circle</span><span>Collaborate with structural consultants and landscape leads to uphold IGBC Platinum sustainability benchmarks.</span></li>
+</ul>
+</div>
+<div class="flex flex-col gap-space-md">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Requirements &amp; Qualifications</h4>
+<ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant" id="detail-requirements">
+<li class="flex items-start gap-space-sm"><span class="material-symbols-outlined text-primary text-[20px] mt-1">verified</span><span>B.Arch or M.Arch from an accredited institution with valid COA registration.</span></li>
+<li class="flex items-start gap-space-sm"><span class="material-symbols-outlined text-primary text-[20px] mt-1">verified</span><span>Minimum 10 years of delivered luxury residential or hospitality portfolio experience.</span></li>
+<li class="flex items-start gap-space-sm"><span class="material-symbols-outlined text-primary text-[20px] mt-1">verified</span><span>Deep command of natural stone detailing, daylight modeling, and executive client presentations.</span></li>
+</ul>
+</div>
+</div>
+<div class="lg:col-span-5 bg-surface-container-low rounded-xl p-space-xl lg:p-space-2xl shadow-md">
+<div class="flex flex-col gap-space-xs mb-space-lg">
+<span class="font-label-caps text-label-caps uppercase text-secondary">DIRECT SUBMISSION</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Apply for <span id="form-role-name">Senior Principal Architect</span></h3>
+</div>
+<form class="flex flex-col gap-space-md" id="career-application-form">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="applicant-name">Full Name</label>
+<input class="w-full px-space-md py-space-sm rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none" id="applicant-name" placeholder="e.g. Aarav Mehta" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="applicant-email">Email Address</label>
+<input class="w-full px-space-md py-space-sm rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none" id="applicant-email" placeholder="aarav.mehta@domain.com" required="" type="email"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="applicant-phone">Phone Number</label>
+<input class="w-full px-space-md py-space-sm rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none" id="applicant-phone" placeholder="+91 98765 43210" required="" type="tel"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="applicant-resume">Resume / Portfolio (PDF, max 10MB)</label>
+<label class="w-full px-space-md py-space-lg rounded-lg bg-surface-container-lowest text-on-surface-variant font-body-sm text-body-sm flex flex-col items-center justify-center gap-space-xs cursor-pointer hover:bg-surface-container transition-colors" for="applicant-resume">
+<span class="material-symbols-outlined text-primary text-[24px]">upload_file</span>
+<span id="resume-filename">Click to attach PDF resume or portfolio</span>
+<input accept=".pdf,.doc,.docx" class="hidden" id="applicant-resume" type="file"/>
+</label>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="applicant-note">Cover Note</label>
+<textarea class="w-full px-space-md py-space-sm rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none" id="applicant-note" placeholder="Share a brief note on your architectural philosophy or relevant projects..." rows="3"></textarea>
+</div>
+<button class="mt-space-sm w-full py-space-md px-space-xl rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors shadow-md" type="submit">
+              Submit Application
+            </button>
+<div class="hidden p-space-md rounded-lg bg-tertiary-fixed text-on-tertiary-fixed font-body-sm text-body-sm flex items-center gap-space-sm" id="form-success-msg">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Thank you. Your application has been received by our Talent &amp; Studio Advisory team.</span>
+</div>
+</form>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  const jobData = {
+    'arch-01': {
+      dept: 'Architecture & Design',
+      title: 'Senior Principal Architect',
+      meta: 'Bengaluru Studio • 10+ Years Experience • Full-Time',
+      summary: "Lead the architectural vision for Aurelia Developers' flagship residential enclaves, translating site topography and natural light into enduring limestone, timber, and glass residences.",
+      responsibilities: [
+        'Direct conceptual master planning, facade articulation, and spatial programming for luxury residential towers and villas.',
+        'Mentor a multidisciplinary studio of 12+ architects, BIM specialists, and interior designers through all RIBA/AIA-aligned stages.',
+        'Collaborate with structural consultants and landscape leads to uphold IGBC Platinum sustainability benchmarks.'
+      ],
+      requirements: [
+        'B.Arch or M.Arch from an accredited institution with valid COA registration.',
+        'Minimum 10 years of delivered luxury residential or hospitality portfolio experience.',
+        'Deep command of natural stone detailing, daylight modeling, and executive client presentations.'
+      ]
+    },
+    'pm-04': {
+      dept: 'Project Management',
+      title: 'Lead Development Manager',
+      meta: 'Mumbai & Site • 7-10 Years Experience • Full-Time',
+      summary: 'Oversee end-to-end execution, vendor governance, and quality assurance for ultra-luxury residential developments from excavation to private handover.',
+      responsibilities: [
+        'Manage project schedules, CapEx budgets, and tier-1 contractor milestones across active high-rise sites.',
+        'Coordinate RERA compliance documentation, statutory approvals, and quarterly structural audits.',
+        'Lead weekly site walks with principal architects to ensure zero deviation from material specifications.'
+      ],
+      requirements: [
+        'B.E./B.Tech in Civil Engineering or Masters in Construction Management.',
+        '7-10 years delivering high-specification residential or mixed-use developments.',
+        'Proven track record in Primavera P6, cost-control frameworks, and safety governance.'
+      ]
+    },
+    'adv-02': {
+      dept: 'Advisory & Sales',
+      title: 'Private Client Advisor',
+      meta: 'Bengaluru Gallery • 5+ Years Experience • Full-Time',
+      summary: 'Curate bespoke residence acquisitions for ultra-high-net-worth families, institutional investors, and global diaspora clients.',
+      responsibilities: [
+        'Host private architectural walkthroughs at our Experience Gallery and active penthouse residences.',
+        'Build long-term advisory relationships with family offices, wealth managers, and private bankers.',
+        'Guide clients seamlessly through unit customization, legal documentation, and possession.'
+      ],
+      requirements: [
+        '5+ years in luxury real estate advisory, private banking, or bespoke hospitality.',
+        'Exceptional verbal poise, discretion, and appreciation for architectural design.',
+        'Demonstrated success managing high-value consultative client portfolios.'
+      ]
+    },
+    'land-07': {
+      dept: 'Architecture & Design',
+      title: 'Senior Landscape Architect',
+      meta: 'Hyderabad Studio • 6+ Years Experience • Full-Time',
+      summary: 'Craft serene, ecologically resilient botanical courtyards, water features, and rooftop sanctuaries that anchor our residential communities.',
+      responsibilities: [
+        'Design native planting palettes, hardscape stone geometries, and micro-climate shading strategies.',
+        'Integrate rainwater harvesting, greywater recycling, and biophilic wellness trails into master plans.',
+        'Oversee nursery sourcing and on-site execution with specialist landscape contractors.'
+      ],
+      requirements: [
+        'Masters in Landscape Architecture with 6+ years of residential or resort experience.',
+        'Strong knowledge of indigenous flora, irrigation engineering, and stone detailing.',
+        'Proficiency in AutoCAD, Rhino, and Lumion visualization.'
+      ]
+    }
+  };
+
+  function selectJob(id) {
+    const job = jobData[id];
+    if (!job) return;
+    document.getElementById('detail-dept').textContent = job.dept;
+    document.getElementById('detail-title').textContent = job.title;
+    document.getElementById('detail-meta').textContent = job.meta;
+    document.getElementById('detail-summary').textContent = job.summary;
+    document.getElementById('form-role-name').textContent = job.title;
+
+    const respList = document.getElementById('detail-responsibilities');
+    respList.innerHTML = job.responsibilities.map(item =>
+      `<li class="flex items-start gap-space-sm"><span class="material-symbols-outlined text-secondary text-[20px] mt-1">check_circle</span><span>${item}</span></li>`
+    ).join('');
+
+    const reqList = document.getElementById('detail-requirements');
+    reqList.innerHTML = job.requirements.map(item =>
+      `<li class="flex items-start gap-space-sm"><span class="material-symbols-outlined text-primary text-[20px] mt-1">verified</span><span>${item}</span></li>`
+    ).join('');
+
+    document.getElementById('job-detail-application').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('bg-primary', 'text-on-primary');
+        b.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+      });
+      btn.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+      btn.classList.add('bg-primary', 'text-on-primary');
+
+      const filter = btn.getAttribute('data-filter');
+      document.querySelectorAll('.job-card').forEach(card => {
+        if (filter === 'all' || card.getAttribute('data-department') === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  document.getElementById('applicant-resume').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    document.getElementById('resume-filename').textContent = file ? file.name : 'Click to attach PDF resume or portfolio';
+  });
+
+  document.getElementById('career-application-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('form-success-msg').classList.remove('hidden');
+    e.target.reset();
+    document.getElementById('resume-filename').textContent = 'Click to attach PDF resume or portfolio';
+  });
+</script></main><footer class="w-full bg-surface-container-low py-space-2xl"><div class="max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop"><div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-desktop pb-space-xl"><div class="flex flex-col gap-space-md"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-primary">apartment</span><span class="font-headline-sm text-headline-sm text-primary">Aurelia Developers</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Architectural permanence, institutional trust, and understated luxury across curated residential developments.</p><div class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm w-fit"><span class="material-symbols-outlined text-[16px]">verified_user</span><span>RERA No: PRM/KA/RERA/1251/310/PR/190820/003890</span></div></div><div class="flex flex-col gap-space-md"><span class="font-label-caps text-label-caps uppercase text-on-surface">Quick Links</span><div class="flex flex-col gap-space-sm"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#">Home</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#">About</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="properties" href="#">Properties</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="careers" href="#">Careers</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#">Contact</a></div></div><div class="flex flex-col gap-space-md"><span class="font-label-caps text-label-caps uppercase text-on-surface">Connect</span><div class="flex items-center gap-space-md"><a aria-label="Website" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">public</span></a><a aria-label="Share" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">share</span></a><a aria-label="Email" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">mail</span></a><a aria-label="Call" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">call</span></a></div></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md font-label-sm text-label-sm text-on-surface-variant"><span>© 2025 Aurelia Developers. All rights reserved.</span><div class="flex items-center gap-space-lg"><a class="hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a><a class="hover:text-on-surface transition-colors" data-path="terms-of-service" href="#">Terms of Service</a></div></div></div></footer><a aria-label="Chat on WhatsApp" class="fixed bottom-space-lg right-space-lg z-50 flex items-center gap-space-sm" href="#"><span class="hidden md:inline-flex px-space-md py-space-sm rounded-full bg-surface-container-lowest text-primary font-label-sm text-label-sm shadow-[0_12px_32px_-4px_rgba(15,42,68,0.12)]">Inquire with Advisory</span><div class="w-14 h-14 rounded-full bg-tertiary-fixed-dim text-on-tertiary-fixed flex items-center justify-center shadow-[0_10px_24px_rgba(37,211,102,0.35)] hover:bg-tertiary-fixed hover:text-on-tertiary-fixed transition-colors"><span class="material-symbols-outlined text-[28px]">chat</span></div></a></body></html>

@@ -1,0 +1,276 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum PropertyType {
+  APARTMENT
+  VILLA
+  PENTHOUSE
+  PLOT
+  COMMERCIAL
+}
+
+enum PropertyStatus {
+  NEW_LAUNCH
+  UNDER_CONSTRUCTION
+  READY_TO_MOVE
+  SOLD_OUT
+}
+
+enum EnquiryStage {
+  NEW
+  CONTACTED
+  SITE_VISIT
+  NEGOTIATION
+  CLOSED
+}
+
+enum VisitStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum JobDepartment {
+  ARCHITECTURE_DESIGN
+  PROJECT_MANAGEMENT
+  ADVISORY_SALES
+  CORPORATE
+}
+
+enum ApplicationStatus {
+  RECEIVED
+  SCREENING
+  INTERVIEW
+  OFFER
+  REJECTED
+}
+
+enum ConsentType {
+  PRIVACY_POLICY
+  WHATSAPP_UPDATES
+}
+
+model User {
+  id              String   @id @default(cuid())
+  name            String
+  phone           String?  @unique
+  email           String?  @unique
+  city            String?
+  role            Role     @default(USER)
+  tier            String?
+  whatsappConsent Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  refreshTokens RefreshToken[]
+  loginEvents   LoginEvent[]
+  consents      Consent[]
+  shortlists    Shortlist[]
+  enquiries     Enquiry[]
+  siteVisits    SiteVisit[]
+
+  @@map("users")
+}
+
+model OtpCode {
+  id         String    @id @default(cuid())
+  channel    String
+  target     String
+  codeHash   String
+  attempts   Int       @default(0)
+  expiresAt  DateTime
+  consumedAt DateTime?
+  ip         String?
+  createdAt  DateTime  @default(now())
+
+  @@index([target, createdAt])
+  @@map("otp_codes")
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+
+model Property {
+  id           String         @id @default(cuid())
+  slug         String         @unique
+  title        String
+  type         PropertyType
+  status       PropertyStatus
+  priceMinLakh Int
+  priceMaxLakh Int
+  reraNumber   String
+  location     String
+  address      String
+  latitude     Float?
+  longitude    Float?
+  sizeMinSqft  Int
+  sizeMaxSqft  Int
+  bhk          Int
+  bathrooms    Int
+  floor        String         @default("")
+  facing       String         @default("")
+  parking      Int            @default(0)
+  amenities    String[]
+  description  String
+  published    Boolean        @default(false)
+  featured     Boolean        @default(false)
+  viewCount    Int            @default(0)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  images     PropertyImage[]
+  shortlists Shortlist[]
+  enquiries  Enquiry[]
+  siteVisits SiteVisit[]
+
+  @@index([published, location])
+  @@map("properties")
+}
+
+model PropertyImage {
+  id         String   @id @default(cuid())
+  propertyId String
+  url        String
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@index([propertyId])
+  @@map("property_images")
+}
+
+model Shortlist {
+  userId     String
+  propertyId String
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@id([userId, propertyId])
+  @@map("shortlists")
+}
+
+model Enquiry {
+  id          String       @id @default(cuid())
+  userId      String?
+  propertyId  String?
+  name        String
+  phone       String?
+  email       String?
+  message     String
+  source      String       @default("WEBSITE")
+  stage       EnquiryStage @default(NEW)
+  intentScore Int          @default(50)
+  assignedTo  String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  user        User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  property    Property?    @relation(fields: [propertyId], references: [id], onDelete: SetNull)
+
+  @@index([stage])
+  @@map("enquiries")
+}
+
+model SiteVisit {
+  id         String      @id @default(cuid())
+  userId     String
+  propertyId String
+  date       DateTime    @db.Date
+  timeSlot   String
+  chauffeur  Boolean     @default(false)
+  notes      String?
+  status     VisitStatus @default(PENDING)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  property   Property    @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@index([status, date])
+  @@map("site_visits")
+}
+
+model Job {
+  id             String        @id @default(cuid())
+  title          String
+  department     JobDepartment
+  location       String
+  employmentType String        @default("Full-time")
+  experience     String
+  description    String
+  requirements   String[]
+  open           Boolean       @default(true)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  applications JobApplication[]
+
+  @@map("jobs")
+}
+
+model JobApplication {
+  id                 String            @id @default(cuid())
+  jobId              String
+  fullName           String
+  email              String
+  phone              String
+  portfolioUrl       String?
+  coverNote          String?
+  resumePath         String
+  resumeOriginalName String
+  resumeMime         String
+  status             ApplicationStatus @default(RECEIVED)
+  createdAt          DateTime          @default(now())
+  job                Job               @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId])
+  @@map("job_applications")
+}
+
+model LoginEvent {
+  id        String   @id @default(cuid())
+  userId    String
+  method    String
+  ip        String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt])
+  @@index([userId])
+  @@map("login_events")
+}
+
+model Consent {
+  id        String      @id @default(cuid())
+  userId    String
+  type      ConsentType
+  granted   Boolean
+  ip        String?
+  createdAt DateTime    @default(now())
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+  @@map("consents")
+}
