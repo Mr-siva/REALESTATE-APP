@@ -1,6 +1,8 @@
 packages:
-  - "apps/*"
+  - "apps/api"
+  - "apps/web"
   - "packages/*"
+# apps/mobile (Expo) is installed separately with npm: React Native pins its own React version.
 
 # E: drive is FAT32 (no symlinks/hardlinks): flat npm-style node_modules, files copied
 nodeLinker: hoisted

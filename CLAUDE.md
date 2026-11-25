@@ -4,7 +4,7 @@
 > Engineering brief / loop rules: [ai-assistant/prompts/promt.md](ai-assistant/prompts/promt.md). Task checklist + gate results: [PROGRESS.md](PROGRESS.md).
 
 ## Status
-Phase: **Web + API working locally** — phases 1–7 of the brief done (API, database, website, admin portal), all gates green. Next: mobile app (Expo), security pass, deployment files.
+Phase: **Web + API + Android app working locally** — phases 1–8 of the brief done (API, database, website, admin portal, Expo mobile app), all gates green. Next: security pass (phase 9), deployment files (phase 10).
 
 ## Run it
 - `pnpm dev` → API http://localhost:4000, website http://localhost:5173 (Vite proxies `/api` and `/media` to the API)
@@ -29,7 +29,11 @@ apps/
     src/pages/public/  Home, Properties, PropertyDetail, Login, Portal, Careers (+JobDetail), Privacy
     src/pages/admin/   AdminLogin, AdminLayout, Dashboard, Properties, Users, Leads, Careers, Assistant
     src/components/    PublicLayout, PropertyCard, OtpLogin, MapEmbed, ui
-  mobile/     Expo app (not started)
+  mobile/     Expo SDK 58 + Expo Router Android app (own npm install — NOT a pnpm workspace member)
+    src/app/          _layout (Stack), (tabs)/ index|properties|shortlist|account, login, property/[id]
+    src/lib/          api (SecureStore token store), auth, theme, useShortlist
+    src/components/   ui, PropertyCard
+    metro.config.js   resolves @aurelia/shared from ../../packages/shared
 packages/
   shared/     Zod schemas, TS types, API client, format helpers, Stitch image catalogue
 scripts/      smoke-ui.mjs (Playwright browser smoke test)
@@ -43,7 +47,7 @@ ai-assistant/prompts/promt.md   Engineering brief
 - Web + admin: React 18 + Vite 7 + TypeScript + Tailwind 3 + React Router 6 + TanStack Query + Recharts
 - API: Node.js + Express 4 + TypeScript + Prisma 6 + Zod; JWT access (15 min) + rotating refresh tokens (hashed in DB); helmet, CORS allow-list, express-rate-limit; multer uploads; pdfkit; node-cron
 - Database: PostgreSQL
-- Mobile (planned): React Native + Expo
+- Mobile: React Native 0.88 + Expo SDK 58 + Expo Router + TanStack Query; tokens in expo-secure-store; `EXPO_PUBLIC_API_URL`. Expo APIs change each SDK — read `apps/mobile/AGENTS.md` and the versioned docs before touching Expo code
 - Hosting (planned): Hostinger VPS, Nginx + Certbot, PM2
 - Decided: **Express** (not NestJS), **plain React + Vite** (not Next.js), admin portal lives inside `apps/web`
 
@@ -61,6 +65,8 @@ ai-assistant/prompts/promt.md   Engineering brief
 - Stop dev servers (`tsx watch`, vite) before `pnpm add`, or Windows file locks make the install fail.
 - Prisma refuses `migrate reset` from an AI agent — tests use `migrate deploy` + guarded TRUNCATE on `realestate_test`.
 - Newer Chrome returns a Promise from `scrollIntoView` — never return it from a `useEffect`.
+- Mobile: install with `npm --prefix apps/mobile install` (React 19.3 there vs React 18 in web). Never nest a Pressable inside another Pressable (nested `<button>` on web).
+- Mobile maps: Google Maps link card today; native `expo-maps` needs a Maps SDK for Android key + development build.
 
 ## Conventions
 - Keep this file and PROGRESS.md current; log every change below.
@@ -74,3 +80,4 @@ ai-assistant/prompts/promt.md   Engineering brief
 - 2026-11-25 — Added project skill .claude/skills/real-estate-platform/SKILL.md (stack, Hostinger VPS architecture, Nginx/PM2 setup, build order); CLAUDE.md tech stack expanded.
 - 2026-11-26 — Restructured to the brief in ai-assistant/prompts/promt.md (removed empty placeholder folders apps/admin, packages/{ui,types,design-tokens,config}, database/; admin lives in apps/web; Prisma in apps/api).
 - 2026-11-26 — Built API (auth/OTP, properties, shortlist, enquiries, visits, careers, admin, reports, AI assistant), Prisma schema + migration + seed, website + admin portal styled from STITCH-UI. 58 tests passing, lint/typecheck/builds green, Playwright smoke test green. Added PROGRESS.md, README run instructions.
+- 2026-11-26 — Phase 8: Expo SDK 58 Android app (apps/mobile): OTP login/sign-up with consent, listings + filters, dossier, shortlist, enquiry, site-visit booking, portal, Google Maps link. Android export + tsc + lint green; mobile flow verified via Expo web + Playwright (scripts/smoke-mobile.mjs). Fixed nested-button bug in PropertyCard.

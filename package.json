@@ -12,7 +12,13 @@
     "test": "pnpm -r test",
     "e2e": "node scripts/smoke-ui.mjs",
     "db:migrate": "pnpm --filter api db:migrate",
-    "db:seed": "pnpm --filter api db:seed"
+    "db:seed": "pnpm --filter api db:seed",
+    "mobile:install": "npm --prefix apps/mobile install",
+    "mobile:start": "npm --prefix apps/mobile run start",
+    "mobile:typecheck": "npm --prefix apps/mobile run typecheck",
+    "mobile:lint": "eslint apps/mobile/src",
+    "mobile:export": "npm --prefix apps/mobile run export",
+    "e2e:mobile": "node scripts/smoke-mobile.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

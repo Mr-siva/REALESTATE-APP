@@ -11,7 +11,7 @@ Loop checklist from `ai-assistant/prompts/promt.md`. Each iteration: read this f
 - [x] 5. API: admin endpoints, login_events, users-by-date, PDF (pdfkit) + CSV export, daily 9 PM IST report job, AI assistant with fixed read-only query list
 - [x] 6. Web: public pages (home, listings, detail, careers, privacy), login/OTP sign-up, shortlist, enquiry, site visit, client portal
 - [x] 7. Web: admin portal (dashboard, properties CRUD, users by date + exports, leads Kanban + visits, careers, AI assistant)
-- [ ] 8. Mobile (Expo): login, listings, detail, shortlist, enquiry, maps — same API + `packages/shared`
+- [x] 8. Mobile (Expo SDK 58 + Expo Router): login/OTP sign-up, listings + filters, detail, shortlist, enquiry, site visit, portal, maps (Google Maps link) — same API + `packages/shared`
 - [ ] 9. Security pass: secrets scan, role checks verified by tests, `pnpm audit`, upload limits
 - [ ] 10. Deployment files (`deploy/`), then full end-to-end test on a clean database
 
@@ -27,6 +27,9 @@ Loop checklist from `ai-assistant/prompts/promt.md`. Each iteration: read this f
 | `pnpm --filter web build` | pass |
 | API production bundle (`tsup`) | pass — `node dist/server.js` served `/api/health` 200 |
 | UI in browser (Playwright, `node scripts/smoke-ui.mjs`) | pass — 21 checks, 0 console errors; screenshots in `test-results/screens/` |
+| Mobile: `tsc`, ESLint | pass |
+| Mobile: `npx expo export --platform android` | pass — 3.2 MB Hermes bundle |
+| Mobile main flow vs running API (`node scripts/smoke-mobile.mjs`, Expo web target, 390×844) | pass — 6 checks, 0 console errors; screenshots in `test-results/mobile/`. Not run on a real Android device/emulator (no Android SDK on this PC) |
 
 ## Notes
 
@@ -35,6 +38,9 @@ Loop checklist from `ai-assistant/prompts/promt.md`. Each iteration: read this f
 - 2026-11-26: Admin login = email OTP + `role=ADMIN` in DB (role re-read from DB on every admin request). Seed admin: `admin@aurelia.local`.
 - 2026-11-26: In development the OTP is returned as `devCode` and shown on screen; it is never returned when `NODE_ENV` is `test` or `production`.
 - 2026-11-26: Stop running dev servers before `pnpm add` — a running `tsx watch` locks files in `node_modules` on Windows.
+- 2026-11-26: `apps/mobile` is NOT a pnpm workspace member (React Native pins React 19.3; web uses React 18). Install it with `npm --prefix apps/mobile install` (`.npmrc` has `legacy-peer-deps`). `@aurelia/shared` is wired via `metro.config.js` `resolveRequest` + `watchFolders`; bare imports from shared resolve from the app's node_modules.
+- 2026-11-26: Maps on mobile = a location card that opens Google Maps (no key needed). A native in-app map (`expo-maps`) needs a Google Maps Android key + a development build — add once the client provides the key.
+- 2026-11-26: Expo web testing: start with `EXPO_PUBLIC_API_URL=http://localhost:4000 npx expo start --web --port 8081` (CORS_ORIGINS includes :8081 in dev). Don't use `CI=1` — it disables reloads.
 
 ## BLOCKED
 
