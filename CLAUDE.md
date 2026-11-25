@@ -7,7 +7,7 @@
 Phase: **All 10 phases of the brief complete locally** (API, DB, website, admin portal, Android app, security pass, deployment files, clean-DB end-to-end test). `DONE` file created. **Not deployed** — needs `deploy/.deploy-target` + a prepared VPS (see `deploy/server-setup.md`). Remaining work is human/credential items listed in README "Still needs human action".
 
 ## Location
-- Repo: **`G:my-projectsREALESTATE-APP`** (NTFS). Moved from `E:my-projectsREALESTATE-APP` (FAT32) on 2026-11-26; the E: copy is obsolete.
+- Repo: **`G:/my-projects/REALESTATE-APP`** (NTFS). Moved from `E:/my-projects/REALESTATE-APP` (FAT32) on 2026-11-26; the E: copy is obsolete.
 
 ## Run it
 - `pnpm dev` → API http://localhost:4000, website http://localhost:5173 (Vite proxies `/api` and `/media` to the API)
@@ -88,4 +88,4 @@ ai-assistant/prompts/promt.md   Engineering brief
 - 2026-11-26 — Phase 8: Expo SDK 58 Android app (apps/mobile): OTP login/sign-up with consent, listings + filters, dossier, shortlist, enquiry, site-visit booking, portal, Google Maps link. Android export + tsc + lint green; mobile flow verified via Expo web + Playwright (scripts/smoke-mobile.mjs). Fixed nested-button bug in PropertyCard.
 - 2026-11-26 — Phase 9 security pass: pnpm audit 10 → 0 (React Router 7, Zod 4, Vitest 4, overrides for Prisma transitive deps), hardened post-login redirects, production refuses weak JWT secrets, git history secrets scan clean. Mobile: 3 moderate advisories in Expo build tooling accepted (documented in PROGRESS.md).
 - 2026-11-26 — Phase 10: deploy/ (nginx.conf, PM2 ecosystem, staging-only deploy.sh, smoke.sh → SMOKE-RESULT.md, nightly backup.sh, server-setup.md); scripts/e2e-clean.sh full e2e on clean realestate_test with production builds: 21/21 browser checks passed. No .deploy-target → stopped at "deployment files ready". DONE file created.
-- 2026-11-26 — Moved the whole repo from E: (FAT32) to G:my-projectsREALESTATE-APP (NTFS): robocopy without node_modules/build output, fresh pnpm + npm installs, all gates re-run on G: (typecheck, lint, 59 tests, builds, Android export, web + mobile Playwright smoke tests) — all green.
+- 2026-11-26 — Moved the whole repo from E: (FAT32) to G:/my-projects/REALESTATE-APP (NTFS): robocopy without node_modules/build output, fresh pnpm + npm installs, all gates re-run on G: (typecheck, lint, 59 tests, builds, Android export, web + mobile Playwright smoke tests) — all green.

@@ -34,7 +34,7 @@ Loop checklist from `ai-assistant/prompts/promt.md`. Each iteration: read this f
 
 ## Notes
 
-- 2026-11-26: **Repo moved to `G:my-projectsREALESTATE-APP` (NTFS).** Notes below that mention the FAT32 E: drive explain why the hoisted pnpm setup exists; the setup is kept as-is.
+- 2026-11-26: **Repo moved to `G:/my-projects/REALESTATE-APP` (NTFS).** Notes below that mention the FAT32 E: drive explain why the hoisted pnpm setup exists; the setup is kept as-is.
 
 - 2026-11-26: E: drive is **FAT32** (no symlinks). pnpm runs in hoisted/copy mode (`pnpm-workspace.yaml`), and `@aurelia/shared` is resolved through TS/Vite/Vitest path aliases instead of a workspace symlink. Do not add `"@aurelia/shared": "workspace:*"` deps — they will fail to link.
 - 2026-11-26: Prisma blocks `migrate reset` when run by an AI agent. Tests use `prisma migrate deploy` + a guarded `TRUNCATE` that refuses any DB other than `realestate_test`.
