@@ -13,7 +13,7 @@ Loop checklist from `ai-assistant/prompts/promt.md`. Each iteration: read this f
 - [x] 7. Web: admin portal (dashboard, properties CRUD, users by date + exports, leads Kanban + visits, careers, AI assistant)
 - [x] 8. Mobile (Expo SDK 58 + Expo Router): login/OTP sign-up, listings + filters, detail, shortlist, enquiry, site visit, portal, maps (Google Maps link) — same API + `packages/shared`
 - [x] 9. Security pass: secrets scan (history clean), role checks verified by tests (401/403 on every admin route, DB re-check), `pnpm audit` → 0 vulnerabilities, upload limits tested (type, spoofed extension, >5 MB)
-- [ ] 10. Deployment files (`deploy/`), then full end-to-end test on a clean database
+- [x] 10. Deployment files (`deploy/`: nginx.conf, ecosystem.config.cjs, deploy.sh, smoke.sh, backup.sh, server-setup.md), then full end-to-end test on a clean database (`scripts/e2e-clean.sh`) — **stopped at "deployment files ready"**: no `deploy/.deploy-target`, so nothing was deployed
 
 ## Gate status (last run 2026-11-26)
 
@@ -42,6 +42,12 @@ Loop checklist from `ai-assistant/prompts/promt.md`. Each iteration: read this f
 - 2026-11-26: `apps/mobile` is NOT a pnpm workspace member (React Native pins React 19.3; web uses React 18). Install it with `npm --prefix apps/mobile install` (`.npmrc` has `legacy-peer-deps`). `@aurelia/shared` is wired via `metro.config.js` `resolveRequest` + `watchFolders`; bare imports from shared resolve from the app's node_modules.
 - 2026-11-26: Maps on mobile = a location card that opens Google Maps (no key needed). A native in-app map (`expo-maps`) needs a Google Maps Android key + a development build — add once the client provides the key.
 - 2026-11-26: Expo web testing: start with `EXPO_PUBLIC_API_URL=http://localhost:4000 npx expo start --web --port 8081` (CORS_ORIGINS includes :8081 in dev). Don't use `CI=1` — it disables reloads.
+
+## Phase 10 (2026-11-26)
+
+- `scripts/e2e-clean.sh`: API tests (48) → migrate + seed `realestate_test` from empty → built API (`dist/server.js`, :4100) + built web (`vite preview`, :4173) → Playwright: **21/21 checks passed, 0 console errors**.
+- Deployment NOT run: `deploy/.deploy-target` does not exist. `./deploy/deploy.sh` exits 2 with "deployment files ready". `deploy.sh` also refuses non-staging hostnames.
+- Human steps to deploy staging: follow `deploy/server-setup.md` (sections 0–6), create `deploy/.deploy-target` from the example, run `./deploy/deploy.sh` (writes `deploy/SMOKE-RESULT.md`), then `pm2 startup && pm2 save` and create the first admin (section 7).
 
 ## Security pass (2026-11-26)
 

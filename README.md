@@ -71,9 +71,33 @@ pnpm mobile:typecheck && pnpm mobile:lint && pnpm mobile:export
 node scripts/smoke-mobile.mjs  # mobile flow via Expo web on :8081
 ```
 
+Full end-to-end run on a clean database with the production builds (uses `realestate_test` only):
+
+```bash
+bash scripts/e2e-clean.sh
+```
+
 ## Deployment
 
-Target: Hostinger VPS (Ubuntu 24.04, Nginx + Certbot, PM2). See `.claude/skills/real-estate-platform/SKILL.md`. Deployment scripts (`deploy/`) are not written yet.
+Target: Hostinger VPS (Ubuntu 24.04, Nginx + Certbot, PM2). Architecture notes: `.claude/skills/real-estate-platform/SKILL.md`.
+
+| File | Purpose |
+|---|---|
+| `deploy/server-setup.md` | One-time server preparation: deploy user + SSH keys only, UFW (22/80/443), fail2ban, unattended upgrades, Node 22, PM2, PostgreSQL (localhost only), `api.env`, Nginx, Certbot, first admin, backups |
+| `deploy/nginx.conf` | Website (static React build, SPA fallback, asset caching) + API reverse proxy (`client_max_body_size 10M`) |
+| `deploy/ecosystem.config.cjs` | PM2 process for the API (single instance so the 9 PM report runs once) |
+| `deploy/deploy.sh` | Checks → build → upload release → `npm install --omit=dev` → `prisma migrate deploy` → switch `current` → `pm2 reload` → smoke test. **Staging only**; refuses non-staging hostnames |
+| `deploy/smoke.sh` | Post-deploy checks (home, SPA deep link, API health, 401 on admin, HTTPS redirect, OTP login) → `deploy/SMOKE-RESULT.md` |
+| `deploy/backup.sh` | Nightly `pg_dump` + uploads archive, copied off-server (scp or rclone), 14-day retention |
+
+Steps for a human:
+
+1. Prepare the VPS with `deploy/server-setup.md`.
+2. `cp deploy/.deploy-target.example deploy/.deploy-target` and fill in the **staging** host, SSH key path and staging domains (this file is gitignored).
+3. `./deploy/deploy.sh` and read `deploy/SMOKE-RESULT.md`.
+4. Production is a separate, deliberate decision (real OTP provider first).
+
+Android app release: `cd apps/mobile && npx eas-cli@latest build --platform android --profile production` (needs an Expo account and the Google Play developer account in the client's name).
 
 ## Still needs human action
 

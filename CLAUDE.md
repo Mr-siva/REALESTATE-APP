@@ -4,7 +4,7 @@
 > Engineering brief / loop rules: [ai-assistant/prompts/promt.md](ai-assistant/prompts/promt.md). Task checklist + gate results: [PROGRESS.md](PROGRESS.md).
 
 ## Status
-Phase: **Web + API + Android app working locally** — phases 1–9 of the brief done (API, database, website, admin portal, Expo mobile app, security pass), all gates green. Next: deployment files (phase 10).
+Phase: **All 10 phases of the brief complete locally** (API, DB, website, admin portal, Android app, security pass, deployment files, clean-DB end-to-end test). `DONE` file created. **Not deployed** — needs `deploy/.deploy-target` + a prepared VPS (see `deploy/server-setup.md`). Remaining work is human/credential items listed in README "Still needs human action".
 
 ## Run it
 - `pnpm dev` → API http://localhost:4000, website http://localhost:5173 (Vite proxies `/api` and `/media` to the API)
@@ -36,7 +36,8 @@ apps/
     metro.config.js   resolves @aurelia/shared from ../../packages/shared
 packages/
   shared/     Zod schemas, TS types, API client, format helpers, Stitch image catalogue
-scripts/      smoke-ui.mjs (Playwright browser smoke test)
+scripts/      smoke-ui.mjs, smoke-mobile.mjs (Playwright), e2e-clean.sh (clean-DB e2e on production builds)
+deploy/       nginx.conf, ecosystem.config.cjs (PM2), deploy.sh (staging only), smoke.sh, backup.sh, server-setup.md
 STITCH-UI/    Design reference (HTML + screenshots)
 docs/specs/   platform-spec.md
 ai-assistant/prompts/promt.md   Engineering brief
@@ -48,7 +49,7 @@ ai-assistant/prompts/promt.md   Engineering brief
 - API: Node.js + Express 4 + TypeScript + Prisma 6 + Zod 4; JWT access (15 min) + rotating refresh tokens (hashed in DB); helmet, CORS allow-list, express-rate-limit; multer uploads; pdfkit; node-cron
 - Database: PostgreSQL
 - Mobile: React Native 0.88 + Expo SDK 58 + Expo Router + TanStack Query; tokens in expo-secure-store; `EXPO_PUBLIC_API_URL`. Expo APIs change each SDK — read `apps/mobile/AGENTS.md` and the versioned docs before touching Expo code
-- Hosting (planned): Hostinger VPS, Nginx + Certbot, PM2
+- Hosting: Hostinger VPS, Nginx + Certbot, PM2 — scripts ready in `deploy/`, not yet deployed
 - Decided: **Express** (not NestJS), **plain React + Vite** (not Next.js), admin portal lives inside `apps/web`
 
 ## Key behaviours
@@ -83,3 +84,4 @@ ai-assistant/prompts/promt.md   Engineering brief
 - 2026-11-26 — Built API (auth/OTP, properties, shortlist, enquiries, visits, careers, admin, reports, AI assistant), Prisma schema + migration + seed, website + admin portal styled from STITCH-UI. 58 tests passing, lint/typecheck/builds green, Playwright smoke test green. Added PROGRESS.md, README run instructions.
 - 2026-11-26 — Phase 8: Expo SDK 58 Android app (apps/mobile): OTP login/sign-up with consent, listings + filters, dossier, shortlist, enquiry, site-visit booking, portal, Google Maps link. Android export + tsc + lint green; mobile flow verified via Expo web + Playwright (scripts/smoke-mobile.mjs). Fixed nested-button bug in PropertyCard.
 - 2026-11-26 — Phase 9 security pass: pnpm audit 10 → 0 (React Router 7, Zod 4, Vitest 4, overrides for Prisma transitive deps), hardened post-login redirects, production refuses weak JWT secrets, git history secrets scan clean. Mobile: 3 moderate advisories in Expo build tooling accepted (documented in PROGRESS.md).
+- 2026-11-26 — Phase 10: deploy/ (nginx.conf, PM2 ecosystem, staging-only deploy.sh, smoke.sh → SMOKE-RESULT.md, nightly backup.sh, server-setup.md); scripts/e2e-clean.sh full e2e on clean realestate_test with production builds: 21/21 browser checks passed. No .deploy-target → stopped at "deployment files ready". DONE file created.
