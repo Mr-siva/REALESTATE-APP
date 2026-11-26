@@ -12,6 +12,7 @@ Phase: **All 10 phases of the brief complete locally** (API, DB, website, admin 
 ## Run it
 - `pnpm dev` → API http://localhost:4000, website http://localhost:5173 (Vite proxies `/api` and `/media` to the API)
 - Admin: http://localhost:5173/admin/login → `admin@srinivasa.local` (email OTP; dev code shown on screen + API log)
+- Test admin (dev DB `realestate` only, added by hand 2026-11-27, not in the seed — re-seeding removes it): `test.admin@srinivasa.local`
 - DB: local PostgreSQL 17 (`G:\PostgreSQL\17`), databases `realestate` (dev) and `realestate_test` (tests only). Credentials live only in `apps/api/.env` (gitignored).
 
 ## Brand & Design System ("Architectural Elegance")
@@ -94,3 +95,4 @@ ai-assistant/prompts/promt.md   Engineering brief
 - 2026-11-26 — Phase 10: deploy/ (nginx.conf, PM2 ecosystem, staging-only deploy.sh, smoke.sh → SMOKE-RESULT.md, nightly backup.sh, server-setup.md); scripts/e2e-clean.sh full e2e on clean realestate_test with production builds: 21/21 browser checks passed. No .deploy-target → stopped at "deployment files ready". DONE file created.
 - 2026-11-26 — Moved the whole repo from E: (FAT32) to G:/my-projects/REALESTATE-APP (NTFS): robocopy without node_modules/build output, fresh pnpm + npm installs, all gates re-run on G: (typecheck, lint, 59 tests, builds, Android export, web + mobile Playwright smoke tests) — all green.
 - 2026-11-27 — Brand renamed "Aurelia Developers" → **"Srinivasa Properties"** everywhere except STITCH-UI: website, admin portal, mobile app (app name, Android/iOS id `in.srinivasaproperties.app`, scheme `srinivasa`), PDF/CSV report names, seed data (property titles/slugs, tiers), seed admin `admin@srinivasa.local`, shared package `@srinivasa/shared`, colour tokens `slate-brand`/`emerald-brand`, deploy names (`srinivasa-api`, `/home/deploy/srinivasa`, `/var/www/srinivasa-web`), docs and spec. Dev DB `realestate` updated in place with SQL (no re-seed, so user-entered data kept). Gates: typecheck, lint, 59 tests, mobile tsc/lint, web + mobile Playwright smoke — all green. Login token storage key changed, so existing browser sessions sign out once.
+- 2026-11-27 — Added a dummy admin `test.admin@srinivasa.local` ("Test Admin") to the dev DB for testing (SQL insert, not part of the seed). Verified: OTP sign-in returns role ADMIN and `/api/admin/stats` returns 200.
