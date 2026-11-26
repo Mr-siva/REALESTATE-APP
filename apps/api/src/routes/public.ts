@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { contactSchema, enquirySchema, propertyFilterSchema, siteVisitSchema } from '@aurelia/shared';
+import { contactSchema, enquirySchema, propertyFilterSchema, siteVisitSchema } from '@srinivasa/shared';
 import { prisma } from '../db';
 import { ah, badRequest, notFound, parse } from '../lib/http';
 import { requireAuth } from '../lib/auth';

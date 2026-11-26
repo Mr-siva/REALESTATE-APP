@@ -1,4 +1,4 @@
-# PROGRESS — Aurelia Developers Platform
+# PROGRESS — Srinivasa Properties Platform
 
 Loop checklist from `ai-assistant/prompts/promt.md`. Each iteration: read this file, take the first unchecked task, pass its gates, tick it, add a note, commit.
 
@@ -34,14 +34,15 @@ Loop checklist from `ai-assistant/prompts/promt.md`. Each iteration: read this f
 
 ## Notes
 
+- 2026-11-27: **Brand renamed to Srinivasa Properties** (from Aurelia Developers) across code, data and docs; STITCH-UI reference files keep the old name. Dev DB updated in place; seed admin is now `admin@srinivasa.local`.
 - 2026-11-26: **Repo moved to `G:/my-projects/REALESTATE-APP` (NTFS).** Notes below that mention the FAT32 E: drive explain why the hoisted pnpm setup exists; the setup is kept as-is.
 
-- 2026-11-26: E: drive is **FAT32** (no symlinks). pnpm runs in hoisted/copy mode (`pnpm-workspace.yaml`), and `@aurelia/shared` is resolved through TS/Vite/Vitest path aliases instead of a workspace symlink. Do not add `"@aurelia/shared": "workspace:*"` deps — they will fail to link.
+- 2026-11-26: E: drive is **FAT32** (no symlinks). pnpm runs in hoisted/copy mode (`pnpm-workspace.yaml`), and `@srinivasa/shared` is resolved through TS/Vite/Vitest path aliases instead of a workspace symlink. Do not add `"@srinivasa/shared": "workspace:*"` deps — they will fail to link.
 - 2026-11-26: Prisma blocks `migrate reset` when run by an AI agent. Tests use `prisma migrate deploy` + a guarded `TRUNCATE` that refuses any DB other than `realestate_test`.
-- 2026-11-26: Admin login = email OTP + `role=ADMIN` in DB (role re-read from DB on every admin request). Seed admin: `admin@aurelia.local`.
+- 2026-11-26: Admin login = email OTP + `role=ADMIN` in DB (role re-read from DB on every admin request). Seed admin: `admin@srinivasa.local`.
 - 2026-11-26: In development the OTP is returned as `devCode` and shown on screen; it is never returned when `NODE_ENV` is `test` or `production`.
 - 2026-11-26: Stop running dev servers before `pnpm add` — a running `tsx watch` locks files in `node_modules` on Windows.
-- 2026-11-26: `apps/mobile` is NOT a pnpm workspace member (React Native pins React 19.3; web uses React 18). Install it with `npm --prefix apps/mobile install` (`.npmrc` has `legacy-peer-deps`). `@aurelia/shared` is wired via `metro.config.js` `resolveRequest` + `watchFolders`; bare imports from shared resolve from the app's node_modules.
+- 2026-11-26: `apps/mobile` is NOT a pnpm workspace member (React Native pins React 19.3; web uses React 18). Install it with `npm --prefix apps/mobile install` (`.npmrc` has `legacy-peer-deps`). `@srinivasa/shared` is wired via `metro.config.js` `resolveRequest` + `watchFolders`; bare imports from shared resolve from the app's node_modules.
 - 2026-11-26: Maps on mobile = a location card that opens Google Maps (no key needed). A native in-app map (`expo-maps`) needs a Google Maps Android key + a development build — add once the client provides the key.
 - 2026-11-26: Expo web testing: start with `EXPO_PUBLIC_API_URL=http://localhost:4000 npx expo start --web --port 8081` (CORS_ORIGINS includes :8081 in dev). Don't use `CI=1` — it disables reloads.
 

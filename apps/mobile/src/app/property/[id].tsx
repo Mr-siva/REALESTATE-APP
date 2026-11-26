@@ -3,7 +3,7 @@ import { Image, Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View }
 import { Redirect, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { formatPriceRange, formatSqftRange, PROPERTY_STATUS_LABEL, PROPERTY_TYPE_LABEL, type Property } from '@aurelia/shared';
+import { formatPriceRange, formatSqftRange, PROPERTY_STATUS_LABEL, PROPERTY_TYPE_LABEL, type Property } from '@srinivasa/shared';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { useShortlistToggle } from '@/lib/useShortlist';

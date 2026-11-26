@@ -1,7 +1,7 @@
-# Aurelia Developers — Web & Mobile Platform Spec
+# Srinivasa Properties — Web & Mobile Platform Spec
 
 ## 1. Brand & Design System Identity
-- **Brand:** Aurelia Developers (luxury real estate & monograph architecture)
+- **Brand:** Srinivasa Properties (luxury real estate & monograph architecture)
 - **Market:** Mumbai, India (BKC, Worli, Marine Drive, Juhu, Alibaug)
 - **Audience:** UHNWIs, institutional family offices, sovereign wealth funds, luxury homebuyers
 - **Design system:** Architectural Elegance
@@ -18,9 +18,9 @@
 ### A. Public Desktop Website
 **Home Page**
 - Sticky nav: wordmark, Home, About, Properties, Careers, Contact, Login/Sign-Up CTA
-- Hero: "Find Your Dream Property with Aurelia Developers" + search filter (Location, Property Type, Budget)
+- Hero: "Find Your Dream Property with Srinivasa Properties" + search filter (Location, Property Type, Budget)
 - Trust strip: 15+ Years Legacy, 2,000+ Families, 50+ Projects, 100% RERA Registered
-- Curated property grid (Aurelia Seaface, Juhu Pavilion, Pali Crest, One BKC, etc.) with ₹ Cr price brackets and carpet areas
+- Curated property grid (Srinivasa Seaface, Juhu Pavilion, Pali Crest, One BKC, etc.) with ₹ Cr price brackets and carpet areas
 - Founder statement & heritage (Chairman Vikramaditya Mehta)
 - 4 value pillars: Legal Transparency, Prime Locations, On-Time Delivery, Easy Financing
 - Testimonial slider, interactive BKC HQ map, private inquiry form
@@ -37,7 +37,7 @@
 
 ### B. Client Mobile Experience
 **Home Showcase**
-- Header with Aurelia emblem, search, patron avatar
+- Header with Srinivasa emblem, search, patron avatar
 - Curated enclaves slider (photography, possession countdowns, quick dossiers)
 - Sunlight & Vista Simulator
 - Bottom nav: Home, Developments, Projects, Legacy, Portal
@@ -56,7 +56,7 @@
 - Sticky footer: Schedule Private Site Visit + WhatsApp concierge
 
 **Client Portal / Inquiries**
-- Welcome header with tier badge (Aurelia Privé • Black Tier)
+- Welcome header with tier badge (Srinivasa Privé • Black Tier)
 - Private Wealth Advisory card (Senior VP, call + WhatsApp)
 - Saved properties, scheduled site visits (chauffeur confirmation status), dossier downloads
 

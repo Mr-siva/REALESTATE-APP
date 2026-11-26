@@ -1,7 +1,7 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
-import { ENQUIRY_STAGE_LABEL } from '@aurelia/shared';
+import { ENQUIRY_STAGE_LABEL } from '@srinivasa/shared';
 import { api, API_URL } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { colors } from '@/lib/theme';

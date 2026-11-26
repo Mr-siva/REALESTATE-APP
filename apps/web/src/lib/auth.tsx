@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import type { User } from '@aurelia/shared';
+import type { User } from '@srinivasa/shared';
 import { api, onTokensChange, tokenStore } from './api';
 
 interface AuthState {
@@ -58,7 +58,7 @@ export function useAuth() {
 export function RequireAuth({ children, role }: { children: ReactNode; role?: 'ADMIN' }) {
   const { user, loading } = useAuth();
   const loc = useLocation();
-  if (loading) return <div className="grid min-h-[50vh] place-items-center text-slate-aurelia">Loading…</div>;
+  if (loading) return <div className="grid min-h-[50vh] place-items-center text-slate-brand">Loading…</div>;
   if (!user) return <Navigate to={role === 'ADMIN' ? '/admin/login' : `/login?next=${encodeURIComponent(loc.pathname + loc.search)}`} replace />;
   if (role === 'ADMIN' && user.role !== 'ADMIN') return <Navigate to="/admin/login?denied=1" replace />;
   return <>{children}</>;

@@ -45,7 +45,7 @@ export function MapEmbed({ lat, lng, query, title, className = '' }: Props) {
       <a href={link} target="_blank" rel="noreferrer" className="btn-outline btn-sm relative bg-white">
         Open in Google Maps <Icon name="open_in_new" className="text-[16px]" />
       </a>
-      <p className="relative text-[11px] text-slate-aurelia">Interactive map appears once a Google Maps key is configured.</p>
+      <p className="relative text-[11px] text-slate-brand">Interactive map appears once a Google Maps key is configured.</p>
     </div>
   );
 }

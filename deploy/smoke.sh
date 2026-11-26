@@ -10,7 +10,7 @@ source "$ROOT/deploy/.deploy-target"
 OUT="$ROOT/deploy/SMOKE-RESULT.md"
 WEB="https://$WEB_DOMAIN"
 API="https://$API_DOMAIN"
-ADMIN_EMAIL="${SMOKE_ADMIN_EMAIL:-admin@aurelia.local}"
+ADMIN_EMAIL="${SMOKE_ADMIN_EMAIL:-admin@srinivasa.local}"
 pass=0; fail=0; lines=()
 
 check() { # name, expected, actual
@@ -27,7 +27,7 @@ check "HTTP redirects to HTTPS" 301 "$(curl -s -o /dev/null -w '%{http_code}' "h
 otp=$(curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d "{\"channel\":\"email\",\"target\":\"$ADMIN_EMAIL\"}" "$API/api/auth/otp/request")
 check "OTP request" 200 "$otp"
 sleep 2
-code=$(ssh -i "$SSH_KEY" "$HOST" "grep -h 'OTP:console' /home/deploy/aurelia/shared/logs/api.out.log | grep '$ADMIN_EMAIL' | tail -1" | grep -oE '[0-9]{6}' | tail -1)
+code=$(ssh -i "$SSH_KEY" "$HOST" "grep -h 'OTP:console' /home/deploy/srinivasa/shared/logs/api.out.log | grep '$ADMIN_EMAIL' | tail -1" | grep -oE '[0-9]{6}' | tail -1)
 verify=$(curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d "{\"channel\":\"email\",\"target\":\"$ADMIN_EMAIL\",\"code\":\"$code\"}" "$API/api/auth/otp/verify")
 check "OTP verify (login)" 200 "$verify"
 

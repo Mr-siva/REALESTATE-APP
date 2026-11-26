@@ -103,7 +103,7 @@ describe('users by date + exports', () => {
     const csv = await request(app).get(`/api/admin/users/logins/export.csv?date=${today}`).set(auth(admin.accessToken));
     expect(csv.status).toBe(200);
     expect(csv.headers['content-type']).toMatch(/text\/csv/);
-    expect(csv.headers['content-disposition']).toContain(`aurelia-logins-${today}.csv`);
+    expect(csv.headers['content-disposition']).toContain(`srinivasa-logins-${today}.csv`);
     expect(csv.text).toContain('Name,Phone,Email,City');
     expect(csv.text).toContain('Test Patron');
     const pdf = await request(app).get(`/api/admin/users/logins/export.pdf?date=${today}`).set(auth(admin.accessToken)).buffer(true).parse((res, cb) => {

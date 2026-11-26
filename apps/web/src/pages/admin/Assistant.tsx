@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useMutation } from '@tanstack/react-query';
-import type { AiChatResponse } from '@aurelia/shared';
+import type { AiChatResponse } from '@srinivasa/shared';
 import { api } from '../../lib/api';
 import { errorMessage, Icon } from '../../components/ui';
 import { PageHeader } from './AdminLayout';
@@ -75,7 +75,7 @@ export default function Assistant() {
     <>
       <PageHeader
         eyebrow="Intelligence"
-        title="Aurelia AI Executive Intelligence"
+        title="Srinivasa AI Executive Intelligence"
         actions={
           <button className="btn-outline btn-sm" onClick={() => setMsgs([])}>
             <Icon name="restart_alt" className="text-[18px]" /> Reset
@@ -87,7 +87,7 @@ export default function Assistant() {
       </PageHeader>
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <span className="label-caps text-slate-aurelia">Suggested:</span>
+        <span className="label-caps text-slate-brand">Suggested:</span>
         {STARTERS.map((s) => (
           <button key={s} onClick={() => ask(s)} className="rounded-full border border-hair bg-white px-3 py-1.5 text-xs text-navy shadow-card hover:border-gold">
             {s}
@@ -104,7 +104,7 @@ export default function Assistant() {
                   <Icon name="smart_toy" className="text-3xl" />
                 </span>
                 <p className="mt-4 font-display text-2xl text-navy">How can I help today?</p>
-                <p className="mt-1 text-sm text-slate-aurelia">Pick a suggestion above or type a question below.</p>
+                <p className="mt-1 text-sm text-slate-brand">Pick a suggestion above or type a question below.</p>
               </div>
             </div>
           )}
@@ -123,7 +123,7 @@ export default function Assistant() {
                 </span>
                 <div className={`max-w-[85%] flex-1 rounded-2xl rounded-tl-sm border p-4 text-sm ${msg.error ? 'border-red-200 bg-red-50 text-red-800' : 'border-hair bg-white'}`}>
                   <p className="text-[10px] font-semibold uppercase tracking-wider text-gold-deep">
-                    Aurelia Telemetry Engine {msg.data?.query && <span className="ml-1 rounded bg-surface-low px-1.5 py-0.5 font-mono normal-case text-navy">{msg.data.query}</span>}
+                    Srinivasa Telemetry Engine {msg.data?.query && <span className="ml-1 rounded bg-surface-low px-1.5 py-0.5 font-mono normal-case text-navy">{msg.data.query}</span>}
                   </p>
                   <p className="mt-1 text-navy">{msg.text}</p>
                   {msg.data && <ResultTable data={msg.data} />}
@@ -140,7 +140,7 @@ export default function Assistant() {
               </div>
             ),
           )}
-          {m.isPending && <p className="pl-11 text-sm text-slate-aurelia">Analysing…</p>}
+          {m.isPending && <p className="pl-11 text-sm text-slate-brand">Analysing…</p>}
           <div ref={end} />
         </div>
         <form
@@ -151,9 +151,9 @@ export default function Assistant() {
           }}
         >
           <label htmlFor="ai-input" className="sr-only">
-            Ask Aurelia Intelligence
+            Ask Srinivasa Intelligence
           </label>
-          <input id="ai-input" className="input" placeholder="Ask Aurelia Intelligence about logins, properties, visits…" value={input} onChange={(e) => setInput(e.target.value)} maxLength={500} />
+          <input id="ai-input" className="input" placeholder="Ask Srinivasa Intelligence about logins, properties, visits…" value={input} onChange={(e) => setInput(e.target.value)} maxLength={500} />
           <button className="btn-primary" disabled={m.isPending || !input.trim()}>
             Ask <Icon name="arrow_upward" className="text-[18px]" />
           </button>

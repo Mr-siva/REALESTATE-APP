@@ -49,10 +49,10 @@
     @apply px-3 py-2 text-xs;
   }
   .input {
-    @apply w-full rounded-lg border border-navy/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-slate-aurelia/70 focus:border-navy focus:outline-none focus:ring-2 focus:ring-gold/25;
+    @apply w-full rounded-lg border border-navy/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-slate-brand/70 focus:border-navy focus:outline-none focus:ring-2 focus:ring-gold/25;
   }
   .field-label {
-    @apply mb-1.5 block text-xs font-medium text-slate-aurelia;
+    @apply mb-1.5 block text-xs font-medium text-slate-brand;
   }
   .badge-gold {
     @apply inline-flex items-center gap-1 rounded border border-gold bg-gold/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-gold-text;
@@ -61,10 +61,10 @@
     @apply inline-flex items-center gap-1 rounded bg-navy px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white;
   }
   .rera-tag {
-    @apply inline-flex items-center gap-1 rounded border border-navy/15 bg-navy/[0.06] px-2 py-1 text-[11px] font-medium text-slate-aurelia;
+    @apply inline-flex items-center gap-1 rounded border border-navy/15 bg-navy/[0.06] px-2 py-1 text-[11px] font-medium text-slate-brand;
   }
   .admin-th {
-    @apply px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-aurelia;
+    @apply px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-brand;
   }
   .admin-td {
     @apply px-4 py-3 align-middle text-sm;

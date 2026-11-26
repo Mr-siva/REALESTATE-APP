@@ -6,7 +6,7 @@ const API = process.env.VITE_DEV_API_PROXY ?? 'http://localhost:4000';
 
 export default defineConfig({
   plugins: [react()],
-  resolve: { alias: { '@aurelia/shared': path.resolve(__dirname, '../../packages/shared/src/index.ts') } },
+  resolve: { alias: { '@srinivasa/shared': path.resolve(__dirname, '../../packages/shared/src/index.ts') } },
   server: {
     port: 5173,
     strictPort: true,

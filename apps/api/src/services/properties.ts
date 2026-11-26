@@ -1,5 +1,5 @@
 import type { Prisma, Property as DbProperty, PropertyImage } from '@prisma/client';
-import { propertyFilterSchema } from '@aurelia/shared';
+import { propertyFilterSchema } from '@srinivasa/shared';
 import type { z } from 'zod';
 
 type Filter = z.output<typeof propertyFilterSchema>;

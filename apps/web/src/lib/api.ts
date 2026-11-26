@@ -1,6 +1,6 @@
-import { createApiClient, type TokenStore } from '@aurelia/shared';
+import { createApiClient, type TokenStore } from '@srinivasa/shared';
 
-const KEY = 'aurelia.tokens';
+const KEY = 'srinivasa.tokens';
 
 function read(): { accessToken: string; refreshToken: string } | null {
   try {

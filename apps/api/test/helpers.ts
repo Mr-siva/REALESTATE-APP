@@ -42,7 +42,7 @@ export async function loginUser(opts: { whatsapp?: boolean } = {}) {
 }
 
 export async function loginAdmin() {
-  const email = `admin${++seq}@aurelia.test`;
+  const email = `admin${++seq}@srinivasa.test`;
   await prisma.user.create({ data: { name: 'Test Admin', email, role: 'ADMIN' } });
   return otpLogin('email', email, {});
 }

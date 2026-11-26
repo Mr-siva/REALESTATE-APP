@@ -1,4 +1,4 @@
-import { AI_QUERY_NAMES, type AiChatResponse, type AiQueryName, ENQUIRY_STAGE_LABEL, DEPARTMENT_LABEL } from '@aurelia/shared';
+import { AI_QUERY_NAMES, type AiChatResponse, type AiQueryName, ENQUIRY_STAGE_LABEL, DEPARTMENT_LABEL } from '@srinivasa/shared';
 import { prisma } from '../db';
 import { env } from '../env';
 import { addDays, formatIstTime, istDate, istDayRange } from '../lib/dates';

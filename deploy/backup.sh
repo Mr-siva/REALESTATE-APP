@@ -2,15 +2,15 @@
 # Nightly PostgreSQL backup with an off-server copy. Runs ON THE VPS as the deploy user.
 #
 # Install (as deploy user):
-#   cp deploy/backup.sh /home/deploy/aurelia/shared/backup.sh && chmod 700 /home/deploy/aurelia/shared/backup.sh
-#   crontab -e   →   30 2 * * * /home/deploy/aurelia/shared/backup.sh >> /home/deploy/aurelia/shared/logs/backup.log 2>&1
+#   cp deploy/backup.sh /home/deploy/srinivasa/shared/backup.sh && chmod 700 /home/deploy/srinivasa/shared/backup.sh
+#   crontab -e   →   30 2 * * * /home/deploy/srinivasa/shared/backup.sh >> /home/deploy/srinivasa/shared/logs/backup.log 2>&1
 #
-# Off-server copy: set BACKUP_REMOTE in /home/deploy/aurelia/shared/backup.env, e.g.
-#   BACKUP_REMOTE=backup@backup-host.example.com:/backups/aurelia   (scp, key-based)
-# or an rclone remote:  BACKUP_RCLONE=b2:aurelia-backups
+# Off-server copy: set BACKUP_REMOTE in /home/deploy/srinivasa/shared/backup.env, e.g.
+#   BACKUP_REMOTE=backup@backup-host.example.com:/backups/srinivasa   (scp, key-based)
+# or an rclone remote:  BACKUP_RCLONE=b2:srinivasa-backups
 set -euo pipefail
 
-BASE=/home/deploy/aurelia/shared
+BASE=/home/deploy/srinivasa/shared
 DIR="$BASE/backups"
 KEEP_DAYS="${KEEP_DAYS:-14}"
 mkdir -p "$DIR"
@@ -21,7 +21,7 @@ mkdir -p "$DIR"
 set -a; . "$BASE/api.env"; set +a
 
 STAMP="$(date -u +%Y%m%d-%H%M%S)"
-FILE="$DIR/aurelia-$STAMP.dump"
+FILE="$DIR/srinivasa-$STAMP.dump"
 
 # Custom format: compressed, restorable with pg_restore
 pg_dump --format=custom --no-owner --dbname="$DATABASE_URL" --file="$FILE"
@@ -45,4 +45,4 @@ fi
 find "$DIR" -type f -mtime +"$KEEP_DAYS" -delete
 
 # Restore (manual, deliberate):
-#   pg_restore --clean --if-exists --no-owner --dbname="$DATABASE_URL" aurelia-YYYYMMDD-HHMMSS.dump
+#   pg_restore --clean --if-exists --no-owner --dbname="$DATABASE_URL" srinivasa-YYYYMMDD-HHMMSS.dump

@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import type { User } from '@aurelia/shared';
+import type { User } from '@srinivasa/shared';
 import { api } from '../lib/api';
 import { Alert, errorMessage, Field, Icon } from './ui';
 
@@ -107,7 +107,7 @@ export function OtpLogin({ onSuccess, adminMode = false }: Props) {
               type="button"
               aria-selected={tab === t}
               onClick={() => switchTab(t)}
-              className={`rounded-lg py-2.5 text-sm font-medium transition ${tab === t ? 'bg-navy text-white shadow' : 'text-slate-aurelia hover:text-navy'}`}
+              className={`rounded-lg py-2.5 text-sm font-medium transition ${tab === t ? 'bg-navy text-white shadow' : 'text-slate-brand hover:text-navy'}`}
             >
               {label}
             </button>
@@ -118,7 +118,7 @@ export function OtpLogin({ onSuccess, adminMode = false }: Props) {
       {step === 'target' ? (
         <form onSubmit={sendCode} className="space-y-4">
           {tab === 'signup' && (
-            <p className="text-sm text-slate-aurelia">Create your client account with your mobile number. We&apos;ll verify it with a one-time code.</p>
+            <p className="text-sm text-slate-brand">Create your client account with your mobile number. We&apos;ll verify it with a one-time code.</p>
           )}
           {channel === 'phone' ? (
             <Field label="Mobile Number" htmlFor="otp-target">
@@ -150,7 +150,7 @@ export function OtpLogin({ onSuccess, adminMode = false }: Props) {
         </form>
       ) : (
         <form onSubmit={verify} className="space-y-4">
-          <p className="text-sm text-slate-aurelia">
+          <p className="text-sm text-slate-brand">
             Enter the 6-digit code sent to <span className="font-semibold text-navy">{channel === 'phone' ? `+91 ${target}` : target}</span>.{' '}
             <button type="button" className="font-semibold text-gold-deep underline" onClick={() => switchTab(tab)}>
               Change
@@ -206,7 +206,7 @@ export function OtpLogin({ onSuccess, adminMode = false }: Props) {
           <button className="btn-primary w-full" disabled={busy || code.length !== 6}>
             {busy ? 'Verifying…' : needsSignup ? 'Create Account' : 'Verify & Sign In'}
           </button>
-          <p className="text-center text-xs text-slate-aurelia">
+          <p className="text-center text-xs text-slate-brand">
             {left > 0 ? (
               <>Resend code in 0:{String(left).padStart(2, '0')}</>
             ) : (
@@ -215,8 +215,8 @@ export function OtpLogin({ onSuccess, adminMode = false }: Props) {
               </button>
             )}
           </p>
-          <p className="flex items-center justify-center gap-1 text-[11px] text-slate-aurelia">
-            <Icon name="shield" className="text-[14px]" /> Aurelia staff will never ask for your OTP.
+          <p className="flex items-center justify-center gap-1 text-[11px] text-slate-brand">
+            <Icon name="shield" className="text-[14px]" /> Srinivasa staff will never ask for your OTP.
           </p>
         </form>
       )}

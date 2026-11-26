@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { APPLICATION_STATUSES, DEPARTMENT_LABEL, JOB_DEPARTMENTS, type ApplicationStatus, type Job, type JobDepartment } from '@aurelia/shared';
+import { APPLICATION_STATUSES, DEPARTMENT_LABEL, JOB_DEPARTMENTS, type ApplicationStatus, type Job, type JobDepartment } from '@srinivasa/shared';
 import { api, downloadFile } from '../../lib/api';
 import { Alert, EmptyState, errorMessage, Field, Icon, Modal, Spinner } from '../../components/ui';
 import { PageHeader } from './AdminLayout';
@@ -110,7 +110,7 @@ function Applications({ jobId }: { jobId?: string }) {
           </span>
           <div className="min-w-[200px] flex-1">
             <p className="font-semibold text-navy">{a.fullName}</p>
-            <p className="text-xs text-slate-aurelia">
+            <p className="text-xs text-slate-brand">
               {a.job?.title} · {a.email} · {a.phone}
             </p>
             {a.coverNote && <p className="mt-1 line-clamp-2 text-xs text-ink-soft">{a.coverNote}</p>}
@@ -120,7 +120,7 @@ function Applications({ jobId }: { jobId?: string }) {
               </a>
             )}
           </div>
-          <span className="text-xs text-slate-aurelia">{new Date(a.createdAt).toLocaleDateString('en-IN')}</span>
+          <span className="text-xs text-slate-brand">{new Date(a.createdAt).toLocaleDateString('en-IN')}</span>
           <select aria-label={`Status for ${a.fullName}`} className="input w-36 py-1.5" value={a.status} onChange={(e) => status.mutate({ id: a.id, s: e.target.value as ApplicationStatus })}>
             {APPLICATION_STATUSES.map((s) => (
               <option key={s}>{s}</option>
@@ -179,14 +179,14 @@ export default function AdminCareers() {
                   <div className="flex items-start justify-between gap-3">
                     <button className="text-left" onClick={() => setSelected(j.id)}>
                       <p className="font-semibold text-navy">{j.title}</p>
-                      <p className="text-xs text-slate-aurelia">
+                      <p className="text-xs text-slate-brand">
                         {DEPARTMENT_LABEL[j.department]} · {j.location} · {j.experience}
                       </p>
                     </button>
-                    <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${j.open ? 'bg-emerald-100 text-emerald-800' : 'bg-navy/10 text-slate-aurelia'}`}>{j.open ? 'Open' : 'Closed'}</span>
+                    <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${j.open ? 'bg-emerald-100 text-emerald-800' : 'bg-navy/10 text-slate-brand'}`}>{j.open ? 'Open' : 'Closed'}</span>
                   </div>
                   <div className="mt-3 flex items-center justify-between border-t border-hair pt-3">
-                    <span className="text-xs text-slate-aurelia">{j.applicationCount ?? 0} applications</span>
+                    <span className="text-xs text-slate-brand">{j.applicationCount ?? 0} applications</span>
                     <div className="flex gap-1">
                       <button className="btn-ghost btn-sm" onClick={() => setEditing(j)}>
                         Edit

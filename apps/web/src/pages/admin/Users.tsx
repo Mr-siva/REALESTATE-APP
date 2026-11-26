@@ -29,7 +29,7 @@ function LoginsByDate() {
     setErr(null);
     setBusy(fmt);
     try {
-      await downloadFile(api.admin.users.exportUrl(date, fmt), `aurelia-logins-${date}.${fmt}`);
+      await downloadFile(api.admin.users.exportUrl(date, fmt), `srinivasa-logins-${date}.${fmt}`);
     } catch (e) {
       setErr(errorMessage(e));
     } finally {
@@ -52,7 +52,7 @@ function LoginsByDate() {
           <input type="date" value={date} max={istToday()} onChange={(e) => e.target.value && setDate(e.target.value)} className="bg-transparent focus:outline-none" />
         </label>
         {quick.map(([label, d]) => (
-          <button key={label} onClick={() => setDate(d)} className={`rounded-lg px-3 py-1.5 text-sm ${date === d ? 'bg-navy font-semibold text-white' : 'text-slate-aurelia hover:text-navy'}`}>
+          <button key={label} onClick={() => setDate(d)} className={`rounded-lg px-3 py-1.5 text-sm ${date === d ? 'bg-navy font-semibold text-white' : 'text-slate-brand hover:text-navy'}`}>
             {label}
           </button>
         ))}
@@ -98,7 +98,7 @@ function LoginsByDate() {
             <Alert>{err}</Alert>
           </div>
         )}
-        <div className="flex items-center gap-2 border-b border-hair bg-surface-low/60 px-4 py-2.5 text-xs text-slate-aurelia">
+        <div className="flex items-center gap-2 border-b border-hair bg-surface-low/60 px-4 py-2.5 text-xs text-slate-brand">
           <Icon name="schedule_send" className="text-[16px] text-gold-deep" />
           <b className="text-navy">Daily dispatch:</b> the PDF + CSV for each day are generated automatically at 9:00 PM IST and saved on the server.
         </div>
@@ -143,7 +143,7 @@ function LoginsByDate() {
                     <td className="admin-td">{time(r.loginAt)}</td>
                     <td className="admin-td text-xs">{r.method === 'PHONE_OTP' ? 'Mobile OTP' : 'Email OTP'}</td>
                     <td className="admin-td">
-                      <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${r.whatsappConsent ? 'bg-emerald-700 text-white' : 'bg-navy/5 text-slate-aurelia'}`}>
+                      <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${r.whatsappConsent ? 'bg-emerald-700 text-white' : 'bg-navy/5 text-slate-brand'}`}>
                         {r.whatsappConsent ? 'Yes' : 'No'}
                       </span>
                     </td>
@@ -225,7 +225,7 @@ export default function AdminUsers() {
             ['all', 'All Registered Users'],
           ] as const
         ).map(([t, l]) => (
-          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`rounded-lg px-4 py-2 text-sm ${tab === t ? 'bg-navy font-semibold text-white' : 'text-slate-aurelia'}`}>
+          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`rounded-lg px-4 py-2 text-sm ${tab === t ? 'bg-navy font-semibold text-white' : 'text-slate-brand'}`}>
             {l}
           </button>
         ))}

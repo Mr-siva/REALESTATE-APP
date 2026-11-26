@@ -46,7 +46,7 @@ rm -f "$BUILD/release/api/prisma/seed.ts"
 # Production dependencies only (shared package is bundled into dist by tsup)
 node -e "
 const p=require('./apps/api/package.json');
-const out={name:'aurelia-api',private:true,type:'module',dependencies:p.dependencies,scripts:{start:'node dist/server.js'}};
+const out={name:'srinivasa-api',private:true,type:'module',dependencies:p.dependencies,scripts:{start:'node dist/server.js'}};
 require('fs').writeFileSync(process.argv[1], JSON.stringify(out,null,2));
 " "$BUILD/release/api/package.json"
 cp -r apps/web/dist/. "$BUILD/release/web/"
@@ -54,13 +54,13 @@ cp deploy/ecosystem.config.cjs "$BUILD/release/"
 tar -C "$BUILD/release" -czf "$BUILD/release.tgz" .
 
 echo "==> Upload"
-scp -i "$SSH_KEY" "$BUILD/release.tgz" "$HOST:/home/deploy/aurelia/releases/$RELEASE.tgz"
+scp -i "$SSH_KEY" "$BUILD/release.tgz" "$HOST:/home/deploy/srinivasa/releases/$RELEASE.tgz"
 
 echo "==> Install, migrate, switch, reload"
 "${SSH[@]}" bash -s -- "$RELEASE" <<'REMOTE'
 set -euo pipefail
 RELEASE="$1"
-BASE=/home/deploy/aurelia
+BASE=/home/deploy/srinivasa
 DIR="$BASE/releases/$RELEASE"
 mkdir -p "$DIR"
 tar -xzf "$BASE/releases/$RELEASE.tgz" -C "$DIR"
@@ -71,7 +71,7 @@ npx --yes prisma@6 generate
 set -a; . "$BASE/shared/api.env"; set +a
 npx --yes prisma@6 migrate deploy
 ln -sfn "$DIR" "$BASE/current"
-rsync -a --delete "$DIR/web/" /var/www/aurelia-web/
+rsync -a --delete "$DIR/web/" /var/www/srinivasa-web/
 cd "$BASE/current"
 pm2 startOrReload ecosystem.config.cjs --update-env
 pm2 save

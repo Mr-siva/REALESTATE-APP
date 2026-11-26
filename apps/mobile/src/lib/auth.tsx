@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import type { User } from '@aurelia/shared';
+import type { User } from '@srinivasa/shared';
 import { api, loadTokens, onTokensChange, tokenStore } from './api';
 
 interface AuthState {

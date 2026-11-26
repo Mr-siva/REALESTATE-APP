@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { formatPriceRange, formatSqftRange, PROPERTY_STATUS_LABEL, PROPERTY_TYPE_LABEL, type Property } from '@aurelia/shared';
+import { formatPriceRange, formatSqftRange, PROPERTY_STATUS_LABEL, PROPERTY_TYPE_LABEL, type Property } from '@srinivasa/shared';
 import { api } from '../../lib/api';
 import { useShortlistToggle } from '../../lib/useShortlist';
 import { MapEmbed } from '../../components/MapEmbed';
@@ -117,7 +117,7 @@ export default function PropertyDetail() {
 
   return (
     <div className="container-page py-10">
-      <nav className="text-sm text-slate-aurelia" aria-label="Breadcrumb">
+      <nav className="text-sm text-slate-brand" aria-label="Breadcrumb">
         <Link to="/properties" className="hover:text-navy">
           Properties
         </Link>{' '}
@@ -146,7 +146,7 @@ export default function PropertyDetail() {
           <div className="mt-8 flex flex-wrap items-start justify-between gap-4">
             <div>
               <h1 className="text-4xl md:text-5xl">{p.title}</h1>
-              <p className="mt-2 flex items-center gap-1 text-slate-aurelia">
+              <p className="mt-2 flex items-center gap-1 text-slate-brand">
                 <Icon name="location_on" className="text-[18px]" /> {p.address}
               </p>
             </div>
@@ -156,7 +156,7 @@ export default function PropertyDetail() {
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3">
-            <Icon name="verified_user" fill className="text-emerald-aurelia" />
+            <Icon name="verified_user" fill className="text-emerald-brand" />
             <div className="text-sm">
               <p className="font-semibold text-emerald-900">MahaRERA Registered · {p.reraNumber}</p>
               <p className="text-emerald-800/80">Verify at maharera.maharashtra.gov.in before booking.</p>
@@ -167,7 +167,7 @@ export default function PropertyDetail() {
             {specs.map(([icon, k, v]) => (
               <div key={k} className="card p-4">
                 <Icon name={icon} className="text-gold-deep" />
-                <p className="mt-2 text-xs text-slate-aurelia">{k}</p>
+                <p className="mt-2 text-xs text-slate-brand">{k}</p>
                 <p className="font-semibold text-navy">{v}</p>
               </div>
             ))}
@@ -199,19 +199,19 @@ export default function PropertyDetail() {
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:h-fit">
           <div className="card p-6">
-            <p className="label-caps text-slate-aurelia">Price Range</p>
+            <p className="label-caps text-slate-brand">Price Range</p>
             <p className="mt-1 font-display text-3xl text-navy">{formatPriceRange(p.priceMinLakh, p.priceMaxLakh)}</p>
-            <p className="mt-1 text-xs text-slate-aurelia">All-inclusive estimates · stamp duty &amp; registration extra</p>
+            <p className="mt-1 text-xs text-slate-brand">All-inclusive estimates · stamp duty &amp; registration extra</p>
             <ReraTag number={p.reraNumber} className="mt-4" />
           </div>
           <div className="card p-6">
             <h2 className="text-xl">Book a Private Site Visit</h2>
-            <p className="mb-4 mt-1 text-sm text-slate-aurelia">Guided by a senior advisor, with optional chauffeur.</p>
+            <p className="mb-4 mt-1 text-sm text-slate-brand">Guided by a senior advisor, with optional chauffeur.</p>
             <VisitForm property={p} />
           </div>
           <div className="card p-6">
             <h2 className="text-xl">Send an Enquiry</h2>
-            <p className="mb-4 mt-1 text-sm text-slate-aurelia">Price sheets, floor plans and payment plans.</p>
+            <p className="mb-4 mt-1 text-sm text-slate-brand">Price sheets, floor plans and payment plans.</p>
             <EnquiryForm property={p} />
           </div>
         </aside>

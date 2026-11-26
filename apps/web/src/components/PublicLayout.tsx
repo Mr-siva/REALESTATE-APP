@@ -7,8 +7,8 @@ const WA = (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) || '';
 
 export const COMPANY = {
   phone: '+91 22 6900 4400',
-  email: 'advisory@aureliadevelopers.in',
-  address: 'Level 12, Aurelia House, G Block, Bandra Kurla Complex, Mumbai 400051',
+  email: 'advisory@srinivasaproperties.in',
+  address: 'Level 12, Srinivasa House, G Block, Bandra Kurla Complex, Mumbai 400051',
   hours: 'Mon – Sat, 10:00 AM – 7:00 PM',
   lat: 19.0662,
   lng: 72.8673,
@@ -27,17 +27,17 @@ function Header() {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const linkCls = ({ isActive }: { isActive: boolean }) =>
-    `text-sm transition ${isActive ? 'font-semibold text-navy' : 'text-slate-aurelia hover:text-navy'}`;
+    `text-sm transition ${isActive ? 'font-semibold text-navy' : 'text-slate-brand hover:text-navy'}`;
   return (
     <header className="sticky top-0 z-50 border-b border-hair bg-surface/85 backdrop-blur-xl">
       <div className="container-page flex h-20 items-center justify-between gap-6">
-        <Link to="/" aria-label="Aurelia Developers home">
+        <Link to="/" aria-label="Srinivasa Properties home">
           <Logo />
         </Link>
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
           {NAV.map((n) =>
             n.to.includes('#') ? (
-              <a key={n.to} href={n.to} className="text-sm text-slate-aurelia hover:text-navy">
+              <a key={n.to} href={n.to} className="text-sm text-slate-brand hover:text-navy">
                 {n.label}
               </a>
             ) : (
@@ -106,17 +106,17 @@ function Footer() {
       <div className="container-page grid gap-10 py-14 md:grid-cols-4">
         <div className="md:col-span-2">
           <Logo />
-          <p className="mt-4 max-w-sm text-sm text-slate-aurelia">
+          <p className="mt-4 max-w-sm text-sm text-slate-brand">
             Architectural permanence, institutional trust, and understated luxury across Mumbai&apos;s most coveted addresses.
           </p>
           <p className="rera-tag mt-4">
-            <Icon name="verified_user" className="text-[14px] text-emerald-aurelia" /> Every project is registered with MahaRERA ·
+            <Icon name="verified_user" className="text-[14px] text-emerald-brand" /> Every project is registered with MahaRERA ·
             maharera.maharashtra.gov.in
           </p>
         </div>
         <div>
           <p className="label-caps text-gold-deep">Quick Links</p>
-          <ul className="mt-4 space-y-2 text-sm text-slate-aurelia">
+          <ul className="mt-4 space-y-2 text-sm text-slate-brand">
             <li><Link to="/properties" className="hover:text-navy">Properties</Link></li>
             <li><Link to="/careers" className="hover:text-navy">Careers</Link></li>
             <li><Link to="/privacy" className="hover:text-navy">Privacy Policy</Link></li>
@@ -125,22 +125,22 @@ function Footer() {
         </div>
         <div>
           <p className="label-caps text-gold-deep">Head Office</p>
-          <address className="mt-4 space-y-2 text-sm not-italic text-slate-aurelia">
+          <address className="mt-4 space-y-2 text-sm not-italic text-slate-brand">
             <p>{COMPANY.address}</p>
             <p>{COMPANY.phone}</p>
             <p>{COMPANY.email}</p>
           </address>
         </div>
       </div>
-      <div className="border-t border-hair py-5 text-center text-xs text-slate-aurelia">
-        © {new Date().getFullYear()} Aurelia Developers. All rights reserved. Sample content for demonstration.
+      <div className="border-t border-hair py-5 text-center text-xs text-slate-brand">
+        © {new Date().getFullYear()} Srinivasa Properties. All rights reserved. Sample content for demonstration.
       </div>
     </footer>
   );
 }
 
 export function WhatsAppFab() {
-  const href = WA ? `https://wa.me/${WA}?text=${encodeURIComponent('Hello Aurelia Advisory, I would like to know more.')}` : '/#contact';
+  const href = WA ? `https://wa.me/${WA}?text=${encodeURIComponent('Hello Srinivasa Advisory, I would like to know more.')}` : '/#contact';
   return (
     <a
       href={href}

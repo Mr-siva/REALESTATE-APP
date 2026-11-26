@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { ApiError } from '@aurelia/shared';
+import { ApiError } from '@srinivasa/shared';
 import { colors, fonts, shadow } from '../lib/theme';
 
 export function errorMessage(e: unknown): string {

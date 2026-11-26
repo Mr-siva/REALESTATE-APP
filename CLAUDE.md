@@ -1,4 +1,4 @@
-# CLAUDE.md — Aurelia Developers Platform
+# CLAUDE.md — Srinivasa Properties Platform
 
 > Living project file. **Update this file every time the project changes** (structure, decisions, features, status) and add a line to the Changelog at the bottom.
 > Engineering brief / loop rules: [ai-assistant/prompts/promt.md](ai-assistant/prompts/promt.md). Task checklist + gate results: [PROGRESS.md](PROGRESS.md).
@@ -11,10 +11,12 @@ Phase: **All 10 phases of the brief complete locally** (API, DB, website, admin 
 
 ## Run it
 - `pnpm dev` → API http://localhost:4000, website http://localhost:5173 (Vite proxies `/api` and `/media` to the API)
-- Admin: http://localhost:5173/admin/login → `admin@aurelia.local` (email OTP; dev code shown on screen + API log)
+- Admin: http://localhost:5173/admin/login → `admin@srinivasa.local` (email OTP; dev code shown on screen + API log)
 - DB: local PostgreSQL 17 (`G:\PostgreSQL\17`), databases `realestate` (dev) and `realestate_test` (tests only). Credentials live only in `apps/api/.env` (gitignored).
 
 ## Brand & Design System ("Architectural Elegance")
+- **Brand name: Srinivasa Properties** (renamed from "Aurelia Developers" on 2026-11-27). The `STITCH-UI/` files still say "Aurelia" — they are a layout/style reference only; never copy that name back into the app.
+- Sample contact emails use `srinivasaproperties.in` as a placeholder domain — replace with the client's real domain/emails before launch.
 - Source of truth: `STITCH-UI/.../architectural_elegance/DESIGN.md` + the Stitch screens (`STITCH-UI/.../<screen>/screen.png`)
 - Colors: Navy `#0F2A44` / `#0A1C2E`; Gold `#C9A24D` / `#D4AF37`; Surfaces `#F7F9FF`, `#EDF4FF`, `#FFFFFF`; Trust green `#10B981`; WhatsApp `#25D366`
 - Type: Playfair Display (display headings), Outfit (secondary headings), Inter (UI/body); Material Symbols icons
@@ -36,7 +38,7 @@ apps/
     src/app/          _layout (Stack), (tabs)/ index|properties|shortlist|account, login, property/[id]
     src/lib/          api (SecureStore token store), auth, theme, useShortlist
     src/components/   ui, PropertyCard
-    metro.config.js   resolves @aurelia/shared from ../../packages/shared
+    metro.config.js   resolves @srinivasa/shared from ../../packages/shared
 packages/
   shared/     Zod schemas, TS types, API client, format helpers, Stitch image catalogue
 scripts/      smoke-ui.mjs, smoke-mobile.mjs (Playwright), e2e-clean.sh (clean-DB e2e on production builds)
@@ -65,8 +67,10 @@ ai-assistant/prompts/promt.md   Engineering brief
 - Booking a site visit also creates a `SITE_VISIT`-stage enquiry; confirming a visit sends WhatsApp only to opted-in users
 
 ## Gotchas
-- pnpm runs in hoisted/copy mode (`pnpm-workspace.yaml`: `nodeLinker: hoisted`, `packageImportMethod: copy`, `hoistWorkspacePackages: false`) — originally forced by the old FAT32 drive, kept on G: because everything is wired for it. `@aurelia/shared` is resolved via tsconfig `paths` + Vite/Vitest `alias` (web/api) and `metro.config.js` (mobile) — do not add it as a `workspace:*` dependency.
+- pnpm runs in hoisted/copy mode (`pnpm-workspace.yaml`: `nodeLinker: hoisted`, `packageImportMethod: copy`, `hoistWorkspacePackages: false`) — originally forced by the old FAT32 drive, kept on G: because everything is wired for it. `@srinivasa/shared` is resolved via tsconfig `paths` + Vite/Vitest `alias` (web/api) and `metro.config.js` (mobile) — do not add it as a `workspace:*` dependency.
 - Stop dev servers (`tsx watch`, vite) before `pnpm add`, or Windows file locks make the install fail.
+- Stopping a background shell on Windows can leave its `node` child (tsx/vite/expo) running and holding ports 4000/5173/8081. Before restarting, check `Get-NetTCPConnection -LocalPort 4000,5173,8081` and stop the leftover project node processes.
+- Brand colour tokens are brand-neutral: `text-slate-brand`, `text-emerald-brand` (tailwind `slate.brand`, `emerald.brand`).
 - Prisma refuses `migrate reset` from an AI agent — tests use `migrate deploy` + guarded TRUNCATE on `realestate_test`.
 - Newer Chrome returns a Promise from `scrollIntoView` — never return it from a `useEffect`.
 - Mobile: install with `npm --prefix apps/mobile install` (React 19.3 there vs React 18 in web). Never nest a Pressable inside another Pressable (nested `<button>` on web).
@@ -89,3 +93,4 @@ ai-assistant/prompts/promt.md   Engineering brief
 - 2026-11-26 — Phase 9 security pass: pnpm audit 10 → 0 (React Router 7, Zod 4, Vitest 4, overrides for Prisma transitive deps), hardened post-login redirects, production refuses weak JWT secrets, git history secrets scan clean. Mobile: 3 moderate advisories in Expo build tooling accepted (documented in PROGRESS.md).
 - 2026-11-26 — Phase 10: deploy/ (nginx.conf, PM2 ecosystem, staging-only deploy.sh, smoke.sh → SMOKE-RESULT.md, nightly backup.sh, server-setup.md); scripts/e2e-clean.sh full e2e on clean realestate_test with production builds: 21/21 browser checks passed. No .deploy-target → stopped at "deployment files ready". DONE file created.
 - 2026-11-26 — Moved the whole repo from E: (FAT32) to G:/my-projects/REALESTATE-APP (NTFS): robocopy without node_modules/build output, fresh pnpm + npm installs, all gates re-run on G: (typecheck, lint, 59 tests, builds, Android export, web + mobile Playwright smoke tests) — all green.
+- 2026-11-27 — Brand renamed "Aurelia Developers" → **"Srinivasa Properties"** everywhere except STITCH-UI: website, admin portal, mobile app (app name, Android/iOS id `in.srinivasaproperties.app`, scheme `srinivasa`), PDF/CSV report names, seed data (property titles/slugs, tiers), seed admin `admin@srinivasa.local`, shared package `@srinivasa/shared`, colour tokens `slate-brand`/`emerald-brand`, deploy names (`srinivasa-api`, `/home/deploy/srinivasa`, `/var/www/srinivasa-web`), docs and spec. Dev DB `realestate` updated in place with SQL (no re-seed, so user-entered data kept). Gates: typecheck, lint, 59 tests, mobile tsc/lint, web + mobile Playwright smoke — all green. Login token storage key changed, so existing browser sessions sign out once.

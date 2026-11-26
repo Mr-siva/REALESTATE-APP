@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Aurelia Developers",
-    "slug": "aurelia-developers",
+    "name": "Srinivasa Properties",
+    "slug": "srinivasa-properties",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "in.aureliadevelopers.app"
+      "bundleIdentifier": "in.srinivasaproperties.app"
     },
     "android": {
       "adaptiveIcon": {
@@ -18,7 +18,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "in.aureliadevelopers.app"
+      "package": "in.srinivasaproperties.app"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -28,7 +28,7 @@
       "expo-status-bar",
       "expo-secure-store"
     ],
-    "scheme": "aurelia",
+    "scheme": "srinivasa",
     "experiments": {
       "typedRoutes": true
     }

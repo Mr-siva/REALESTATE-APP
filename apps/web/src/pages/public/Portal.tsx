@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ENQUIRY_STAGE_LABEL } from '@aurelia/shared';
+import { ENQUIRY_STAGE_LABEL } from '@srinivasa/shared';
 import { api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { useShortlistToggle } from '../../lib/useShortlist';
@@ -46,7 +46,7 @@ export default function Portal() {
             </span>
             <div>
               <p className="font-display text-3xl text-navy">{v}</p>
-              <p className="text-xs text-slate-aurelia">{k}</p>
+              <p className="text-xs text-slate-brand">{k}</p>
             </div>
           </div>
         ))}
@@ -66,7 +66,7 @@ export default function Portal() {
               <div key={v.id} className="card flex items-center justify-between gap-4 p-5">
                 <div>
                   <p className="font-semibold text-navy">{v.property?.title}</p>
-                  <p className="text-sm text-slate-aurelia">
+                  <p className="text-sm text-slate-brand">
                     {new Date(`${v.date}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })} · {v.timeSlot}
                     {v.chauffeur && ' · Chauffeur'}
                   </p>
@@ -107,11 +107,11 @@ export default function Portal() {
               <div key={e.id} className="flex flex-wrap items-center justify-between gap-3 p-5">
                 <div>
                   <p className="font-semibold text-navy">{e.property?.title ?? 'General enquiry'}</p>
-                  <p className="text-sm text-slate-aurelia">{e.message}</p>
+                  <p className="text-sm text-slate-brand">{e.message}</p>
                 </div>
                 <div className="text-right">
                   <span className="badge-gold">{ENQUIRY_STAGE_LABEL[e.stage]}</span>
-                  <p className="mt-1 text-xs text-slate-aurelia">{new Date(e.createdAt).toLocaleDateString('en-IN')}</p>
+                  <p className="mt-1 text-xs text-slate-brand">{new Date(e.createdAt).toLocaleDateString('en-IN')}</p>
                 </div>
               </div>
             ))}

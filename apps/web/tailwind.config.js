@@ -7,9 +7,9 @@ export default {
         navy: { DEFAULT: '#0F2A44', deep: '#0A1C2E', ink: '#00152A', 50: '#EDF4FF', 100: '#E2EFFF', 200: '#D6E4F5' },
         gold: { DEFAULT: '#C9A24D', bright: '#D4AF37', deep: '#795905', text: '#A8802F', soft: '#FDD177', wash: '#FFF7E3' },
         surface: { DEFAULT: '#F7F9FF', low: '#EDF4FF', mid: '#E2EFFF', high: '#DBEAFB' },
-        slate: { aurelia: '#6C7A89' },
+        slate: { brand: '#6C7A89' },
         ink: { DEFAULT: '#0F1D29', soft: '#43474D' },
-        emerald: { aurelia: '#10B981' },
+        emerald: { brand: '#10B981' },
         whatsapp: '#25D366',
       },
       fontFamily: {

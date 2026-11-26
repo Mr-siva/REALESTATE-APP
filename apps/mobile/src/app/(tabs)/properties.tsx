@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
-import { PROPERTY_TYPES, PROPERTY_TYPE_LABEL, type PropertyFilter, type PropertyType } from '@aurelia/shared';
+import { PROPERTY_TYPES, PROPERTY_TYPE_LABEL, type PropertyFilter, type PropertyType } from '@srinivasa/shared';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { useShortlistToggle } from '@/lib/useShortlist';

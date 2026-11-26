@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import type { Property } from '@aurelia/shared';
+import type { Property } from '@srinivasa/shared';
 import { api } from './api';
 
 export function useShortlistToggle() {

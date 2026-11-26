@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { PROPERTY_STATUSES, PROPERTY_STATUS_LABEL, PROPERTY_TYPES, PROPERTY_TYPE_LABEL, type PropertyFilter } from '@aurelia/shared';
+import { PROPERTY_STATUSES, PROPERTY_STATUS_LABEL, PROPERTY_TYPES, PROPERTY_TYPE_LABEL, type PropertyFilter } from '@srinivasa/shared';
 import { api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { useShortlistToggle } from '../../lib/useShortlist';
@@ -44,7 +44,7 @@ export default function Properties() {
         <div>
           <p className="label-caps text-gold-deep">Portfolio</p>
           <h1 className="mt-2 text-4xl md:text-5xl">Properties &amp; Developments</h1>
-          <p className="mt-2 text-slate-aurelia">
+          <p className="mt-2 text-slate-brand">
             {list.data ? `${list.data.total} MahaRERA-registered ${list.data.total === 1 ? 'property' : 'properties'}` : 'Loading portfolio…'}
             {!user && ' · Log in to see full specifications, maps and to book private visits.'}
           </p>

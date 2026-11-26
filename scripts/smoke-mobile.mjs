@@ -39,7 +39,7 @@ try {
   await page.goto(BASE + '/properties', { waitUntil: 'networkidle' });
   await page.getByText(/MahaRERA-registered/).waitFor();
   await page.getByText('Login to view full details').filter({ visible: true }).first().click();
-  await page.getByText('Welcome to Aurelia').waitFor();
+  await page.getByText('Welcome to Srinivasa').waitFor();
   const phone = '8' + String(Math.floor(Math.random() * 1e9)).padStart(9, '0');
   await page.getByLabel('Mobile Number (+91)').fill(phone);
   await page.getByRole('button', { name: 'Send OTP' }).click();

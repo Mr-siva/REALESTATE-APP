@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { formatPriceRange, formatSqftRange, PROPERTY_STATUS_LABEL, PROPERTY_TYPE_LABEL, type Property, type PublicProperty } from '@aurelia/shared';
+import { formatPriceRange, formatSqftRange, PROPERTY_STATUS_LABEL, PROPERTY_TYPE_LABEL, type Property, type PublicProperty } from '@srinivasa/shared';
 import { Icon, ReraTag } from './ui';
 
 interface Props {
@@ -21,7 +21,7 @@ export function PropertyCard({ property: p, locked = false, onToggleShortlist }:
         {p.coverImage ? (
           <img src={p.coverImage} alt={p.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
         ) : (
-          <div className="grid h-full place-items-center text-slate-aurelia">
+          <div className="grid h-full place-items-center text-slate-brand">
             <Icon name="photo" className="text-4xl" />
           </div>
         )}
@@ -43,18 +43,18 @@ export function PropertyCard({ property: p, locked = false, onToggleShortlist }:
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div>
           <h3 className="text-xl leading-tight">{p.title}</h3>
-          <p className="mt-1 flex items-center gap-1 text-sm text-slate-aurelia">
+          <p className="mt-1 flex items-center gap-1 text-sm text-slate-brand">
             <Icon name="location_on" className="text-[16px]" />
             {p.location}, Mumbai{p.location === 'Alibaug' ? ' Region' : ''}
           </p>
         </div>
         <div className="grid grid-cols-2 divide-x divide-navy/10 rounded-lg bg-surface-low px-3 py-2.5 text-sm">
           <div>
-            <p className="text-[11px] text-slate-aurelia">Price Range</p>
+            <p className="text-[11px] text-slate-brand">Price Range</p>
             <p className="font-semibold text-navy">{formatPriceRange(p.priceMinLakh, p.priceMaxLakh)}</p>
           </div>
           <div className="pl-3">
-            <p className="text-[11px] text-slate-aurelia">{full && full.bhk > 0 ? `${full.bhk} BHK · Area` : 'Carpet Area'}</p>
+            <p className="text-[11px] text-slate-brand">{full && full.bhk > 0 ? `${full.bhk} BHK · Area` : 'Carpet Area'}</p>
             <p className="font-semibold text-navy">{formatSqftRange(p.sizeMinSqft, p.sizeMaxSqft)}</p>
           </div>
         </div>

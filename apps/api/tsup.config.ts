@@ -9,5 +9,5 @@ export default defineConfig({
   clean: true,
   sourcemap: true,
   // Bundle the shared workspace source; keep real npm packages external.
-  noExternal: ['@aurelia/shared'],
+  noExternal: ['@srinivasa/shared'],
 });

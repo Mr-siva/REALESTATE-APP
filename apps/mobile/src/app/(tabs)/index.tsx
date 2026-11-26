@@ -3,7 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
-import { IMAGES } from '@aurelia/shared';
+import { IMAGES } from '@srinivasa/shared';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { colors } from '@/lib/theme';
@@ -34,8 +34,8 @@ export default function Home() {
               <Ionicons name="business" size={18} color={colors.navy} />
             </View>
             <View>
-              <Text style={st.brand}>Aurelia</Text>
-              <Text style={st.brandSub}>DEVELOPERS</Text>
+              <Text style={st.brand}>Srinivasa</Text>
+              <Text style={st.brandSub}>PROPERTIES</Text>
             </View>
           </View>
           <Text style={st.heroTitle}>Find Your Dream Property in Mumbai</Text>
@@ -81,7 +81,7 @@ export default function Home() {
         </Pressable>
       </View>
 
-      <Pressable style={st.wa} onPress={() => Linking.openURL('https://wa.me/?text=Hello%20Aurelia%20Advisory')} accessibilityRole="link">
+      <Pressable style={st.wa} onPress={() => Linking.openURL('https://wa.me/?text=Hello%20Srinivasa%20Advisory')} accessibilityRole="link">
         <Ionicons name="logo-whatsapp" size={22} color={colors.white} />
         <Text style={{ color: colors.white, fontWeight: '700' }}>Inquire with Advisory</Text>
       </Pressable>

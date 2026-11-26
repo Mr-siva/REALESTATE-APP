@@ -1,4 +1,4 @@
-# Aurelia Developers — Real Estate Platform
+# Srinivasa Properties — Real Estate Platform
 
 Public website, customer portal, admin portal, careers portal and (in progress) Android app for a Mumbai luxury real estate developer.
 
@@ -25,7 +25,7 @@ pnpm dev                                      # API on :4000, website on :5173
 ```
 
 - Website: http://localhost:5173
-- Admin portal: http://localhost:5173/admin/login, sign in with `admin@aurelia.local`
+- Admin portal: http://localhost:5173/admin/login, sign in with `admin@srinivasa.local`
 - OTP codes: with `OTP_PROVIDER=console` the code is printed in the API log and, in development only, shown on the login screen.
 
 ### Mobile app (Android)
@@ -104,8 +104,8 @@ Android app release: `cd apps/mobile && npx eas-cli@latest build --platform andr
 - Real SMS / email OTP provider account (and DLT registration for SMS in India)
 - Meta Business verification + WhatsApp Cloud API credentials
 - Google Maps API key (web embed; for an in-app native map on Android also a Maps SDK for Android key + EAS development build)
-- Final Android package name (currently `in.aureliadevelopers.app`), app icon and splash artwork
+- Final Android package name (currently `in.srinivasaproperties.app`), app icon and splash artwork
 - Google Play developer account (in the client's name)
 - Domain and DNS (in the client's name)
 - Final privacy policy text from the client's legal team
-- Replace the sample company contact details, testimonials and Stitch photography with real client content
+- Replace the sample company contact details (placeholder emails use `srinivasaproperties.in` — confirm the real domain), testimonials and Stitch photography with real client content

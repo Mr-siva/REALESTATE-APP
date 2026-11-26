@@ -13,7 +13,7 @@ describe('format helpers', () => {
   });
 
   it('slugifies titles', () => {
-    expect(slugify('  The Aurelia Sky Residences! ')).toBe('the-aurelia-sky-residences');
+    expect(slugify('  The Srinivasa Sky Residences! ')).toBe('the-srinivasa-sky-residences');
   });
 });
 

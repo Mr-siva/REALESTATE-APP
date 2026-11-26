@@ -13,7 +13,7 @@ config.watchFolders = [...(config.watchFolders ?? []), sharedDir];
 
 const defaultResolve = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, moduleName, platform) => {
-  if (moduleName === '@aurelia/shared') return { type: 'sourceFile', filePath: sharedEntry };
+  if (moduleName === '@srinivasa/shared') return { type: 'sourceFile', filePath: sharedEntry };
   // Bare imports from the shared source (e.g. "zod") resolve from this app's node_modules.
   if (context.originModulePath.startsWith(sharedDir) && !moduleName.startsWith('.')) {
     const fromApp = { ...context, originModulePath: path.join(projectRoot, 'package.json') };

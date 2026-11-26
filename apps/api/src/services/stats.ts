@@ -1,4 +1,4 @@
-import type { AdminStats } from '@aurelia/shared';
+import type { AdminStats } from '@srinivasa/shared';
 import { prisma } from '../db';
 import { addDays, istDate, istDayRange } from '../lib/dates';
 

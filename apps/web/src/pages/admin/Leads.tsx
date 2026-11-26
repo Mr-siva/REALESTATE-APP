@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ENQUIRY_STAGES, ENQUIRY_STAGE_LABEL, VISIT_STATUSES, type Enquiry, type EnquiryStage, type VisitStatus } from '@aurelia/shared';
+import { ENQUIRY_STAGES, ENQUIRY_STAGE_LABEL, VISIT_STATUSES, type Enquiry, type EnquiryStage, type VisitStatus } from '@srinivasa/shared';
 import { api } from '../../lib/api';
 import { Alert, EmptyState, errorMessage, Field, Icon, Modal, Spinner } from '../../components/ui';
 import { PageHeader } from './AdminLayout';
@@ -14,7 +14,7 @@ const STAGE_COLOR: Record<EnquiryStage, string> = {
 };
 
 function scoreColor(n: number) {
-  return n >= 80 ? 'bg-emerald-100 text-emerald-800' : n >= 60 ? 'bg-gold/15 text-gold-deep' : 'bg-navy/5 text-slate-aurelia';
+  return n >= 80 ? 'bg-emerald-100 text-emerald-800' : n >= 60 ? 'bg-gold/15 text-gold-deep' : 'bg-navy/5 text-slate-brand';
 }
 
 function EnquiryDrawer({ e, onClose }: { e: Enquiry; onClose: () => void }) {
@@ -33,17 +33,17 @@ function EnquiryDrawer({ e, onClose }: { e: Enquiry; onClose: () => void }) {
       <div className="flex items-center justify-between rounded-xl bg-surface-low p-4">
         <div>
           <p className="font-semibold text-navy">{e.name}</p>
-          <p className="text-sm text-slate-aurelia">
+          <p className="text-sm text-slate-brand">
             {e.phone ? `+91 ${e.phone}` : ''} {e.email ? `· ${e.email}` : ''}
           </p>
         </div>
         <span className={`rounded-full px-3 py-1 text-sm font-bold ${scoreColor(e.intentScore)}`}>{e.intentScore}/100</span>
       </div>
       <p className="text-sm">
-        <span className="text-slate-aurelia">Property:</span> <b className="text-navy">{e.property?.title ?? 'General enquiry'}</b>
+        <span className="text-slate-brand">Property:</span> <b className="text-navy">{e.property?.title ?? 'General enquiry'}</b>
       </p>
       <p className="rounded-lg border border-hair p-3 text-sm text-ink-soft">{e.message}</p>
-      <p className="text-xs text-slate-aurelia">
+      <p className="text-xs text-slate-brand">
         Source: {e.source.replace(/_/g, ' ')} · Received {new Date(e.createdAt).toLocaleString('en-IN')}
       </p>
       <div className="grid gap-3 md:grid-cols-2">
@@ -105,7 +105,7 @@ function Kanban() {
                         <p className="font-semibold text-navy">{e.name}</p>
                         <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${scoreColor(e.intentScore)}`}>{e.intentScore}</span>
                       </div>
-                      <p className="mt-0.5 truncate text-xs text-slate-aurelia">{e.property?.title ?? 'General enquiry'}</p>
+                      <p className="mt-0.5 truncate text-xs text-slate-brand">{e.property?.title ?? 'General enquiry'}</p>
                       <p className="mt-2 line-clamp-2 text-xs text-ink-soft">{e.message}</p>
                       {e.assignedTo && (
                         <p className="mt-2 flex items-center gap-1 text-[11px] text-gold-deep">
@@ -117,14 +117,14 @@ function Kanban() {
                       <button className="btn-ghost btn-sm px-2" disabled={si === 0 || move.isPending} onClick={() => move.mutate({ id: e.id, stage: ENQUIRY_STAGES[si - 1] })} aria-label="Move to previous stage">
                         <Icon name="chevron_left" className="text-[18px]" />
                       </button>
-                      <span className="self-center text-[10px] text-slate-aurelia">{new Date(e.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
+                      <span className="self-center text-[10px] text-slate-brand">{new Date(e.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
                       <button className="btn-ghost btn-sm px-2" disabled={si === ENQUIRY_STAGES.length - 1 || move.isPending} onClick={() => move.mutate({ id: e.id, stage: ENQUIRY_STAGES[si + 1] })} aria-label="Move to next stage">
                         <Icon name="chevron_right" className="text-[18px]" />
                       </button>
                     </div>
                   </article>
                 ))}
-                {items.length === 0 && <p className="px-1 py-6 text-center text-xs text-slate-aurelia">No enquiries</p>}
+                {items.length === 0 && <p className="px-1 py-6 text-center text-xs text-slate-brand">No enquiries</p>}
               </div>
             </section>
           );
@@ -173,7 +173,7 @@ function Visits() {
               <td className="admin-td">{v.timeSlot}</td>
               <td className="admin-td">
                 {v.user?.name}
-                <p className="text-xs text-slate-aurelia">{v.user?.phone ? `+91 ${v.user.phone}` : v.user?.email}</p>
+                <p className="text-xs text-slate-brand">{v.user?.phone ? `+91 ${v.user.phone}` : v.user?.email}</p>
               </td>
               <td className="admin-td">{v.property?.title}</td>
               <td className="admin-td">{v.chauffeur ? <Icon name="directions_car" className="text-gold-deep" /> : '—'}</td>
@@ -209,7 +209,7 @@ export default function AdminLeads() {
             ['visits', 'Site Visits'],
           ] as const
         ).map(([t, l]) => (
-          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`rounded-lg px-4 py-2 text-sm ${tab === t ? 'bg-navy font-semibold text-white' : 'text-slate-aurelia'}`}>
+          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`rounded-lg px-4 py-2 text-sm ${tab === t ? 'bg-navy font-semibold text-white' : 'text-slate-brand'}`}>
             {l}
           </button>
         ))}

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ApiError } from '@aurelia/shared';
+import { ApiError } from '@srinivasa/shared';
 
 export function Icon({ name, className = '', fill = false }: { name: string; className?: string; fill?: boolean }) {
   return (
@@ -17,8 +17,8 @@ export function Logo({ dark = false, compact = false }: { dark?: boolean; compac
       </span>
       {!compact && (
         <span className="leading-none">
-          <span className={`block font-display text-xl ${dark ? 'text-white' : 'text-navy'}`}>Aurelia</span>
-          <span className={`block text-[10px] font-semibold tracking-[0.2em] ${dark ? 'text-gold' : 'text-gold-deep'}`}>DEVELOPERS</span>
+          <span className={`block font-display text-xl ${dark ? 'text-white' : 'text-navy'}`}>Srinivasa</span>
+          <span className={`block text-[10px] font-semibold tracking-[0.2em] ${dark ? 'text-gold' : 'text-gold-deep'}`}>PROPERTIES</span>
         </span>
       )}
     </span>
@@ -28,7 +28,7 @@ export function Logo({ dark = false, compact = false }: { dark?: boolean; compac
 export function ReraTag({ number, className = '' }: { number: string; className?: string }) {
   return (
     <span className={`rera-tag ${className}`} title="MahaRERA registration number">
-      <Icon name="verified_user" className="text-[14px] text-emerald-aurelia" />
+      <Icon name="verified_user" className="text-[14px] text-emerald-brand" />
       MahaRERA: {number}
     </span>
   );
@@ -36,7 +36,7 @@ export function ReraTag({ number, className = '' }: { number: string; className?
 
 export function Spinner({ label = 'Loading…' }: { label?: string }) {
   return (
-    <div role="status" className="flex items-center justify-center gap-2 py-12 text-sm text-slate-aurelia">
+    <div role="status" className="flex items-center justify-center gap-2 py-12 text-sm text-slate-brand">
       <span className="h-4 w-4 animate-spin rounded-full border-2 border-gold border-t-transparent" />
       {label}
     </div>
@@ -48,7 +48,7 @@ export function EmptyState({ icon = 'inbox', title, children }: { icon?: string;
     <div className="flex flex-col items-center gap-2 py-14 text-center">
       <Icon name={icon} className="text-4xl text-gold" />
       <p className="font-display text-xl text-navy">{title}</p>
-      {children && <div className="max-w-md text-sm text-slate-aurelia">{children}</div>}
+      {children && <div className="max-w-md text-sm text-slate-brand">{children}</div>}
     </div>
   );
 }
@@ -82,7 +82,7 @@ export function Field({ label, htmlFor, children, hint }: { label: string; htmlF
         {label}
       </label>
       {children}
-      {hint && <p className="mt-1 text-xs text-slate-aurelia">{hint}</p>}
+      {hint && <p className="mt-1 text-xs text-slate-brand">{hint}</p>}
     </div>
   );
 }
@@ -92,7 +92,7 @@ export function SectionHeading({ eyebrow, title, children, center = false }: { e
     <div className={center ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
       <p className="label-caps text-gold-deep">{eyebrow}</p>
       <h2 className="mt-2 text-3xl md:text-4xl">{title}</h2>
-      {children && <p className="mt-3 text-slate-aurelia">{children}</p>}
+      {children && <p className="mt-3 text-slate-brand">{children}</p>}
     </div>
   );
 }

@@ -90,7 +90,7 @@ export default function AdminLayout() {
           <button className="btn-ghost btn-sm lg:hidden" aria-label="Open navigation" onClick={() => setOpen(true)}>
             <Icon name="menu" />
           </button>
-          <span className="flex items-center gap-2 text-xs text-slate-aurelia">
+          <span className="flex items-center gap-2 text-xs text-slate-brand">
             <span className="h-2 w-2 rounded-full bg-emerald-500" /> Live · Mumbai HQ ·{' '}
             {new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })}
           </span>
@@ -114,7 +114,7 @@ export function PageHeader({ eyebrow, title, children, actions }: { eyebrow: str
       <div>
         <p className="label-caps text-gold-deep">{eyebrow}</p>
         <h1 className="mt-1 text-3xl md:text-4xl">{title}</h1>
-        {children && <p className="mt-2 max-w-2xl text-sm text-slate-aurelia">{children}</p>}
+        {children && <p className="mt-2 max-w-2xl text-sm text-slate-brand">{children}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>

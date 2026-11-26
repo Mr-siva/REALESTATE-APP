@@ -14,7 +14,7 @@ import {
   slugify,
   usersByDateQuerySchema,
   visitStatusUpdateSchema,
-} from '@aurelia/shared';
+} from '@srinivasa/shared';
 import { prisma } from '../db';
 import { env } from '../env';
 import { ah, badRequest, notFound, parse } from '../lib/http';
@@ -181,7 +181,7 @@ adminRouter.get(
     const { date } = parse(usersByDateQuerySchema, req.query);
     const csv = loginsCsv(await loginsByDate(date));
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', `attachment; filename="aurelia-logins-${date}.csv"`);
+    res.setHeader('Content-Disposition', `attachment; filename="srinivasa-logins-${date}.csv"`);
     res.send(csv);
   }),
 );
@@ -192,7 +192,7 @@ adminRouter.get(
     const { date } = parse(usersByDateQuerySchema, req.query);
     const pdf = await loginsPdf(date, await loginsByDate(date));
     res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Disposition', `attachment; filename="aurelia-logins-${date}.pdf"`);
+    res.setHeader('Content-Disposition', `attachment; filename="srinivasa-logins-${date}.pdf"`);
     res.send(pdf);
   }),
 );

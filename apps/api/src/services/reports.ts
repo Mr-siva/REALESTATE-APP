@@ -1,5 +1,5 @@
 import PDFDocument from 'pdfkit';
-import type { LoginRow } from '@aurelia/shared';
+import type { LoginRow } from '@srinivasa/shared';
 import { prisma } from '../db';
 import { formatIstTime, istDayRange } from '../lib/dates';
 
@@ -54,7 +54,7 @@ export function loginsPdf(date: string, rows: LoginRow[]): Promise<Buffer> {
     const navy = '#0F2A44';
     const gold = '#C9A24D';
     doc.rect(0, 0, doc.page.width, 70).fill(navy);
-    doc.fillColor('#FFFFFF').font('Helvetica-Bold').fontSize(18).text('AURELIA DEVELOPERS', 36, 22);
+    doc.fillColor('#FFFFFF').font('Helvetica-Bold').fontSize(18).text('SRINIVASA PROPERTIES', 36, 22);
     doc.fillColor(gold).font('Helvetica').fontSize(10).text(`Daily Patron Login Report  ·  ${date} (IST)`, 36, 46);
     doc.fillColor(navy).fontSize(11).text(`Total patrons logged in: ${rows.length}`, 36, 86);
 

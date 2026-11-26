@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Property, PublicProperty } from '@aurelia/shared';
+import type { Property, PublicProperty } from '@srinivasa/shared';
 import { PropertyCard } from '../components/PropertyCard';
 import { MapEmbed } from '../components/MapEmbed';
 
@@ -12,8 +12,8 @@ import { OtpLogin } from '../components/OtpLogin';
 
 const pub: PublicProperty = {
   id: 'p1',
-  slug: 'aurelia-seaface',
-  title: 'Aurelia Seaface',
+  slug: 'srinivasa-seaface',
+  title: 'Srinivasa Seaface',
   type: 'APARTMENT',
   status: 'READY_TO_MOVE',
   location: 'Worli',
@@ -29,11 +29,11 @@ const pub: PublicProperty = {
 describe('PropertyCard', () => {
   it('shows limited info, the RERA number and a login prompt to anonymous visitors', () => {
     render(<PropertyCard property={pub} locked />, { wrapper: MemoryRouter });
-    expect(screen.getByRole('heading', { name: 'Aurelia Seaface' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Srinivasa Seaface' })).toBeInTheDocument();
     expect(screen.getByText('₹12.5 Cr – ₹18 Cr')).toBeInTheDocument();
     expect(screen.getByText(/MahaRERA: P51800045210/)).toBeInTheDocument();
     const cta = screen.getByRole('link', { name: /login to view full details/i });
-    expect(cta).toHaveAttribute('href', '/login?next=%2Fproperties%2Faurelia-seaface');
+    expect(cta).toHaveAttribute('href', '/login?next=%2Fproperties%2Fsrinivasa-seaface');
   });
 
   it('shows BHK, the dossier link and a shortlist toggle to logged-in users', async () => {
@@ -41,7 +41,7 @@ describe('PropertyCard', () => {
     const onToggle = vi.fn();
     render(<PropertyCard property={full} onToggleShortlist={onToggle} />, { wrapper: MemoryRouter });
     expect(screen.getByText(/4 BHK/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /view dossier/i })).toHaveAttribute('href', '/properties/aurelia-seaface');
+    expect(screen.getByRole('link', { name: /view dossier/i })).toHaveAttribute('href', '/properties/srinivasa-seaface');
     await userEvent.click(screen.getByRole('button', { name: /add to shortlist/i }));
     expect(onToggle).toHaveBeenCalledWith(full);
   });

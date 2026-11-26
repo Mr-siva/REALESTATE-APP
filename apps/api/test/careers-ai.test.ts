@@ -1,6 +1,6 @@
 import request from 'supertest';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { AI_QUERY_NAMES } from '@aurelia/shared';
+import { AI_QUERY_NAMES } from '@srinivasa/shared';
 import { app, auth, loginAdmin, loginUser, prisma, resetDb } from './helpers';
 import { answer, MockLlmProvider, type LlmProvider } from '../src/services/ai';
 

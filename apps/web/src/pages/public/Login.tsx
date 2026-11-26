@@ -1,5 +1,5 @@
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
-import { IMAGES } from '@aurelia/shared';
+import { IMAGES } from '@srinivasa/shared';
 import { useAuth } from '../../lib/auth';
 import { OtpLogin } from '../../components/OtpLogin';
 import { Icon, Logo } from '../../components/ui';
@@ -51,7 +51,7 @@ export default function Login() {
       <div className="card mx-auto w-full max-w-md p-8 md:p-10">
         <p className="label-caps text-gold-deep">Client Advisory Access</p>
         <h2 className="mt-2 text-4xl">Welcome Back</h2>
-        <p className="mb-8 mt-2 text-sm text-slate-aurelia">Sign in to view full property dossiers, your shortlist and private tour schedule.</p>
+        <p className="mb-8 mt-2 text-sm text-slate-brand">Sign in to view full property dossiers, your shortlist and private tour schedule.</p>
         <OtpLogin
           onSuccess={(u) => {
             setUser(u);

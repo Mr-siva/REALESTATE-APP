@@ -1,7 +1,7 @@
 import * as SecureStore from 'expo-secure-store';
-import { createApiClient, type TokenStore } from '@aurelia/shared';
+import { createApiClient, type TokenStore } from '@srinivasa/shared';
 
-const KEY = 'aurelia.tokens';
+const KEY = 'srinivasa.tokens';
 export const API_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://10.0.2.2:4000';
 
 type Tokens = { accessToken: string; refreshToken: string } | null;

@@ -100,7 +100,7 @@ try {
 
   // ---- Admin
   await page.goto(BASE + '/admin/login', { waitUntil: 'networkidle' });
-  await otpLogin(() => page.fill('#otp-target', 'admin@aurelia.local'));
+  await otpLogin(() => page.fill('#otp-target', 'admin@srinivasa.local'));
   await page.waitForURL(/\/admin$/);
   await visit('/admin', 'admin-dashboard', () => page.getByText('Daily Patron Logins').waitFor());
   await visit('/admin/properties', 'admin-properties', () => page.getByRole('table').waitFor());

@@ -11,7 +11,7 @@ import {
   type PropertyInput,
   type PropertyStatus,
   type PropertyType,
-} from '@aurelia/shared';
+} from '@srinivasa/shared';
 import { api } from '../../lib/api';
 import { Alert, EmptyState, errorMessage, Field, Icon, Modal, Spinner } from '../../components/ui';
 import { PageHeader } from './AdminLayout';
@@ -330,13 +330,13 @@ export default function AdminProperties() {
                       {p.coverImage ? <img src={p.coverImage} alt="" className="h-12 w-16 rounded-md object-cover" /> : <div className="h-12 w-16 rounded-md bg-surface-mid" />}
                       <div>
                         <p className="font-semibold text-navy">{p.title}</p>
-                        <p className="text-xs text-slate-aurelia">{p.location}</p>
+                        <p className="text-xs text-slate-brand">{p.location}</p>
                       </div>
                     </div>
                   </td>
                   <td className="admin-td">
                     <p>{PROPERTY_TYPE_LABEL[p.type]}</p>
-                    <p className="text-xs text-slate-aurelia">{PROPERTY_STATUS_LABEL[p.status]}</p>
+                    <p className="text-xs text-slate-brand">{PROPERTY_STATUS_LABEL[p.status]}</p>
                   </td>
                   <td className="admin-td whitespace-nowrap font-semibold text-navy">{formatPriceRange(p.priceMinLakh, p.priceMaxLakh)}</td>
                   <td className="admin-td whitespace-nowrap">{formatSqftRange(p.sizeMinSqft, p.sizeMaxSqft)}</td>

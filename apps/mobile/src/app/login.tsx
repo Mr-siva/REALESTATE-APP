@@ -65,7 +65,7 @@ export default function Login() {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView contentContainerStyle={{ padding: 20, gap: 16 }} keyboardShouldPersistTaps="handled">
-        <Heading eyebrow="Client Advisory Access" title="Welcome to Aurelia" />
+        <Heading eyebrow="Client Advisory Access" title="Welcome to Srinivasa" />
         <Text style={{ color: colors.slate }}>Sign in or create your account with a one-time code.</Text>
 
         {step === 'target' ? (
@@ -126,7 +126,7 @@ export default function Login() {
             <Button title="Use a different number / email" variant="ghost" onPress={() => setStep('target')} />
           </>
         )}
-        <Text style={{ color: colors.slate, fontSize: 12, textAlign: 'center' }}>Aurelia staff will never ask for your OTP.</Text>
+        <Text style={{ color: colors.slate, fontSize: 12, textAlign: 'center' }}>Srinivasa staff will never ask for your OTP.</Text>
       </ScrollView>
     </KeyboardAvoidingView>
   );

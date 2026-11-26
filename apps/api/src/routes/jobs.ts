@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { Router } from 'express';
-import { jobApplicationSchema } from '@aurelia/shared';
+import { jobApplicationSchema } from '@srinivasa/shared';
 import { prisma } from '../db';
 import { ah, badRequest, notFound, parse } from '../lib/http';
 import { resumeUpload } from '../lib/uploads';

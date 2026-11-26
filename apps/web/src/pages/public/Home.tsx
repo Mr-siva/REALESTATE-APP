@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { IMAGES, PROPERTY_TYPES, PROPERTY_TYPE_LABEL } from '@aurelia/shared';
+import { IMAGES, PROPERTY_TYPES, PROPERTY_TYPE_LABEL } from '@srinivasa/shared';
 import { api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { PropertyCard } from '../../components/PropertyCard';
@@ -88,7 +88,7 @@ const PILLARS = [
 ];
 
 const TESTIMONIALS = [
-  { img: IMAGES.testimonial1, name: 'Rohan & Ananya Deshmukh', meta: 'Homeowners, Aurelia Seaface', quote: 'Moving into Aurelia Seaface Residences was effortless. Every legal document was transparent, and our home was handed over two months ahead of schedule.' },
+  { img: IMAGES.testimonial1, name: 'Rohan & Ananya Deshmukh', meta: 'Homeowners, Srinivasa Seaface', quote: 'Moving into Srinivasa Seaface Residences was effortless. Every legal document was transparent, and our home was handed over two months ahead of schedule.' },
   { img: IMAGES.testimonial2, name: 'Vikram Singhania', meta: 'Family Office Principal', quote: 'The advisory team understood exactly what a multi-generational family needs. The private site visit and paperwork were handled impeccably.' },
   { img: IMAGES.testimonial3, name: 'Priya Raghavan', meta: 'Architect & Homeowner, Pali Crest', quote: 'As an architect I notice details. The material quality and the restraint in the design at Pali Crest are genuinely world-class.' },
 ];
@@ -167,7 +167,7 @@ function ContactForm() {
           <textarea id="c-msg" className="input min-h-[110px]" required minLength={5} value={form.message} onChange={set('message')} placeholder="Tell us about your preferred location, configuration or budget" />
         </Field>
       </div>
-      <label className="flex items-start gap-2 text-sm text-slate-aurelia md:col-span-2">
+      <label className="flex items-start gap-2 text-sm text-slate-brand md:col-span-2">
         <input type="checkbox" className="mt-0.5 accent-navy" checked={form.consent} onChange={(e) => setForm((f) => ({ ...f, consent: e.target.checked }))} required />
         I agree to be contacted via phone / WhatsApp about my enquiry.
       </label>
@@ -197,7 +197,7 @@ export default function Home() {
             <Icon name="location_on" className="text-[12px]" /> Mumbai · Bespoke Residences
           </span>
           <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-tight text-white md:text-6xl md:leading-[1.1]">
-            Find Your Dream Property with Aurelia Developers
+            Find Your Dream Property with Srinivasa Properties
           </h1>
           <p className="mt-5 max-w-xl text-lg text-white/80">
             Architectural permanence, institutional trust, and understated luxury across Mumbai&apos;s most coveted addresses.
@@ -216,7 +216,7 @@ export default function Home() {
               </span>
               <div>
                 <p className="font-display text-2xl text-navy">{t.value}</p>
-                <p className="text-xs text-slate-aurelia">{t.label}</p>
+                <p className="text-xs text-slate-brand">{t.label}</p>
               </div>
             </div>
           ))}
@@ -252,20 +252,20 @@ export default function Home() {
           <div>
             <p className="label-caps text-gold-deep">Our Heritage</p>
             <h2 className="mt-2 text-3xl md:text-4xl">Crafting Landmarks of Enduring Value</h2>
-            <p className="mt-4 text-slate-aurelia">
-              Founded in 2010, Aurelia Developers has shaped Mumbai&apos;s skyline with over 50 landmark residential and commercial developments.
+            <p className="mt-4 text-slate-brand">
+              Founded in 2010, Srinivasa Properties has shaped Mumbai&apos;s skyline with over 50 landmark residential and commercial developments.
               We believe that luxury lies in thoughtful proportions, natural light and uncompromising structural integrity.
             </p>
             <figure className="card mt-8 p-6">
               <blockquote className="font-display text-lg italic text-navy">
-                “Every Aurelia residence is conceived as a generational asset — built with institutional transparency, timeless materials, and deep
+                “Every Srinivasa residence is conceived as a generational asset — built with institutional transparency, timeless materials, and deep
                 respect for the families who call it home.”
               </blockquote>
               <figcaption className="mt-4 flex items-center gap-3">
                 <img src={IMAGES.chairman} alt="Vikramaditya Mehta" className="h-12 w-12 rounded-full object-cover" />
                 <span>
                   <span className="block font-semibold text-navy">Vikramaditya Mehta</span>
-                  <span className="text-xs text-slate-aurelia">Founder &amp; Chairman, Aurelia Developers</span>
+                  <span className="text-xs text-slate-brand">Founder &amp; Chairman, Srinivasa Properties</span>
                 </span>
               </figcaption>
             </figure>
@@ -282,7 +282,7 @@ export default function Home() {
                 </span>
                 <div>
                   <h3 className="text-lg">{v.title}</h3>
-                  <p className="mt-1 text-sm text-slate-aurelia">{v.text}</p>
+                  <p className="mt-1 text-sm text-slate-brand">{v.text}</p>
                 </div>
               </div>
             ))}
@@ -292,8 +292,8 @@ export default function Home() {
 
       {/* Why choose us */}
       <section className="container-page py-20">
-        <SectionHeading eyebrow="The Aurelia Advantage" title="Why Choose Us" center>
-          Four pillars of institutional trust that define every Aurelia acquisition.
+        <SectionHeading eyebrow="The Srinivasa Advantage" title="Why Choose Us" center>
+          Four pillars of institutional trust that define every Srinivasa acquisition.
         </SectionHeading>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {PILLARS.map((p) => (
@@ -302,7 +302,7 @@ export default function Home() {
                 <Icon name={p.icon} />
               </span>
               <h3 className="mt-5 text-xl">{p.title}</h3>
-              <p className="mt-2 text-sm text-slate-aurelia">{p.text}</p>
+              <p className="mt-2 text-sm text-slate-brand">{p.text}</p>
             </div>
           ))}
         </div>
@@ -312,11 +312,11 @@ export default function Home() {
 
       {/* Head office + map */}
       <section className="container-page grid gap-8 py-20 lg:grid-cols-[1.4fr_1fr]">
-        <MapEmbed lat={COMPANY.lat} lng={COMPANY.lng} query={COMPANY.address} title="Aurelia Developers head office map" className="h-full" />
+        <MapEmbed lat={COMPANY.lat} lng={COMPANY.lng} query={COMPANY.address} title="Srinivasa Properties head office map" className="h-full" />
         <div className="card p-8">
           <p className="label-caps text-gold-deep">Visit Us</p>
           <h2 className="mt-2 text-3xl">Head Office — Mumbai</h2>
-          <p className="mt-2 text-sm text-slate-aurelia">Schedule a private consultation with our senior real estate advisors at our BKC flagship gallery.</p>
+          <p className="mt-2 text-sm text-slate-brand">Schedule a private consultation with our senior real estate advisors at our BKC flagship gallery.</p>
           <dl className="mt-6 space-y-4 text-sm">
             {[
               ['location_on', 'Address', COMPANY.address],
@@ -327,7 +327,7 @@ export default function Home() {
               <div key={k} className="flex gap-3">
                 <Icon name={icon} className="text-gold-deep" />
                 <div>
-                  <dt className="text-xs text-slate-aurelia">{k}</dt>
+                  <dt className="text-xs text-slate-brand">{k}</dt>
                   <dd className="text-navy">{v}</dd>
                 </div>
               </div>

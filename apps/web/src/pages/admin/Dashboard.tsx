@@ -13,13 +13,13 @@ function Kpi({ icon, label, value, hint, to }: { icon: string; label: string; va
   return (
     <Link to={to} className="card group p-5 transition hover:shadow-float">
       <div className="flex items-start justify-between">
-        <p className="label-caps text-slate-aurelia">{label}</p>
+        <p className="label-caps text-slate-brand">{label}</p>
         <span className="grid h-8 w-8 place-items-center rounded-lg bg-surface-low text-navy group-hover:bg-gold/15">
           <Icon name={icon} className="text-[18px]" />
         </span>
       </div>
       <p className="mt-3 font-display text-4xl text-navy">{value}</p>
-      <p className="mt-1 text-xs text-slate-aurelia">{hint}</p>
+      <p className="mt-1 text-xs text-slate-brand">{hint}</p>
     </Link>
   );
 }
@@ -61,7 +61,7 @@ export default function Dashboard() {
             <h2 className="text-2xl">Daily Patron Logins</h2>
             <span className="rounded bg-navy-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-navy">30 days</span>
           </div>
-          <p className="text-sm text-slate-aurelia">Unique users signing in per day (IST)</p>
+          <p className="text-sm text-slate-brand">Unique users signing in per day (IST)</p>
           <div className="mt-6 h-72">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={logins} margin={{ left: -20, right: 8, top: 8 }}>
@@ -83,7 +83,7 @@ export default function Dashboard() {
 
         <section className="card p-6">
           <h2 className="text-2xl">Patron Inflow</h2>
-          <p className="text-sm text-slate-aurelia">Enquiries by acquisition channel</p>
+          <p className="text-sm text-slate-brand">Enquiries by acquisition channel</p>
           <div className="relative mt-4 h-52">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -98,7 +98,7 @@ export default function Dashboard() {
             <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
               <div>
                 <p className="font-display text-3xl text-navy">{totalSources}</p>
-                <p className="text-[10px] uppercase tracking-wider text-slate-aurelia">Enquiries</p>
+                <p className="text-[10px] uppercase tracking-wider text-slate-brand">Enquiries</p>
               </div>
             </div>
           </div>
@@ -107,7 +107,7 @@ export default function Dashboard() {
               <li key={x.source} className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full" style={{ background: DONUT[i % DONUT.length] }} />
                 <span className="font-semibold text-navy">{Math.round((x.count / totalSources) * 100)}%</span>
-                <span className="truncate text-slate-aurelia">{sourceLabel(x.source)}</span>
+                <span className="truncate text-slate-brand">{sourceLabel(x.source)}</span>
               </li>
             ))}
           </ul>
@@ -116,12 +116,12 @@ export default function Dashboard() {
 
       <section className="card mt-6 p-6">
         <h2 className="text-2xl">Flagship Developments: Inquiry Velocity</h2>
-        <p className="text-sm text-slate-aurelia">Most viewed properties with their enquiry counts</p>
+        <p className="text-sm text-slate-brand">Most viewed properties with their enquiry counts</p>
         <div className="mt-6 h-72">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={s.topProperties} margin={{ left: -10, right: 8 }}>
               <CartesianGrid stroke="#0F2A4410" vertical={false} />
-              <XAxis dataKey="title" tick={{ fontSize: 11, fill: '#6C7A89' }} tickLine={false} axisLine={false} tickFormatter={(t: string) => t.replace('Aurelia ', '').replace('The ', '')} />
+              <XAxis dataKey="title" tick={{ fontSize: 11, fill: '#6C7A89' }} tickLine={false} axisLine={false} tickFormatter={(t: string) => t.replace('Srinivasa ', '').replace('The ', '')} />
               <YAxis yAxisId="v" tick={{ fontSize: 11, fill: '#6C7A89' }} tickLine={false} axisLine={false} />
               <YAxis yAxisId="e" orientation="right" allowDecimals={false} tick={{ fontSize: 11, fill: '#6C7A89' }} tickLine={false} axisLine={false} />
               <Tooltip contentStyle={{ borderRadius: 8 }} />
@@ -146,9 +146,9 @@ export default function Dashboard() {
               <div className="min-w-0 flex-1">
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-gold-deep">{a.kind}</p>
                 <p className="text-sm font-medium text-navy">{a.title}</p>
-                <p className="text-xs text-slate-aurelia">{a.detail}</p>
+                <p className="text-xs text-slate-brand">{a.detail}</p>
               </div>
-              <time className="shrink-0 text-xs text-slate-aurelia" dateTime={a.at}>
+              <time className="shrink-0 text-xs text-slate-brand" dateTime={a.at}>
                 {new Date(a.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
               </time>
             </li>

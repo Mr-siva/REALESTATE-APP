@@ -18,7 +18,7 @@ export default function AdminLogin() {
         <div className="card p-8">
           <p className="label-caps text-gold-deep">Administrative Terminal</p>
           <h1 className="mt-2 text-3xl">Staff Sign In</h1>
-          <p className="mb-6 mt-2 text-sm text-slate-aurelia">Restricted to authorised Aurelia staff. All access is logged.</p>
+          <p className="mb-6 mt-2 text-sm text-slate-brand">Restricted to authorised Srinivasa staff. All access is logged.</p>
           {(params.get('denied') || user) && (
             <div className="mb-4">
               <Alert>

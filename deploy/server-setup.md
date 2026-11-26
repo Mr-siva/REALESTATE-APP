@@ -14,13 +14,13 @@ Create A records pointing to the VPS IP: `staging`, `api-staging` (and later `@`
 adduser --disabled-password --gecos "" deploy
 usermod -aG sudo deploy
 mkdir -p /home/deploy/.ssh && chmod 700 /home/deploy/.ssh
-# paste the PUBLIC key of the deploy key pair (generated on your PC: ssh-keygen -t ed25519 -f ~/.ssh/aurelia_deploy)
+# paste the PUBLIC key of the deploy key pair (generated on your PC: ssh-keygen -t ed25519 -f ~/.ssh/srinivasa_deploy)
 nano /home/deploy/.ssh/authorized_keys
 chmod 600 /home/deploy/.ssh/authorized_keys && chown -R deploy:deploy /home/deploy/.ssh
 passwd deploy            # set a sudo password (used for sudo only, not for SSH)
 ```
 
-Disable password and root SSH logins — **test `ssh -i ~/.ssh/aurelia_deploy deploy@IP` in a second terminal first**:
+Disable password and root SSH logins — **test `ssh -i ~/.ssh/srinivasa_deploy deploy@IP` in a second terminal first**:
 
 ```bash
 sudo sed -i 's/^#\?PasswordAuthentication.*/PasswordAuthentication no/; s/^#\?PermitRootLogin.*/PermitRootLogin no/; s/^#\?KbdInteractiveAuthentication.*/KbdInteractiveAuthentication no/' /etc/ssh/sshd_config
@@ -59,8 +59,8 @@ node -v && pm2 -v
 
 ```bash
 sudo apt install -y postgresql
-sudo -u postgres psql -c "CREATE USER aurelia WITH PASSWORD '<generate-a-long-random-password>';"
-sudo -u postgres psql -c "CREATE DATABASE aurelia OWNER aurelia;"
+sudo -u postgres psql -c "CREATE USER srinivasa WITH PASSWORD '<generate-a-long-random-password>';"
+sudo -u postgres psql -c "CREATE DATABASE srinivasa OWNER srinivasa;"
 # confirm it only listens locally (default): listen_addresses = 'localhost'
 sudo grep -E "^#?listen_addresses" /etc/postgresql/*/main/postgresql.conf
 ```
@@ -68,10 +68,10 @@ sudo grep -E "^#?listen_addresses" /etc/postgresql/*/main/postgresql.conf
 ## 5. Folders and the API environment file
 
 ```bash
-mkdir -p /home/deploy/aurelia/{releases,shared/logs,shared/storage,shared/backups}
-sudo mkdir -p /var/www/aurelia-web && sudo chown deploy:deploy /var/www/aurelia-web
-nano /home/deploy/aurelia/shared/api.env
-chmod 600 /home/deploy/aurelia/shared/api.env
+mkdir -p /home/deploy/srinivasa/{releases,shared/logs,shared/storage,shared/backups}
+sudo mkdir -p /var/www/srinivasa-web && sudo chown deploy:deploy /var/www/srinivasa-web
+nano /home/deploy/srinivasa/shared/api.env
+chmod 600 /home/deploy/srinivasa/shared/api.env
 ```
 
 `api.env` (values are examples — generate real secrets with `openssl rand -hex 48`):
@@ -81,10 +81,10 @@ NODE_ENV=production
 PORT=4000
 CORS_ORIGINS=https://staging.example.com
 PUBLIC_API_URL=https://api-staging.example.com
-DATABASE_URL=postgresql://aurelia:<password-url-encoded>@localhost:5432/aurelia
+DATABASE_URL=postgresql://srinivasa:<password-url-encoded>@localhost:5432/srinivasa
 JWT_ACCESS_SECRET=<openssl rand -hex 48>
 JWT_REFRESH_SECRET=<a different openssl rand -hex 48>
-UPLOAD_DIR=/home/deploy/aurelia/shared/storage
+UPLOAD_DIR=/home/deploy/srinivasa/shared/storage
 OTP_PROVIDER=console
 WHATSAPP_PROVIDER=mock
 LLM_PROVIDER=mock
@@ -92,15 +92,15 @@ DAILY_REPORT_CRON=0 21 * * *
 DAILY_REPORT_TZ=Asia/Kolkata
 ```
 
-`OTP_PROVIDER=console` is acceptable on **staging only** (codes appear in `~/aurelia/shared/logs/api.out.log`). Production needs a real SMS/email provider first.
+`OTP_PROVIDER=console` is acceptable on **staging only** (codes appear in `~/srinivasa/shared/logs/api.out.log`). Production needs a real SMS/email provider first.
 
 ## 6. Nginx + HTTPS (Certbot)
 
 ```bash
 sudo apt install -y nginx certbot python3-certbot-nginx
 # copy deploy/nginx.conf from the repo, then edit the hostnames
-sudo nano /etc/nginx/sites-available/aurelia
-sudo ln -s /etc/nginx/sites-available/aurelia /etc/nginx/sites-enabled/
+sudo nano /etc/nginx/sites-available/srinivasa
+sudo ln -s /etc/nginx/sites-available/srinivasa /etc/nginx/sites-enabled/
 sudo rm -f /etc/nginx/sites-enabled/default
 sudo nginx -t && sudo systemctl reload nginx
 sudo certbot --nginx -d staging.example.com -d api-staging.example.com --redirect
@@ -124,7 +124,7 @@ pm2 save
 Create the first admin (there is no public admin sign-up): on the server
 
 ```bash
-sudo -u postgres psql aurelia -c "INSERT INTO users (id, name, email, role, \"whatsappConsent\", \"createdAt\", \"updatedAt\") VALUES ('admin1', 'Aurelia Admin', 'admin@yourcompany.in', 'ADMIN', false, now(), now());"
+sudo -u postgres psql srinivasa -c "INSERT INTO users (id, name, email, role, \"whatsappConsent\", \"createdAt\", \"updatedAt\") VALUES ('admin1', 'Srinivasa Admin', 'admin@yourcompany.in', 'ADMIN', false, now(), now());"
 ```
 
 (Do **not** run the development seed on staging/production — it creates demo data.)
@@ -132,9 +132,9 @@ sudo -u postgres psql aurelia -c "INSERT INTO users (id, name, email, role, \"wh
 ## 8. Nightly backups
 
 ```bash
-cp deploy/backup.sh /home/deploy/aurelia/shared/backup.sh && chmod 700 /home/deploy/aurelia/shared/backup.sh
-echo 'BACKUP_REMOTE=backup@backup-host.example.com:/backups/aurelia' > /home/deploy/aurelia/shared/backup.env
-crontab -e      # add:  30 2 * * * /home/deploy/aurelia/shared/backup.sh >> /home/deploy/aurelia/shared/logs/backup.log 2>&1
+cp deploy/backup.sh /home/deploy/srinivasa/shared/backup.sh && chmod 700 /home/deploy/srinivasa/shared/backup.sh
+echo 'BACKUP_REMOTE=backup@backup-host.example.com:/backups/srinivasa' > /home/deploy/srinivasa/shared/backup.env
+crontab -e      # add:  30 2 * * * /home/deploy/srinivasa/shared/backup.sh >> /home/deploy/srinivasa/shared/logs/backup.log 2>&1
 ```
 
 Test a restore into a scratch database at least once.
@@ -143,10 +143,10 @@ Test a restore into a scratch database at least once.
 
 | Task | Command |
 |---|---|
-| API status / logs | `pm2 status` · `pm2 logs aurelia-api` |
-| Reload after config change | `pm2 reload aurelia-api --update-env` |
+| API status / logs | `pm2 status` · `pm2 logs srinivasa-api` |
+| Reload after config change | `pm2 reload srinivasa-api --update-env` |
 | Nginx test + reload | `sudo nginx -t && sudo systemctl reload nginx` |
 | Certificates | `sudo certbot certificates` |
 | Firewall | `sudo ufw status verbose` |
 | Banned IPs | `sudo fail2ban-client status sshd` |
-| Roll back | `ln -sfn ~/aurelia/releases/<previous> ~/aurelia/current && pm2 reload aurelia-api` |
+| Roll back | `ln -sfn ~/srinivasa/releases/<previous> ~/srinivasa/current && pm2 reload srinivasa-api` |

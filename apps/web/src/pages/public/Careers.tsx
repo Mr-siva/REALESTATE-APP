@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { DEPARTMENT_LABEL, IMAGES, JOB_DEPARTMENTS, type Job } from '@aurelia/shared';
+import { DEPARTMENT_LABEL, IMAGES, JOB_DEPARTMENTS, type Job } from '@srinivasa/shared';
 import { api } from '../../lib/api';
 import { Alert, EmptyState, errorMessage, Field, Icon, Spinner } from '../../components/ui';
 
@@ -16,7 +16,7 @@ export default function Careers() {
         <img src={IMAGES.careersHero} alt="" className="absolute inset-0 h-full w-full object-cover opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/80 to-transparent" />
         <div className="container-page relative py-24">
-          <p className="label-caps text-gold">Careers at Aurelia</p>
+          <p className="label-caps text-gold">Careers at Srinivasa</p>
           <h1 className="mt-3 max-w-2xl text-4xl font-semibold text-white md:text-6xl">Build Your Career With Us</h1>
           <p className="mt-4 max-w-xl text-lg text-white/80">Join the architects, engineers and advisors shaping Mumbai&apos;s most enduring addresses.</p>
           <a href="#openings" className="btn-gold mt-8">
@@ -29,7 +29,7 @@ export default function Careers() {
         <div>
           <p className="label-caps text-gold-deep">Studio Culture</p>
           <h2 className="mt-2 text-3xl md:text-4xl">Craft, rigour and long-term thinking</h2>
-          <p className="mt-4 text-slate-aurelia">
+          <p className="mt-4 text-slate-brand">
             Our studios in Mumbai and Bengaluru bring design, engineering and client advisory together under one roof. We invest in mentorship, international
             exposure and the time it takes to do things properly.
           </p>
@@ -41,14 +41,14 @@ export default function Careers() {
             ].map(([v, k]) => (
               <div key={k} className="card p-4 text-center">
                 <p className="font-display text-3xl text-navy">{v}</p>
-                <p className="mt-1 text-xs text-slate-aurelia">{k}</p>
+                <p className="mt-1 text-xs text-slate-brand">{k}</p>
               </div>
             ))}
           </div>
         </div>
         <div className="grid grid-cols-2 gap-4">
-          <img src={IMAGES.careersTeam} alt="Aurelia architects reviewing material samples" className="h-full min-h-[260px] rounded-2xl object-cover" />
-          <img src={IMAGES.careersStudio} alt="Aurelia design studio meeting" className="mt-10 h-full min-h-[260px] rounded-2xl object-cover" />
+          <img src={IMAGES.careersTeam} alt="Srinivasa architects reviewing material samples" className="h-full min-h-[260px] rounded-2xl object-cover" />
+          <img src={IMAGES.careersStudio} alt="Srinivasa design studio meeting" className="mt-10 h-full min-h-[260px] rounded-2xl object-cover" />
         </div>
       </section>
 
@@ -79,7 +79,7 @@ export default function Careers() {
               <Alert>{errorMessage(jobs.error)}</Alert>
             ) : list.length === 0 ? (
               <EmptyState icon="work_off" title="No open roles in this department">
-                Check back soon, or send your portfolio to careers@aureliadevelopers.in.
+                Check back soon, or send your portfolio to careers@srinivasaproperties.in.
               </EmptyState>
             ) : (
               list.map((j) => <JobRow key={j.id} job={j} />)
@@ -97,7 +97,7 @@ function JobRow({ job }: { job: Job }) {
       <div>
         <span className="badge-gold">{DEPARTMENT_LABEL[job.department]}</span>
         <h3 className="mt-2 text-xl">{job.title}</h3>
-        <p className="mt-1 flex flex-wrap gap-x-4 text-sm text-slate-aurelia">
+        <p className="mt-1 flex flex-wrap gap-x-4 text-sm text-slate-brand">
           <span className="flex items-center gap-1">
             <Icon name="location_on" className="text-[16px]" />
             {job.location}
@@ -153,12 +153,12 @@ export function JobDetail() {
   return (
     <div className="container-page grid gap-10 py-12 lg:grid-cols-[1.3fr_1fr]">
       <article>
-        <Link to="/careers" className="text-sm text-slate-aurelia hover:text-navy">
+        <Link to="/careers" className="text-sm text-slate-brand hover:text-navy">
           ← All openings
         </Link>
         <span className="badge-gold mt-6">{DEPARTMENT_LABEL[j.department]}</span>
         <h1 className="mt-3 text-4xl md:text-5xl">{j.title}</h1>
-        <p className="mt-3 flex flex-wrap gap-x-5 text-slate-aurelia">
+        <p className="mt-3 flex flex-wrap gap-x-5 text-slate-brand">
           <span>{j.location}</span>
           <span>{j.experience}</span>
           <span>{j.employmentType}</span>

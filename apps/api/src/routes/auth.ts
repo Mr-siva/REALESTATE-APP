@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { Router } from 'express';
-import { otpRequestSchema, otpVerifySchema, refreshSchema, phoneSchema, emailSchema } from '@aurelia/shared';
+import { otpRequestSchema, otpVerifySchema, refreshSchema, phoneSchema, emailSchema } from '@srinivasa/shared';
 import { prisma } from '../db';
 import { env } from '../env';
 import { ah, badRequest, HttpError, parse, unauthorized } from '../lib/http';
