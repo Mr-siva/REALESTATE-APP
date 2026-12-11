@@ -98,3 +98,4 @@ ai-assistant/prompts/promt.md   Engineering brief
 - 2026-11-27 — Added a dummy admin `test.admin@srinivasa.local` ("Test Admin") to the dev DB for testing (SQL insert, not part of the seed). Verified: OTP sign-in returns role ADMIN and `/api/admin/stats` returns 200.
 - 2026-12-11 — First push to GitHub: `main` → https://github.com/Mr-siva/REALESTATE-APP (remote was empty). Pre-push scan: no `.env`, keys, uploads, JWT secrets or DB password in any commit. `apps/mobile/LICENSE` and `apps/mobile/.claude/` (Expo template files) left untracked.
 - 2026-12-11 — Repo switched to private by the owner (verified: public API returns 404). Pushed `apps/api/.env` and `apps/mobile/.env` at the owner's request (force-added; `.gitignore` unchanged).
+- 2026-12-11 — Owner: "dummy POC app, push all". `.gitignore` reduced to `node_modules/` only; build output, test results, test uploads, Expo local state and env files are all committed and pushed.

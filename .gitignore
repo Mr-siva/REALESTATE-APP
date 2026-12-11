@@ -1,20 +1,3 @@
+# POC repo (owner decision 2026-12-11): everything is committed except installed dependencies.
+# Recreate them with: pnpm install  &&  npm --prefix apps/mobile install
 node_modules/
-.env
-.env.*
-!.env.example
-dist/
-build/
-.next/
-.expo/
-*.log
-.DS_Store
-coverage/
-uploads/
-*.tsbuildinfo
-deploy/.deploy-target
-*.pem
-playwright-report/
-test-results/
-storage-test/
-storage/
-.tmp*

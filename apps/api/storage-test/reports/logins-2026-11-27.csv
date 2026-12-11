@@ -1,0 +1,4 @@
+﻿Name,Phone,Email,City,Login time (IST),Method,WhatsApp consent
+Test Admin,,admin1@srinivasa.test,,12:07 am,EMAIL_OTP,No
+Test Patron,9229592002,,Mumbai,12:07 am,PHONE_OTP,Yes
+Test Admin,,admin3@srinivasa.test,,12:07 am,EMAIL_OTP,No
