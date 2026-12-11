@@ -81,7 +81,7 @@ ai-assistant/prompts/promt.md   Engineering brief
 - Keep this file and PROGRESS.md current; log every change below.
 - Validate every request body/query with the Zod 4 schemas in `packages/shared` (Zod 4 syntax: `{ error: "..." }`, not `errorMap`).
 - Run `pnpm audit` after adding dependencies; security overrides live in `pnpm-workspace.yaml`.
-- Never commit `.env`, keys or uploads (`storage/`).
+- `apps/api/.env` and `apps/mobile/.env` ARE tracked (owner decision 2026-12-11, repo is **private**). Never make the repo public while they are in it — first remove them from history and change the DB password + JWT secrets. Still never commit keys, `.pem` files or uploads (`storage/`). `.gitignore` still lists `.env`, so new env files stay untracked unless added with `git add -f`.
 
 ## Changelog
 - 2026-11-24 — Initial scaffold: folder structure, README, .gitignore, CLAUDE.md created. No code yet.
@@ -97,3 +97,4 @@ ai-assistant/prompts/promt.md   Engineering brief
 - 2026-11-27 — Brand renamed "Aurelia Developers" → **"Srinivasa Properties"** everywhere except STITCH-UI: website, admin portal, mobile app (app name, Android/iOS id `in.srinivasaproperties.app`, scheme `srinivasa`), PDF/CSV report names, seed data (property titles/slugs, tiers), seed admin `admin@srinivasa.local`, shared package `@srinivasa/shared`, colour tokens `slate-brand`/`emerald-brand`, deploy names (`srinivasa-api`, `/home/deploy/srinivasa`, `/var/www/srinivasa-web`), docs and spec. Dev DB `realestate` updated in place with SQL (no re-seed, so user-entered data kept). Gates: typecheck, lint, 59 tests, mobile tsc/lint, web + mobile Playwright smoke — all green. Login token storage key changed, so existing browser sessions sign out once.
 - 2026-11-27 — Added a dummy admin `test.admin@srinivasa.local` ("Test Admin") to the dev DB for testing (SQL insert, not part of the seed). Verified: OTP sign-in returns role ADMIN and `/api/admin/stats` returns 200.
 - 2026-12-11 — First push to GitHub: `main` → https://github.com/Mr-siva/REALESTATE-APP (remote was empty). Pre-push scan: no `.env`, keys, uploads, JWT secrets or DB password in any commit. `apps/mobile/LICENSE` and `apps/mobile/.claude/` (Expo template files) left untracked.
+- 2026-12-11 — Repo switched to private by the owner (verified: public API returns 404). Pushed `apps/api/.env` and `apps/mobile/.env` at the owner's request (force-added; `.gitignore` unchanged).
